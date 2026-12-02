@@ -85,7 +85,7 @@
 
       /* ─── SECTIONS ────────────────────────────────────────────── */
       .research-section { padding: 72px 24px; }
-      .research-section + .research-section { padding-top: 0; }
+      .research-section + .research-section { padding-top: 72px; }
       .research-section--alt { background: var(--color-surface); }
       .section-inner { max-width: 1000px; margin: 0 auto; }
 
@@ -102,31 +102,30 @@
       /* ─── OVERVIEW ────────────────────────────────────────────── */
       .overview__grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 52px;
-        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
       .overview__img {
+        width: min(100%, 820px);
+        margin: 0 auto;
         border-radius: var(--radius);
         overflow: hidden;
-        background: var(--color-surface);
-        border: 1px solid var(--color-border);
-        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        background: #fff;
       }
       .overview__img img {
         width: 100%;
         height: auto;
         display: block;
-        padding: 24px;
         object-fit: contain;
       }
-      .overview__text { display: flex; flex-direction: column; gap: 16px; }
+      .overview__text { width: min(100%, 820px); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
       .overview__text p {
-        font-size: 0.975rem; color: var(--color-muted); line-height: 1.8;
+        font-size: 1rem; color: var(--color-muted); line-height: 1.8;
       }
       .overview__text p strong { color: var(--color-text); }
 
       /* ─── RESEARCH PILLARS ────────────────────────────────────── */
+      .pillars-note { margin: -20px 0 24px; color: var(--color-muted); font-size: 0.875rem; }
       .pillars-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -136,11 +135,12 @@
         background: #ffffff;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
-        padding: 28px 28px 28px 28px;
+        padding: 0 28px 28px; overflow: hidden;
         box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         transition: box-shadow var(--transition), border-color var(--transition);
         display: flex; flex-direction: column; gap: 10px;
       }
+      .pillar-card__image { width: calc(100% + 56px); max-width: none; margin: 0 -28px 12px; aspect-ratio: 16 / 9; object-fit: cover; }
       .pillar-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); }
 
       .pillar-card__icon {
@@ -154,8 +154,8 @@
       .pillar-card__icon--gold { background: rgba(217,119,6,0.10); color: var(--color-gold); }
       .pillar-card__icon--green { background: rgba(22,163,74,0.10); color: #16a34a; }
 
-      .pillar-card__title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
-      .pillar-card__desc { font-size: 0.875rem; color: var(--color-muted); line-height: 1.75; }
+      .pillar-card__title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+      .pillar-card__desc { font-size: 1rem; color: var(--color-muted); line-height: 1.75; }
       .pillar-card__projects {
         list-style: none; padding: 0; margin-top: 4px;
         display: flex; flex-direction: column; gap: 5px;
@@ -171,8 +171,8 @@
       }
       .pillar-card__link {
         display: inline-flex; align-items: center; gap: 5px;
-        font-size: 0.78rem; font-weight: 600; color: var(--color-accent);
-        margin-top: 6px; transition: gap var(--transition);
+        font-size: 0.9rem; font-weight: 600; color: var(--color-accent);
+        margin-top: auto; padding-top: 10px; transition: gap var(--transition);
       }
       .pillar-card__link:hover { gap: 8px; }
       .pillar-card__link svg { width: 12px; height: 12px; }
@@ -181,14 +181,17 @@
       /* ─── LAB FACILITY ────────────────────────────────────────── */
       .facility-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
       }
+      .facility-group + .facility-group { margin-top: 32px; }
+      .facility-group__title { font-size: 1.05rem; margin-bottom: 14px; }
       .facility-card {
         background: #ffffff;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
         overflow: hidden;
+        display: flex; flex-direction: column;
         box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
       }
@@ -198,17 +201,18 @@
         transform: translateY(-2px);
       }
       .facility-card img {
-        width: 100%; height: 200px; object-fit: cover; display: block;
+        width: 100%; height: 160px; object-fit: contain; object-position: center; padding: 8px;
+        display: block; background: #fff;
       }
       .facility-card__caption {
-        padding: 14px 16px;
-        font-size: 0.85rem; font-weight: 600; color: var(--color-text);
+        padding: 12px 14px;
+        font-size: 0.875rem; font-weight: 600; color: var(--color-text);
       }
       .facility-card__sub {
-        font-size: 0.78rem; color: var(--color-muted); margin-top: 3px; font-weight: 400;
+        font-size: 0.875rem; color: var(--color-muted); margin-top: 3px; font-weight: 400;
       }
       @media (max-width: 768px) {
-        .facility-grid { grid-template-columns: 1fr; }
+        .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (min-width: 769px) and (max-width: 1024px) {
         .facility-grid { grid-template-columns: repeat(2, 1fr); }
@@ -225,7 +229,8 @@
         background: #ffffff;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
-        padding: 24px 20px;
+        padding: 12px;
+        min-width: 0;
         box-shadow: 0 1px 6px rgba(0,0,0,0.04);
         transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
         text-decoration: none;
@@ -237,9 +242,9 @@
         transform: translateY(-2px);
       }
       .sponsor-tag img {
-        height: 80px;
-        width: auto;
-        max-width: 220px;
+        height: 100px;
+        width: 100%;
+        max-width: 100%;
         object-fit: contain;
         display: block;
         filter: grayscale(20%);
@@ -252,7 +257,7 @@
       }
       .sponsor-tag--text:hover { color: var(--color-accent); }
       @media (max-width: 900px) { .sponsors-grid { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 480px) { .sponsors-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 480px) { .sponsors-grid { gap: 12px; } .sponsor-tag { min-width: 0; min-height: 96px; padding: 14px; } .sponsor-tag img { height: 80px; } }
 
       /* ─── FOOTER ─────────────────────────────────────────────── */
       .footer {
@@ -295,7 +300,10 @@
       .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
       @media (max-width: 768px) {
-        .overview__grid { grid-template-columns: 1fr; gap: 32px; }
+        .research-section, .research-section + .research-section { padding: 48px 20px; }
+        .section-divider { margin-bottom: 28px; }
+        .pillars-note { margin-top: -12px; }
+        .overview__grid { grid-template-columns: 1fr; gap: 24px; }
         .pillars-grid { grid-template-columns: 1fr; }
         .footer__content { flex-direction: column; align-items: flex-start; }
         .nav__toggle { display: flex; }
@@ -356,7 +364,7 @@
 
         <div class="overview__grid">
           <div class="overview__img fade-in">
-            <img src="../images/research.png" alt="MIS Lab research diagram showing four pillars: Smart Manufacturing, Precision Agriculture, Personalized Design, and Green Energy" />
+            <img src="../images/research-overview-v2.png" alt="MIS Lab research diagram showing four pillars: Smart Manufacturing, Precision Agriculture, Personalized Design, and Green Energy" />
           </div>
           <div class="overview__text fade-in">
             <p>
@@ -368,10 +376,6 @@
               Our work spans human-robot collaborative systems, autonomous additive manufacturing systems,
               mass personalization service systems, and agricultural systems — in close collaboration
               with industrial and government partners.
-            </p>
-            <p>
-              We bring together a <strong>multidisciplinary team</strong> from mechanical engineering, computer
-              engineering, and data science to tackle real-world challenges across four core research pillars.
             </p>
           </div>
         </div>
@@ -388,23 +392,15 @@
           <div class="section-divider__line"></div>
         </div>
 
+        <p class="pillars-note">Images are conceptual illustrations of our research areas.</p>
         <div class="pillars-grid">
 
           <div class="pillar-card fade-in">
-            <div class="pillar-card__icon pillar-card__icon--blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
-            </div>
+            <img class="pillar-card__image" src="../images/research/smart-manufacturing-v4.png" alt="" loading="lazy" />
             <div class="pillar-card__title">Smart Manufacturing</div>
             <p class="pillar-card__desc">
-              Leveraging enabling technologies — AI, digital twin, and IoT — to improve the transparency,
-              traceability, efficiency, and resilience of manufacturing processes and systems.
+              Advancing manufacturing efficiency and quality across the value chain through AI, digital twins, and robotics. Our research includes quality prediction and process optimization, as well as human–robot collaborative disassembly of EV batteries.
             </p>
-            <ul class="pillar-card__projects">
-              <li><a href="https://diim-lab.github.io/DigitalTwinWebsite/index.html" target="_blank" style="color: var(--color-accent);">Digital Twin for Smart Manufacturing</a></li>
-              <li>Project 2</li>
-            </ul>
             <a href="smart-manufacturing/" class="pillar-card__link">
               View projects
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -412,21 +408,11 @@
           </div>
 
           <a href="personalized-design/" class="pillar-card fade-in">
-            <div class="pillar-card__icon pillar-card__icon--teal">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
+            <img class="pillar-card__image" src="../images/research/personalized-design-v4.png" alt="" loading="lazy" />
             <div class="pillar-card__title">Personalized Design</div>
             <p class="pillar-card__desc">
-              Developing data-driven methods and AI to support mass customization of personalized
-              products and services, including personalized human-robot collaboration systems.
+              Advancing personalized products and services through design methods, AI, and additive manufacturing. Our research includes design tools and customization across the product lifecycle, from design through production.
             </p>
-            <ul class="pillar-card__projects">
-              <li>Project 1</li>
-              <li>Project 2</li>
-            </ul>
             <span class="pillar-card__link">
               View projects
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -434,20 +420,11 @@
           </a>
 
           <a href="precision-agriculture/" class="pillar-card fade-in">
-            <div class="pillar-card__icon pillar-card__icon--gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/>
-              </svg>
-            </div>
+            <img class="pillar-card__image" src="../images/research/precision-agriculture-v2.png" alt="" loading="lazy" />
             <div class="pillar-card__title">Precision Agriculture</div>
             <p class="pillar-card__desc">
-              Developing novel AI tools to support smart decision-making, autonomous control of greenhouse
-              operations, and knowledge reuse for food and farm systems.
+              Advancing agricultural intelligence and automation through AI, sensing, and customized drone platforms. Our research includes greenhouse monitoring, agricultural decision-making, and autonomous operations.
             </p>
-            <ul class="pillar-card__projects">
-              <li>Project 1</li>
-              <li>Project 2</li>
-            </ul>
             <span class="pillar-card__link">
               View projects
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -455,20 +432,11 @@
           </a>
 
           <a href="green-energy/" class="pillar-card fade-in">
-            <div class="pillar-card__icon pillar-card__icon--green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 20h20M5 20V10l7-7 7 7v10M9 20v-5h6v5"/>
-              </svg>
-            </div>
+            <img class="pillar-card__image" src="../images/research/green-energy-v10.png" alt="" loading="lazy" />
             <div class="pillar-card__title">Green Energy</div>
             <p class="pillar-card__desc">
-              Leveraging advanced manufacturing processes (e.g., additive manufacturing) and AI to support
-              upcycling of EV batteries and agricultural waste into bio-fuel.
+              Advancing sustainable energy and safety-critical operations through human–AI collaboration and materials innovation. Our research includes biosignal-informed support for nuclear power plant operations and catalyst development for upcycling plastic waste into diesel fuel.
             </p>
-            <ul class="pillar-card__projects">
-              <li>Project 1</li>
-              <li>Project 2</li>
-            </ul>
             <span class="pillar-card__link">
               View projects
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -490,6 +458,9 @@
         </div>
 
         <div class="sponsors-grid fade-in">
+          <a href="https://www.uoguelph.ca/" target="_blank" class="sponsor-tag" title="University of Guelph">
+            <img src="../images/sponsors/Guelph_icon.jpg" alt="University of Guelph" />
+          </a>
 
           <a href="https://www.nserc-crsng.gc.ca/" target="_blank" class="sponsor-tag" title="NSERC / CRSNG">
             <img src="../images/sponsors/NSERC.png" alt="NSERC / CRSNG" />
@@ -515,6 +486,18 @@
             <img src="../images/sponsors/Mitacs.png" alt="Mitacs" />
           </a>
 
+          <a href="https://www.nuclearsafety.gc.ca/eng/index.html" target="_blank" rel="noopener noreferrer" class="sponsor-tag" title="Canadian Nuclear Safety Commission">
+            <img src="../images/sponsors/CNSC.png" alt="Canadian Nuclear Safety Commission" />
+          </a>
+
+          <a href="https://www.ogvg.com/" target="_blank" rel="noopener noreferrer" class="sponsor-tag" title="Ontario Greenhouse Vegetable Growers">
+            <img src="../images/sponsors/OGVG.png" alt="Ontario Greenhouse Vegetable Growers" />
+          </a>
+
+          <a href="https://www.flowerscanadagrowers.com/" target="_blank" rel="noopener noreferrer" class="sponsor-tag" title="Flowers Canada Growers">
+              <img src="../images/sponsors/flowers-canada-growers.png" alt="Flowers Canada Growers" />
+            </a>
+
           <a href="https://www.acu.ac.uk/" target="_blank" class="sponsor-tag" title="Association of Commonwealth Universities (ACU)">
             <img src="../images/sponsors/ACU_Logo.jpg" alt="Association of Commonwealth Universities (ACU)" />
           </a>
@@ -527,14 +510,13 @@
             <img src="../images/sponsors/Linamar.png" alt="Linamar Corporation" />
           </a>
 
+          <a href="https://aleo-solutions.com/" target="_blank" rel="noopener noreferrer" class="sponsor-tag" title="Aléo Canada">
+            <img src="../images/sponsors/aleo-canada.png" alt="Aléo Canada" />
+          </a>
+
           <a href="https://www.innovativenorth.ca/" target="_blank" class="sponsor-tag" title="Innovative North">
             <img src="../images/sponsors/InnovativeNorth.png" alt="Innovative North" />
           </a>
-
-          <a href="https://www.uoguelph.ca/" target="_blank" class="sponsor-tag" title="University of Guelph">
-            <img src="../images/sponsors/Guelph_icon.jpg" alt="University of Guelph" />
-          </a>
-
         </div>
       </div>
     </section>
@@ -549,32 +531,52 @@
           <div class="section-divider__line"></div>
         </div>
 
-        <div class="facility-grid">
-
-          <div class="facility-card fade-in">
-            <img src="https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/fms.jpg" alt="Flexible Manufacturing System" loading="lazy" />
-            <div class="facility-card__caption">
-              Flexible Manufacturing System (FMS)
-              <div class="facility-card__sub">Smart Manufacturing Cell</div>
+        <div class="facility-group">
+          <h3 class="facility-group__title">Smart Manufacturing</h3>
+          <div class="facility-grid">
+            <div class="facility-card fade-in">
+              <img src="https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/fms.jpg" alt="Flexible Manufacturing System" loading="lazy" />
+              <div class="facility-card__caption">Flexible Manufacturing System (FMS)<div class="facility-card__sub">Smart Manufacturing Cell</div></div>
+            </div>
+            <div class="facility-card fade-in">
+              <img src="../images/facility/elephant-cobot-light.png" alt="Elephant Robotics collaborative robot" loading="lazy" />
+              <div class="facility-card__caption">Elephant Robotics Cobot<div class="facility-card__sub">Collaborative Robotics</div></div>
+            </div>
+            <div class="facility-card fade-in">
+              <img src="https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/quest2.jpg" alt="Oculus Quest 2 VR headset" loading="lazy" />
+              <div class="facility-card__caption">Oculus Quest 2<div class="facility-card__sub">VR / Human-Robot Collaboration</div></div>
             </div>
           </div>
-
-          <div class="facility-card fade-in">
-            <img src="https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/quest2.jpg" alt="Oculus Quest 2 VR Headset" loading="lazy" />
-            <div class="facility-card__caption">
-              Oculus Quest 2
-              <div class="facility-card__sub">VR / Human-Robot Collaboration</div>
+        </div>
+        <div class="facility-group">
+          <h3 class="facility-group__title">3D Printing</h3>
+          <div class="facility-grid">
+            <div class="facility-card fade-in">
+              <img src="../images/facility/makerbot-method-x.png" alt="MakerBot Method X printer" loading="lazy" />
+              <div class="facility-card__caption">MakerBot Method X<div class="facility-card__sub">Composite Additive Manufacturing</div></div>
+            </div>
+            <div class="facility-card fade-in">
+              <img src="../images/facility/custom-catalyst-printer-clean.png" alt="Customized catalyst printer" loading="lazy" />
+              <div class="facility-card__caption">Customized Catalyst Printer</div>
+            </div>
+            <div class="facility-card fade-in">
+              <img src="../images/facility/creality-ender-3.png" alt="Creality Ender 3 printer" loading="lazy" />
+              <div class="facility-card__caption">Creality Ender 3</div>
+            </div>
+            <div class="facility-card fade-in">
+              <img src="../images/facility/prusa-mk4s.png" alt="Prusa MK4S printer" loading="lazy" />
+              <div class="facility-card__caption">Prusa MK4S</div>
             </div>
           </div>
-
-          <div class="facility-card fade-in">
-            <img src="https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/methodx.png" alt="Makerbot Method X Composite Printer" loading="lazy" />
-            <div class="facility-card__caption">
-              Makerbot Method X
-              <div class="facility-card__sub">Composite Additive Manufacturing</div>
+        </div>
+        <div class="facility-group">
+          <h3 class="facility-group__title">Drones</h3>
+          <div class="facility-grid">
+            <div class="facility-card fade-in">
+              <img src="../images/facility/dexi-3.png" alt="DEXI 3 drone" loading="lazy" />
+              <div class="facility-card__caption">DEXI 3</div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
