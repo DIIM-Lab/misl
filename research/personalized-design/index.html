@@ -184,6 +184,8 @@
         .nav__link { padding: 11px 16px; font-size: 0.95rem; width: 100%; }
       }
     </style>
+  <link rel="stylesheet" href="../../css/research-menu.css" />
+    <script defer src="../../js/research-menu.js"></script>
   </head>
 
   <body>
@@ -200,7 +202,7 @@
         </button>
         <ul class="nav__links">
           <li><a href="../../" class="nav__link">Home</a></li>
-          <li><a href="../../research/" class="nav__link nav__link--active">Research</a></li>
+          <li class="research-menu"><a href="../../research/" class="nav__link nav__link--active">Research</a><button class="research-menu__toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="research-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="../../research/smart-manufacturing/">Smart Manufacturing</a></li><li><a class="research-menu__item" href="../../research/personalized-design/">Personalized Design</a></li><li><a class="research-menu__item" href="../../research/precision-agriculture/">Precision Agriculture</a></li><li><a class="research-menu__item" href="../../research/green-energy/">Green Energy</a></li></ul></li>
           <li><a href="../../team/" class="nav__link">Team</a></li>
 
           <li><a href="../../opening/" class="nav__link">Openings</a></li>
@@ -225,15 +227,13 @@
         </div>
         <h1 class="page-header__title">Personalized Design</h1>
         <p class="page-header__desc">
-          Developing data-driven methods and AI to support mass customization of personalized
-          products and services, including personalized human-robot collaboration systems.
-          Custom solutions for people, production, and systems.
+          Advancing personalized products and services through design methods, AI, and additive manufacturing. Our research includes design tools and customization across the product lifecycle, from design through production.
         </p>
       </div>
     </div>
 
     <!-- ── PROJECTS ────────────────────────────────────────────────── -->
-    <section class="content-section">
+    <section class="content-section" hidden>
       <div class="section-inner">
         <div class="section-divider fade-in">
           <span class="section-divider__title">Projects</span>
@@ -242,7 +242,7 @@
 
         <div class="projects-list">
 
-          <div class="project-card fade-in">
+          <div class="project-card fade-in" hidden>
             <div class="project-card__num">Project 1</div>
             <div class="project-card__title">Project Title</div>
             <p class="project-card__desc">
@@ -250,7 +250,7 @@
             </p>
           </div>
 
-          <div class="project-card fade-in">
+          <div class="project-card fade-in" hidden>
             <div class="project-card__num">Project 2</div>
             <div class="project-card__title">Project Title</div>
             <p class="project-card__desc">
