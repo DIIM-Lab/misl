@@ -54,6 +54,8 @@
         font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--color-text); line-height: 1;
       }
       .nav__logo span { line-height: 1; align-self: center; }
+      .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
+      .nav__logo:hover .nav__logo-text { color: #0e7490; }
       .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
       .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
       .nav__link {
@@ -198,7 +200,7 @@
       <div class="nav__container">
         <a href="../../" class="nav__logo">
           <img src="../../images/MISL_Logo.svg" class="nav__logo-img" alt="MIS Lab logo" />
-          <span style="color: var(--color-accent);">Prof. Sheng Yang's Group</span>
+          <span class="nav__logo-text">Prof. Sheng Yang's Group</span>
         </a>
         <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
