@@ -479,7 +479,7 @@
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
               </div>
               <div class="export-card__info">
-                <div class="export-card__name">data/people.json</div>
+                <div class="export-card__name">data/team.json</div>
                 <div class="export-card__desc">Team members and alumni — replace in <code>DIIMLAB/data/</code></div>
               </div>
               <button class="btn btn--primary btn--sm" onclick="downloadPeopleJson()">Download</button>
@@ -561,8 +561,8 @@
 
       // People
       const po = localStorage.getItem('mislab_people_data');
-      peopleData = po ? tryParse(po) : null;
-      if (!peopleData) peopleData = await fetch('../data/people.json').then(r => r.json()).catch(() => ({
+      peopleData = po ? tryParse(po.replaceAll('../images/' + 'people/', '../images/team/')) : null;
+      if (!peopleData) peopleData = await fetch('../data/team.json').then(r => r.json()).catch(() => ({
         pi: {}, current: [], alumni: []
       }));
 
@@ -853,7 +853,7 @@
           <div class="form-group"><label>Email</label><input type="email" id="_mmail" value="${m?esc(m.email||''):''}" /></div>
           <div class="form-group"><label>LinkedIn URL</label><input type="text" id="_mli" value="${m?esc(m.linkedin||''):''}" /></div>
         </div>
-        <div class="form-group"><label>Photo path (e.g. ../images/people/name.jpg)</label><input type="text" id="_mphoto" value="${m?esc(m.photo||''):''}" /></div>
+        <div class="form-group"><label>Photo path (e.g. ../images/team/name.jpg)</label><input type="text" id="_mphoto" value="${m?esc(m.photo||''):''}" /></div>
         <div class="modal__actions">
           <button class="btn btn--secondary btn--sm" onclick="closeModal()">Cancel</button>
           <button class="btn btn--primary btn--sm" onclick="saveMember(${gi},${mi})">Save</button>
@@ -1128,7 +1128,7 @@
       a.download = name; a.click(); URL.revokeObjectURL(a.href);
     }
     function downloadHomeJson()   { dlJson(homeData,   'home.json'); }
-    function downloadPeopleJson() { dlJson(peopleData, 'people.json'); }
+    function downloadPeopleJson() { dlJson(peopleData, 'team.json'); }
     function downloadOpeningJson() { dlJson(openingData, 'opening.json'); }
 
     function resetData() {

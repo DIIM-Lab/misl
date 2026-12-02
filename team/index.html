@@ -515,7 +515,7 @@
         <ul class="nav__links">
           <li><a href="../" class="nav__link">Home</a></li>
           <li><a href="../research/" class="nav__link">Research</a></li>
-          <li><a href="../people/" class="nav__link nav__link--active">Team</a></li>
+          <li><a href="../team/" class="nav__link nav__link--active">Team</a></li>
           <li><a href="../opening/" class="nav__link">Openings</a></li>
           <li><a href="../teaching/" class="nav__link">Teaching</a></li>
         </ul>
@@ -552,7 +552,7 @@
         </a>
         <div class="footer__links">
           <a href="../research/" class="footer__link">Research</a>
-          <a href="../people/" class="footer__link">Team</a>
+          <a href="../team/" class="footer__link">Team</a>
           <a href="../opening/" class="footer__link">Openings</a>
           <a href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg" target="_blank" class="footer__link">YouTube</a>
           <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
@@ -869,7 +869,7 @@
         let data;
         try {
           const override = localStorage.getItem('mislab_people_data');
-          data = override ? JSON.parse(override) : await fetch('../data/people.json').then(r => r.json());
+          data = override ? JSON.parse(override.replaceAll('../images/' + 'people/', '../images/team/')) : await fetch('../data/team.json').then(r => r.json());
         } catch(err) {
           console.error('Failed to load people data:', err);
           return;

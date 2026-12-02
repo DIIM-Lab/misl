@@ -3,7 +3,7 @@
                "name":  "Dr. Sheng Yang",
                "role":  "Associate Professor in Digital Transformation / Industrial AI",
                "university":  "University of Guelph",
-               "photo":  "../images/people/sheng_yang.jpg",
+               "photo":  "../images/team/sheng_yang.jpg",
                "links":  {
                              "profile":  "https://www.uoguelph.ca/engineering/people/sheng-yang-phd-peng",
                              "scholar":  "https://scholar.google.ca/citations?user=gJwNDIYAAAAJ\u0026hl=en",
@@ -61,7 +61,7 @@
                                             "currentPosition":  "",
                                             "email":  "enshen@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/enshen-zhu/",
-                                            "photo":  "../images/people/enshen_zhu.jpg"
+                                            "photo":  "../images/team/enshen_zhu.jpg"
                                         },
                                         {
                                             "name":  "Mohammad Vahid Ehteshamfar",
@@ -73,7 +73,7 @@
                                             "currentPosition":  "",
                                             "email":  "mehtesha@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/mohammad-vahid-ehteshamfar/",
-                                            "photo":  "../images/people/mohammad_vahid_ehteshamfar.jpg"
+                                            "photo":  "../images/team/mohammad_vahid_ehteshamfar.jpg"
                                         },
                                         {
                                             "name":  "Pranjali Sagar",
@@ -85,7 +85,7 @@
                                             "currentPosition":  "",
                                             "email":  "psagar@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/pranjali-sagar-1834271a0/",
-                                            "photo":  "../images/people/pranjali_sagar.jpg"
+                                            "photo":  "../images/team/pranjali_sagar.jpg"
                                         },
                                         {
                                             "name":  "Zichen Wang",
@@ -97,7 +97,7 @@
                                             "currentPosition":  "",
                                             "email":  "zwang68@uoguelph.ca",
                                             "linkedin":  "",
-                                            "photo":  "../images/people/zichen_wang.jpg"
+                                            "photo":  "../images/team/zichen_wang.jpg"
                                         }
                                     ]
                     },
@@ -114,7 +114,7 @@
                                             "currentPosition":  "",
                                             "email":  "skhwajaz@uoguelph.ca",
                                             "linkedin":  "",
-                                            "photo":  "../images/people/syad_khwajazada.jpg"
+                                            "photo":  "../images/team/syad_khwajazada.jpg"
                                         },
                                         {
                                             "name":  "Umair Asim",
@@ -126,7 +126,7 @@
                                             "currentPosition":  "",
                                             "email":  "asimu@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/umairasim1326/",
-                                            "photo":  "../images/people/umair_asim.jpg"
+                                            "photo":  "../images/team/umair_asim.jpg"
                                         },
                                         {
                                             "name":  "Hussein Abdulsada",
@@ -138,7 +138,7 @@
                                             "currentPosition":  "",
                                             "email":  "habdulsa@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/hussein-abdulsada/",
-                                            "photo":  "../images/people/hussein_abdulsada.jpg"
+                                            "photo":  "../images/team/hussein_abdulsada.jpg"
                                         },
                                         {
                                             "name":  "Kendal Cabral",
@@ -150,7 +150,7 @@
                                             "currentPosition":  "",
                                             "email":  "kcabra01@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/kendal-cabral-922806344/",
-                                            "photo":  "../images/people/kendal_cabral.jpg"
+                                            "photo":  "../images/team/kendal_cabral.jpg"
                                         },
                                         {
                                             "name":  "Mohammadreza Zare",
@@ -162,7 +162,7 @@
                                             "currentPosition":  "",
                                             "email":  "zare@uoguelph.ca",
                                             "linkedin":  "",
-                                            "photo":  "../images/people/mohammadreza_zare.jpg"
+                                            "photo":  "../images/team/mohammadreza_zare.jpg"
                                         },
                                         {
                                             "name":  "Hunter Adelson",
@@ -174,7 +174,7 @@
                                             "currentPosition":  "",
                                             "email":  "hadelson@uoguelph.ca",
                                             "linkedin":  "https://www.linkedin.com/in/hunter-adelson-019414271/",
-                                            "photo":  "../images/people/hunter_adelson.jpg"
+                                            "photo":  "../images/team/hunter_adelson.jpg"
                                         },
                                         {
                                             "name":  "Saim Azfar",
@@ -186,7 +186,7 @@
                                             "currentPosition":  "",
                                             "email":  "azfars@uoguelph.ca",
                                             "linkedin":  "",
-                                            "photo":  "../images/people/saim_azfar.jpg"
+                                            "photo":  "../images/team/saim_azfar.jpg"
                                         }
                                     ]
                     },
@@ -203,7 +203,7 @@
                                             "currentPosition":  "",
                                             "email":  "mradwan@uoguelph.ca",
                                             "linkedin":  "",
-                                            "photo":  "../images/people/mostafa_radwan.jpg"
+                                            "photo":  "../images/team/mostafa_radwan.jpg"
                                         }
                                     ]
                     }
@@ -222,7 +222,7 @@
                                            "currentPosition":  "Master's Student, University of Guelph",
                                            "email":  "zare@uoguelph.ca",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/mohammadreza_zare.jpg"
+                                           "photo":  "../images/team/mohammadreza_zare.jpg"
                                        },
                                        {
                                            "name":  "Zezhong Yu",
@@ -234,7 +234,7 @@
                                            "currentPosition":  "Software Engineer, Alten Canada",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/zezhong-yu/",
-                                           "photo":  "../images/people/zezhong_yu.jpg"
+                                           "photo":  "../images/team/zezhong_yu.jpg"
                                        },
                                        {
                                            "name":  "Dr. Ahmad Naser",
@@ -246,7 +246,7 @@
                                            "currentPosition":  "Assistant Professor, University of Manitoba",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/ahmad_naser.jpg"
+                                           "photo":  "../images/team/ahmad_naser.jpg"
                                        },
                                        {
                                            "name":  "Dr. Junfei Li",
@@ -258,7 +258,7 @@
                                            "currentPosition":  "Assistant Professor, Lakehead University",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/junfei-li-844471293/",
-                                           "photo":  "../images/people/junfei_li.jpg"
+                                           "photo":  "../images/team/junfei_li.jpg"
                                        },
                                        {
                                            "name":  "Charity Yeboaa",
@@ -270,7 +270,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/charity_yeboaa.jpg"
+                                           "photo":  "../images/team/charity_yeboaa.jpg"
                                        },
                                        {
                                            "name":  "Md Tahmid Bin Touhid",
@@ -282,7 +282,7 @@
                                            "currentPosition":  "",
                                            "email":  "mtouhid@uoguelph.ca",
                                            "linkedin":  "https://www.linkedin.com/in/tahmid-touhid/",
-                                           "photo":  "../images/people/md_tahmid_bin_touhid.jpg"
+                                           "photo":  "../images/team/md_tahmid_bin_touhid.jpg"
                                        },
                                        {
                                            "name":  "Tony Zhang",
@@ -294,7 +294,7 @@
                                            "currentPosition":  "Data Analyst, Treasury Board Secretariat",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/tony19990329/",
-                                           "photo":  "../images/people/tony_zhang.jpg"
+                                           "photo":  "../images/team/tony_zhang.jpg"
                                        },
                                        {
                                            "name":  "Mrunal Sangramsinh Marne",
@@ -306,7 +306,7 @@
                                            "currentPosition":  "Software Test Engineer, TCS",
                                            "email":  "mmarne@uoguelph.ca",
                                            "linkedin":  "https://www.linkedin.com/in/mrunalmarne/",
-                                           "photo":  "../images/people/mrunal_sangramsinh_marne.jpg"
+                                           "photo":  "../images/team/mrunal_sangramsinh_marne.jpg"
                                        },
                                        {
                                            "name":  "Jonathan Millman",
@@ -318,7 +318,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/jonathan_millman.jpg"
+                                           "photo":  "../images/team/jonathan_millman.jpg"
                                        }
                                    ]
                    },
@@ -335,7 +335,7 @@
                                            "currentPosition":  "Postdoctoral Fellow, Toronto Metropolitan University",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/vhaseltalab/",
-                                           "photo":  "../images/people/vahid_haseltalab.jpg"
+                                           "photo":  "../images/team/vahid_haseltalab.jpg"
                                        },
                                        {
                                            "name":  "Ahmad Naser",
@@ -347,7 +347,7 @@
                                            "currentPosition":  "Assistant Professor, University of Manitoba",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/ahmad_naser.jpg"
+                                           "photo":  "../images/team/ahmad_naser.jpg"
                                        }
                                    ]
                    },
@@ -364,7 +364,7 @@
                                            "currentPosition":  "Research Associate, University of Guelph",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/alireza_naseri.jpg"
+                                           "photo":  "../images/team/alireza_naseri.jpg"
                                        },
                                        {
                                            "name":  "Da Long",
@@ -376,7 +376,7 @@
                                            "currentPosition":  "PhD Student, University of British Columbia",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/da_long.jpg"
+                                           "photo":  "../images/team/da_long.jpg"
                                        },
                                        {
                                            "name":  "Anna Mafor",
@@ -388,7 +388,7 @@
                                            "currentPosition":  "PhD Student, University of Guelph",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/anna_mafor.jpg"
+                                           "photo":  "../images/team/anna_mafor.jpg"
                                        },
                                        {
                                            "name":  "Zezhong Yu",
@@ -400,7 +400,7 @@
                                            "currentPosition":  "Software Engineer, Alten Canada",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/zezhong-yu/",
-                                           "photo":  "../images/people/zezhong_yu.jpg"
+                                           "photo":  "../images/team/zezhong_yu.jpg"
                                        },
                                        {
                                            "name":  "Manal Behih",
@@ -412,7 +412,7 @@
                                            "currentPosition":  "Electrical Engineering Technologist, Edge Design \u0026 Engineering",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/manal_behih.jpg"
+                                           "photo":  "../images/team/manal_behih.jpg"
                                        },
                                        {
                                            "name":  "Patrick Haynes",
@@ -424,7 +424,7 @@
                                            "currentPosition":  "Mechanical Engineer, Westinghouse Canada",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/patrick_haynes.jpg"
+                                           "photo":  "../images/team/patrick_haynes.jpg"
                                        },
                                        {
                                            "name":  "Vipul Patel",
@@ -436,7 +436,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/vipul_patel.jpg"
+                                           "photo":  "../images/team/vipul_patel.jpg"
                                        },
                                        {
                                            "name":  "Carter Powell",
@@ -448,7 +448,7 @@
                                            "currentPosition":  "Director of R\u0026D, NEEB Engineering",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/carter-p/",
-                                           "photo":  "../images/people/carter_powell.jpg"
+                                           "photo":  "../images/team/carter_powell.jpg"
                                        },
                                        {
                                            "name":  "Md Tahmid Bin Touhid",
@@ -460,7 +460,7 @@
                                            "currentPosition":  "Research Assistant, University of Guelph",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/tahmid-touhid/",
-                                           "photo":  "../images/people/md_tahmid_bin_touhid.jpg"
+                                           "photo":  "../images/team/md_tahmid_bin_touhid.jpg"
                                        },
                                        {
                                            "name":  "Sayed Amirhossein Mirahmadi",
@@ -472,7 +472,7 @@
                                            "currentPosition":  "Software Design Engineer, AGDATA",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/amirhm97/",
-                                           "photo":  "../images/people/sayed_amirhossein_mirahmadi.jpg"
+                                           "photo":  "../images/team/sayed_amirhossein_mirahmadi.jpg"
                                        },
                                        {
                                            "name":  "Jimit Vyas",
@@ -484,7 +484,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/jimit-vyas-1b042519b/",
-                                           "photo":  "../images/people/jimit_vyas.jpg"
+                                           "photo":  "../images/team/jimit_vyas.jpg"
                                        },
                                        {
                                            "name":  "Nilmadhav Godhani",
@@ -496,7 +496,7 @@
                                            "currentPosition":  "Mechatronics and robotics technician, JLL Canada",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/nilmadhav-godhani-6a920616a/",
-                                           "photo":  "../images/people/nilmadhav_godhani.png"
+                                           "photo":  "../images/team/nilmadhav_godhani.png"
                                        },
                                        {
                                            "name":  "Puravkumar Patel",
@@ -508,7 +508,7 @@
                                            "currentPosition":  "Failure analyst, Alstom",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/patel-purav-0a5724148/",
-                                           "photo":  "../images/people/puravkumar_patel.jpg"
+                                           "photo":  "../images/team/puravkumar_patel.jpg"
                                        },
                                        {
                                            "name":  "Akash Shashikant Tiwari",
@@ -520,7 +520,7 @@
                                            "currentPosition":  "Quality Control Engineer, Linamar",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/akash_shashikant_tiwari.jpg"
+                                           "photo":  "../images/team/akash_shashikant_tiwari.jpg"
                                        },
                                        {
                                            "name":  "Purvatya Vishwash Patel",
@@ -532,7 +532,7 @@
                                            "currentPosition":  "Instructional Designer, Canada Life",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/purvatya/",
-                                           "photo":  "../images/people/purvatya_vishwash_patel.jpg"
+                                           "photo":  "../images/team/purvatya_vishwash_patel.jpg"
                                        },
                                        {
                                            "name":  "Pinkesh Patel",
@@ -544,7 +544,7 @@
                                            "currentPosition":  "Project Control Coordinator, BWXT Canada",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/pinkesh-patel88/",
-                                           "photo":  "../images/people/pinkesh_patel.jpg"
+                                           "photo":  "../images/team/pinkesh_patel.jpg"
                                        },
                                        {
                                            "name":  "Mrunal Sangramsinh Marne",
@@ -556,7 +556,7 @@
                                            "currentPosition":  "Software Test Engineer, TCS",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/mrunalmarne/",
-                                           "photo":  "../images/people/mrunal_sangramsinh_marne.jpg"
+                                           "photo":  "../images/team/mrunal_sangramsinh_marne.jpg"
                                        },
                                        {
                                            "name":  "Manan Desai",
@@ -568,7 +568,7 @@
                                            "currentPosition":  "Software Test Engineer, TCS",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/manandesai98/",
-                                           "photo":  "../images/people/manan_desai.jpg"
+                                           "photo":  "../images/team/manan_desai.jpg"
                                        }
                                    ]
                    },
@@ -585,7 +585,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/yiying_mo.JPG"
+                                           "photo":  "../images/team/yiying_mo.JPG"
                                        },
                                        {
                                            "name":  "Arwa Mahwash",
@@ -597,7 +597,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/arwa_mahwash.jpg"
+                                           "photo":  "../images/team/arwa_mahwash.jpg"
                                        },
                                        {
                                            "name":  "Ahmad Alwan",
@@ -633,7 +633,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/sebasgaviriav/",
-                                           "photo":  "../images/people/sebastian_valencia.jpg"
+                                           "photo":  "../images/team/sebastian_valencia.jpg"
                                        },
                                        {
                                            "name":  "Timothy Khan",
@@ -645,7 +645,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/timothy_khan.jpg"
+                                           "photo":  "../images/team/timothy_khan.jpg"
                                        },
                                        {
                                            "name":  "Jasmun Banwait",
@@ -657,7 +657,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/jasmun_banwait.jpg"
+                                           "photo":  "../images/team/jasmun_banwait.jpg"
                                        },
                                        {
                                            "name":  "Vidhi Patel",
@@ -669,7 +669,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/vidhi_patel.jpg"
+                                           "photo":  "../images/team/vidhi_patel.jpg"
                                        },
                                        {
                                            "name":  "Alejandro Moreno",
@@ -681,7 +681,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "https://www.linkedin.com/in/alejandro-pineros-moreno/",
-                                           "photo":  "../images/people/alejandro_moreno.jpg"
+                                           "photo":  "../images/team/alejandro_moreno.jpg"
                                        },
                                        {
                                            "name":  "Saloni Upadhyay",
@@ -693,7 +693,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/saloni_upadhyay.jpg"
+                                           "photo":  "../images/team/saloni_upadhyay.jpg"
                                        },
                                        {
                                            "name":  "Yasser Hariri",
@@ -705,7 +705,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/yasser_hariri.jpg"
+                                           "photo":  "../images/team/yasser_hariri.jpg"
                                        },
                                        {
                                            "name":  "Celina Zhou",
@@ -717,7 +717,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/celina_zhou.jpg"
+                                           "photo":  "../images/team/celina_zhou.jpg"
                                        },
                                        {
                                            "name":  "Xiaoqing Zhao",
@@ -729,7 +729,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/xiaoqing_zhao.jpg"
+                                           "photo":  "../images/team/xiaoqing_zhao.jpg"
                                        },
                                        {
                                            "name":  "Taha Memon",
@@ -741,7 +741,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/taha_memon.jpg"
+                                           "photo":  "../images/team/taha_memon.jpg"
                                        },
                                        {
                                            "name":  "Kritika Khanna",
@@ -753,7 +753,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/kritika_khanna.jpg"
+                                           "photo":  "../images/team/kritika_khanna.jpg"
                                        },
                                        {
                                            "name":  "Theodore Oskroba",
@@ -765,7 +765,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/theodore_oskroba.jpg"
+                                           "photo":  "../images/team/theodore_oskroba.jpg"
                                        },
                                        {
                                            "name":  "Japhet Geonel Kijoe",
@@ -777,7 +777,7 @@
                                            "currentPosition":  "",
                                            "email":  "",
                                            "linkedin":  "",
-                                           "photo":  "../images/people/japhet_geonel_kijoe.jpg"
+                                           "photo":  "../images/team/japhet_geonel_kijoe.jpg"
                                        }
                                    ]
                    }

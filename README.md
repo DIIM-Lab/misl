@@ -8,7 +8,7 @@ The site presents the lab's research, people, publications, teaching activities,
 
 - **Home** — lab overview, statistics, news, events, research highlights, and contact information
 - **Research** — overview and pages for smart manufacturing, personalized design, precision agriculture, and green energy
-- **People** — principal investigator, current members, collaborators, and alumni
+- **Team** — principal investigator, current members, collaborators, and alumni
 - **Publications** — selected journal and conference publications
 - **Openings** — available positions and application guidance
 - **Teaching** — courses taught by the lab's principal investigator
@@ -19,7 +19,7 @@ The site presents the lab's research, people, publications, teaching activities,
 ```text
 MISL/
 ├── index.html                         # Home page
-├── people/index.html                  # Team directory
+├── team/index.html                  # Team directory
 ├── research/
 │   ├── index.html                     # Research overview
 │   ├── smart-manufacturing/
@@ -32,7 +32,7 @@ MISL/
 ├── admin/index.html                   # Local content editor
 ├── data/
 │   ├── home.json                      # Home statistics, news, and events
-│   ├── people.json                    # PI, members, and alumni
+│   ├── team.json                    # PI, members, and alumni
 │   └── opening.json                   # Open positions and application contact
 ├── css/
 │   ├── styles.css                     # Shared styles
@@ -43,7 +43,7 @@ MISL/
     ├── research.png                   # Research overview diagram
     ├── opening/                       # Openings-page campus and community photos
     │   └── lab-life/                  # Lab gatherings, conferences, and graduations
-    ├── people/                        # Team profile photos
+    ├── team/                          # Team profile photos
     └── sponsors/                      # Sponsor and partner logos
 ```
 
@@ -57,7 +57,7 @@ The following folders support local development and version control but are not 
 
 ## Local preview
 
-The Home and People pages load JSON with `fetch()`, so opening the HTML files directly may leave dynamic content blank. Run a local web server from the repository root instead.
+The Home and Team pages load JSON with `fetch()`, so opening the HTML files directly may leave dynamic content blank. Run a local web server from the repository root instead.
 
 On Windows with the Python launcher:
 
@@ -78,9 +78,9 @@ Stop the server with `Ctrl+C`.
 ### Edit JSON directly
 
 - Update `data/home.json` for home-page statistics, news, events, and banner content.
-- Update `data/people.json` for the PI profile, members, collaborators, and alumni.
+- Update `data/team.json` for the PI profile, members, collaborators, and alumni.
 - Update `data/opening.json` for advertised positions and the single application/contact section. Add another object to the `positions` array to publish an additional opening.
-- Store team photos under `images/people/` and use repository-relative paths in `people.json`.
+- Store team photos under `images/team/` and use repository-relative paths in `team.json`.
 
 Keep the existing JSON structure and validate the files before committing.
 
@@ -88,8 +88,8 @@ Keep the existing JSON structure and validate the files before committing.
 
 1. Start the local preview server.
 2. Open `http://127.0.0.1:8000/admin/`.
-3. Edit the Home, People, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview.
-4. Open **Export / Deploy** and download the corresponding `home.json`, `people.json`, and/or `opening.json` file.
+3. Edit the Home, Team, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview.
+4. Open **Export / Deploy** and download the corresponding `home.json`, `team.json`, and/or `opening.json` file.
 5. Replace the corresponding files in `data/`, review the site, and commit the changes.
 
 The admin editor does not publish changes by itself. Exported JSON must be added to the repository and deployed.
