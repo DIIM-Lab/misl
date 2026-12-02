@@ -1,96 +1,127 @@
-# Digital Twin Technologies | DIIM Lab
+# Manufacturing and Intelligent Systems Lab Website
 
-A modern, modular website showcasing Digital Twin research projects.
+Official website for the Manufacturing and Intelligent Systems (MIS) Lab at the University of Guelph, led by Prof. Sheng Yang.
 
-## 📁 File Structure
+The site presents the lab's research, people, publications, teaching activities, news, and available positions. It is a static website built with HTML, CSS, and vanilla JavaScript and is designed for deployment through GitHub Pages.
 
-```
-diim-digital-twin-site/
-├── index.html                  # Homepage
+## Site sections
+
+- **Home** — lab overview, statistics, news, events, research highlights, and contact information
+- **Research** — overview and pages for smart manufacturing, personalized design, precision agriculture, and green energy
+- **People** — principal investigator, current members, collaborators, and alumni
+- **Publications** — selected journal and conference publications
+- **Openings** — available positions and application guidance
+- **Teaching** — courses taught by the lab's principal investigator
+- **Admin** — browser-based editor for home and people data
+
+## Project structure
+
+```text
+MISL/
+├── index.html                         # Home page
+├── people/index.html                  # Team directory
+├── research/
+│   ├── index.html                     # Research overview
+│   ├── smart-manufacturing/
+│   ├── personalized-design/
+│   ├── precision-agriculture/
+│   └── green-energy/
+├── publications/index.html
+├── opening/index.html
+├── teaching/index.html
+├── admin/index.html                   # Local content editor
+├── data/
+│   ├── home.json                      # Home statistics, news, and events
+│   ├── people.json                    # PI, members, and alumni
+│   └── opening.json                   # Open positions and application contact
 ├── css/
-│   ├── styles.css              # Main styles (shared across all pages)
-│   └── project-page.css        # Project detail page styles
-├── js/
-│   └── main.js                 # Shared JavaScript
-└── projects/
-    └── project-template.html   # Copy this for new project pages
+│   ├── styles.css                     # Shared styles
+│   └── variables.css                  # Shared design tokens
+└── images/
+    ├── MISL_Logo.svg                  # Site logo and favicon
+    ├── Banner.jpg                     # Home-page banner image
+    ├── research.png                   # Research overview diagram
+    ├── opening/                       # Openings-page campus and community photos
+    │   └── lab-life/                  # Lab gatherings, conferences, and graduations
+    ├── people/                        # Team profile photos
+    └── sponsors/                      # Sponsor and partner logos
 ```
 
-## 🚀 Deploying to GitHub Pages
+## Development metadata
 
-1. Create a new GitHub repository
-2. Upload all files maintaining the folder structure
-3. Go to **Settings** → **Pages**
-4. Select **main** branch, **/ (root)** folder
-5. Save — site will be live at `https://username.github.io/repo-name/`
+The following folders support local development and version control but are not part of the deployed website:
 
-## ➕ Adding a New Project
+- `.claude/` contains local AI-tool settings.
+- `.idea/` contains local PyCharm project settings.
+- `.git/` contains Git history and repository metadata; it is required for version control but is not deployed as site content.
 
-### Step 1: Add card to homepage
+## Local preview
 
-Open `index.html` and copy this block inside `<div class="projects__grid">`:
+The Home and People pages load JSON with `fetch()`, so opening the HTML files directly may leave dynamic content blank. Run a local web server from the repository root instead.
 
-```html
-<article class="project-card">
-  <div class="project-card__image">
-    <img src="images/your-image.jpg" alt="Project title" />
-    <div class="project-card__overlay">
-      <span class="project-card__tag">Category</span>
-      <h3 class="project-card__title">Project Title</h3>
-      <span class="project-card__author">Researcher Name</span>
-    </div>
-  </div>
-  <div class="project-card__content">
-    <p class="project-card__description">
-      Short description for the homepage card.
-    </p>
-    <a href="projects/your-project.html" class="btn btn--link">
-      Learn more
-      <svg
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        viewBox="0 0 24 24"
-      >
-        <path d="M5 12h14M12 5l7 7-7 7" />
-      </svg>
-    </a>
-  </div>
-</article>
+On Windows with the Python launcher:
+
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
 ```
 
-### Step 2: Create project detail page
+Then open:
 
-1. Copy `projects/project-template.html`
-2. Rename to `projects/your-project.html`
-3. Update the content (title, description, images, videos, publications)
-
-## 🎨 Customizing Colors
-
-Edit CSS variables in `css/styles.css`:
-
-```css
-:root {
-  --primary: #0ea5e9; /* Change main color */
-  --primary-dark: #0284c7;
-  --primary-light: #38bdf8;
-  --accent: #06b6d4;
-  /* ... */
-}
+```text
+http://127.0.0.1:8000/
 ```
 
-## 📹 Embedding Videos
+Stop the server with `Ctrl+C`.
 
-In project pages, replace `VIDEO_ID` with your YouTube video ID:
+## Updating content
 
-```html
-<iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"></iframe>
+### Edit JSON directly
+
+- Update `data/home.json` for home-page statistics, news, events, and banner content.
+- Update `data/people.json` for the PI profile, members, collaborators, and alumni.
+- Update `data/opening.json` for advertised positions and the single application/contact section. Add another object to the `positions` array to publish an additional opening.
+- Store team photos under `images/people/` and use repository-relative paths in `people.json`.
+
+Keep the existing JSON structure and validate the files before committing.
+
+### Use the admin editor
+
+1. Start the local preview server.
+2. Open `http://127.0.0.1:8000/admin/`.
+3. Edit the Home, People, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview.
+4. Open **Export / Deploy** and download the corresponding `home.json`, `people.json`, and/or `opening.json` file.
+5. Replace the corresponding files in `data/`, review the site, and commit the changes.
+
+The admin editor does not publish changes by itself. Exported JSON must be added to the repository and deployed.
+
+## Design conventions
+
+- Primary headings use the dark navy text color `#0f172a`.
+- Secondary body text on internal pages uses `#334155` for strong contrast.
+- The Home page uses the slightly softer secondary color `#3f4f63` to suit its layout.
+- Shared design tokens are defined in `css/variables.css`; several pages also define local variables in their inline styles.
+- Preserve responsive layouts and check desktop and mobile widths after visual changes.
+
+## Deployment
+
+The repository can be hosted directly with GitHub Pages:
+
+1. Push the site to the repository's default branch.
+2. In GitHub, open **Settings → Pages**.
+3. Select **Deploy from a branch**.
+4. Choose the default branch and the repository root (`/`).
+5. Save and wait for the deployment to complete.
+
+For this repository, the published site is expected at:
+
+```text
+https://diim-lab.github.io/MISL/
 ```
 
-## 📱 Responsive
+## Browser support
 
-All pages are fully responsive out of the box.
+The site uses standard HTML, CSS Grid/Flexbox, and modern JavaScript. Test changes in a current version of Chrome, Edge, Firefox, or Safari.
 
----
+## License and attribution
 
-© 2025 DIIM Lab, University of Guelph
+Website content and media belong to the Manufacturing and Intelligent Systems Lab and their respective owners unless otherwise stated.

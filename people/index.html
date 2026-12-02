@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="../MISL_black_transparent_simple_pcb_true_mirror_wordmark_only.svg" />
+    <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
     <title>Team | Manufacturing and Intelligent Systems (MIS) Lab</title>
     <meta name="description" content="Meet the team at the Manufacturing and Intelligent Systems (MIS) Lab, University of Guelph." />
 
@@ -264,6 +264,7 @@
         font-size: 0.75rem; color: var(--color-muted);
         border-top: 1px solid var(--color-border);
         padding-top: 8px; margin-top: 6px;
+        height: 84px; flex-shrink: 0;
       }
       .member-card__meta-row { display: flex; align-items: flex-start; gap: 5px; line-height: 1.4; }
       .member-card__meta-row svg { width: 11px; height: 11px; flex-shrink: 0; margin-top: 2px; }
@@ -392,7 +393,10 @@
         display: flex; flex-direction: column; gap: 3px;
         font-size: 0.75rem; color: var(--color-muted);
         border-top: 1px solid var(--color-border); padding-top: 8px; margin-top: 4px;
+        height: 84px; flex-shrink: 0;
       }
+      .alumni-card__meta--with-education { height: 108px; }
+      .alumni-card__meta--compact-education { height: 84px; }
       .alumni-card__meta-row { display: flex; align-items: flex-start; gap: 5px; line-height: 1.4; }
       .alumni-card__meta-row svg { width: 11px; height: 11px; flex-shrink: 0; margin-top: 2px; }
       .alumni-card__links { display: flex; gap: 8px; margin-top: 2px; }
@@ -500,7 +504,7 @@
     <nav class="nav">
       <div class="nav__container">
         <a href="../" class="nav__logo">
-          <img src="../MISL_black_transparent_simple_pcb_true_mirror_wordmark_only.svg" class="nav__logo-img" alt="MIS Lab logo" />
+          <img src="../images/MISL_Logo.svg" class="nav__logo-img" alt="MIS Lab logo" />
           <span style="color: var(--color-accent);">Prof. Sheng Yang's Group</span>
         </a>
         <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -623,10 +627,14 @@
       }
 
       /* ── Render a single member card ────────────────────────────── */
-      function renderMemberCard(m) {
+      function renderMemberCard(m, stackEducation = false) {
         const photoContent = m.photo
           ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" />`
           : `<div class="member-card__photo-placeholder">👤</div>`;
+
+        const educationHTML = stackEducation
+          ? String(m.education || '').split(/\s+·\s+/).map(esc).join('<br>')
+          : esc(m.education);
 
         // Always show LinkedIn + email; use disabled span when no link
         const linkedinBtn = m.linkedin
@@ -643,10 +651,10 @@
             <div class="member-card__body">
               <div class="member-card__name">${esc(m.name)}</div>
               <div class="member-card__sep"></div>
-              <p class="member-card__topic">${esc(m.topic)}</p>
+              <p class="member-card__topic">${esc(m.researchTopic || m.program)}</p>
               <div class="member-card__meta">
-                <div class="member-card__meta-row">${SVG_EDU}${esc(m.education)}</div>
-                <div class="member-card__meta-row">${SVG_CAL}${esc(m.period)}</div>
+                <div class="member-card__meta-row">${SVG_EDU}<span>${educationHTML}</span></div>
+                <div class="member-card__meta-row">${SVG_CAL}${esc(formatLabPeriod(m))}</div>
               </div>
               <div class="member-card__links">${linkedinBtn}${emailBtn}</div>
             </div>
@@ -655,7 +663,7 @@
 
       /* ── Render all current member groups ───────────────────────── */
       function renderCurrentMembers(groups) {
-        return groups.map(g => {
+        return groups.filter(g => g.members?.length).map(g => {
           const label = g.members.length === 1 ? '1 Member' : `${g.members.length} Members`;
           return `
             <div class="section-divider fade-in">
@@ -664,33 +672,36 @@
               <span class="section-divider__count">${label}</span>
             </div>
             <div class="members-grid" style="margin-bottom: 48px;">
-              ${g.members.map(renderMemberCard).join('')}
+              ${g.members.map(m => renderMemberCard(
+                m,
+                g.group === 'PhD Students' || g.group === "Master's Students"
+              )).join('')}
             </div>`;
         }).join('');
       }
 
       /* ── Postdoc alumni helpers ─────────────────────────────────── */
-      function endYearOnly(yearStr) {
-        const parts = String(yearStr).split('–').map(s => s.trim());
-        return parts[parts.length - 1];
+      function formatLabPeriod(member, current = false) {
+        const start = String(member.start || '').trim();
+        const end = String(member.end || '').trim();
+        if (!start) return current ? 'Present' : end;
+        return `${start} – ${end || 'Present'}`;
+      }
+      function endDateOnly(member) {
+        return String(member.end || member.start || '').trim();
       }
       function stripDegreeLabels(edu) {
         return edu.replace(/\b(Ph\.D\.?|M\.S\.?|B\.S\.?|M\.Eng\.?|B\.Eng\.?|M\.A\.?|B\.A\.?)\s*/g, '').replace(/\s+·\s+/g, ' · ').trim();
       }
-      function extractPosition(detail) {
-        const idx = detail.indexOf('→');
-        return idx !== -1 ? detail.slice(idx + 1).trim() : detail;
-      }
-
       /* ── Render a postdoc / research-staff alumni item ──────────── */
       function renderPostdocAlumniItem(m) {
         const photoContent = m.photo
           ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" />`
           : `<div class="alumni-item__photo-placeholder">👤</div>`;
 
-        const position   = extractPosition(m.detail);
-        const background = m.education ? stripDegreeLabels(m.education) : '';
-        const endYr      = endYearOnly(m.year);
+        const position   = m.currentPosition || '';
+        const background = m.program || (m.education ? stripDegreeLabels(m.education) : '');
+        const endYr      = endDateOnly(m);
 
         const linkedinBtn = m.linkedin
           ? `<a href="${esc(m.linkedin)}" target="_blank" class="alumni-item__link" title="LinkedIn">${SVG_LI}</a>`
@@ -701,7 +712,7 @@
             <div class="alumni-item__photo">${photoContent}</div>
             <div class="alumni-item__info">
               <div class="alumni-item__name">${esc(m.name)}</div>
-              <div class="alumni-item__detail alumni-item__detail--wrap">${esc(position)}</div>
+              ${position ? `<div class="alumni-item__detail alumni-item__detail--wrap">${esc(position)}</div>` : ''}
               <div class="alumni-item__background">${esc(background)}</div>
             </div>
             ${linkedinBtn}
@@ -710,12 +721,16 @@
       }
 
       /* ── Render a full-size alumni card ────────────────────────── */
-      function renderAlumniCard(m) {
+      function renderAlumniCard(m, showProgramAsPosition = false, showEducation = false, latestEducationOnly = false) {
         const photoContent = m.photo
           ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" />`
           : `<div class="alumni-card__photo-placeholder">👤</div>`;
 
-        const position = extractPosition(m.detail);
+        const position = showProgramAsPosition ? m.program : (m.currentPosition || '');
+        const secondary = showProgramAsPosition ? m.education : m.program;
+        const displayedEducation = latestEducationOnly
+          ? String(m.education || '').split(/\s+·\s+/)[0]
+          : m.education;
 
         const linkedinBtn = m.linkedin
           ? `<a href="${esc(m.linkedin)}" target="_blank" class="alumni-card__link" title="LinkedIn">${SVG_LI}</a>`
@@ -731,10 +746,15 @@
             <div class="alumni-card__body">
               <div class="alumni-card__name">${esc(m.name)}</div>
               <div class="alumni-card__sep"></div>
-              <p class="alumni-card__position">${esc(position)}</p>
-              <div class="alumni-card__meta">
-                <div class="alumni-card__meta-row">${SVG_EDU}${esc(m.education)}</div>
-                <div class="alumni-card__meta-row">${SVG_CAL}${esc(m.year)}</div>
+              <p class="alumni-card__position">${position ? esc(position) : ''}</p>
+              <div class="alumni-card__meta${showEducation
+                ? (latestEducationOnly ? ' alumni-card__meta--compact-education' : ' alumni-card__meta--with-education')
+                : ''}">
+                <div class="alumni-card__meta-row">${SVG_EDU}${esc(secondary)}</div>
+                ${showEducation && displayedEducation
+                  ? `<div class="alumni-card__meta-row">${SVG_EDU}${esc(displayedEducation)}</div>`
+                  : ''}
+                <div class="alumni-card__meta-row">${SVG_CAL}${esc(formatLabPeriod(m))}</div>
               </div>
               <div class="alumni-card__links">${linkedinBtn}${emailBtn}</div>
             </div>
@@ -777,10 +797,10 @@
             <div class="alumni-item__photo">${photoContent}</div>
             <div class="alumni-item__info">
               <div class="alumni-item__name">${esc(m.name)}</div>
-              <div class="alumni-item__detail">${esc(m.detail)}</div>
+              ${m.currentPosition ? `<div class="alumni-item__detail">${esc(m.currentPosition)}</div>` : ''}
             </div>
             ${linkedinBtn}
-            <span class="alumni-item__year">${esc(m.year)}</span>
+            <span class="alumni-item__year">${esc(endDateOnly(m))}</span>
           </div>`;
       }
 
@@ -802,7 +822,14 @@
               <div class="alumni-accordion__content">
                 <div class="alumni-accordion__inner">
                   <div class="alumni-card-grid">
-                    ${g.members.map(renderAlumniCard).join('')}
+                    ${g.members.map(m => renderAlumniCard(
+                      m,
+                      g.group === 'Undergraduate & Intern Alumni',
+                      g.group === "Master's Alumni" ||
+                        g.group === 'PhD Alumni' ||
+                        g.group === 'Postdoc & Research Staff Alumni',
+                      g.group === 'Postdoc & Research Staff Alumni'
+                    )).join('')}
                   </div>
                 </div>
               </div>

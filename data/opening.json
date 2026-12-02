@@ -1,0 +1,51 @@
+{
+  "contact": {
+    "email": "mislab.talent@gmail.com",
+    "subject": "Application – Manufacturing and Intelligent Systems (MIS) Lab",
+    "intro": "To apply for an advertised position, email the MIS Lab with the following information:",
+    "checklist": [
+      {
+        "title": "Specify the position",
+        "detail": "Include the exact position title and the research area that interests you."
+      },
+      {
+        "title": "Summarize your experience",
+        "detail": "Briefly describe relevant research, technical skills, projects, and publications."
+      },
+      {
+        "title": "Note external funding",
+        "detail": "Mention any scholarships or fellowships you hold or plan to apply for."
+      },
+      {
+        "title": "Attach your CV",
+        "detail": "Include your GPA, research background, technical expertise, and publications, if applicable."
+      }
+    ]
+  },
+  "positions": [
+    {
+      "id": "phd-smart-agriculture-knowledge-learning",
+      "title": "Knowledge Representation and Learning for Smart Agriculture",
+      "tags": [
+        { "label": "PhD", "style": "phd" },
+        { "label": "Open", "style": "open" },
+        { "label": "Funded", "style": "funded" }
+      ],
+      "summary": "This project focuses on modeling, integrating, and applying agricultural knowledge for intelligent decision-making in digital farming systems. The research sits at the intersection of knowledge representation, machine learning, and smart agriculture, with the goal of enabling AI-driven insights for next-generation food systems.",
+      "requirements": [
+        "Master's degree in Computer Science, Engineering, Artificial Intelligence, or a closely related field",
+        "Proficiency in programming (Python, C++/C#, or MATLAB mandatory)",
+        "Experience with ontology engineering or knowledge graph construction",
+        "Background in machine learning or deep learning with structured or unstructured data",
+        "Ability to work with agricultural data fusion and multi-source datasets",
+        "Strong work ethic, communication skills, and ability to collaborate in a team environment"
+      ],
+      "researchAreas": [
+        "Knowledge representation and knowledge graphs",
+        "Machine learning and artificial intelligence",
+        "Agricultural data fusion",
+        "Smart agriculture and digital farming"
+      ]
+    }
+  ]
+}

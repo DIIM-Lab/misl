@@ -1,536 +1,785 @@
 {
-  "pi": {
-    "name": "Dr. Sheng Yang",
-    "role": "Associate Professor in Digital Transformation / Industrial AI",
-    "university": "University of Guelph",
-    "photo": "../images/people/sheng_yang.jpg",
-    "links": {
-      "profile": "https://www.uoguelph.ca/engineering/people/sheng-yang-phd-peng",
-      "scholar": "https://scholar.google.ca/citations?user=gJwNDIYAAAAJ&hl=en",
-      "linkedin": "https://www.linkedin.com/in/sheng-yang-30b906124/",
-      "email": "syang19@uoguelph.ca"
-    },
-    "education": [
-      { "degree": "Ph.D", "field": "Mechanical Engineering", "institution": "McGill University", "years": "2019" },
-      { "degree": "M.S", "field": "Aerospace Engineering", "institution": "Northwestern Polytechnical University", "years": "2014" },
-      { "degree": "B.S", "field": "Manufacturing Engineering", "institution": "Northwestern Polytechnical University", "years": "2011" }
-    ],
-    "awards": [
-      "University Research Excellence Award (2025)",
-      "SME Outstanding Young Manufacturing Engineer Award (2025)",
-      "CIEI Outstanding Paper Nomination Award (2024)",
-      "CSME Best Student Paper Award (2024)",
-      "CEPS Assistant Professor Research Excellence Award (2023)",
-      "ACU Blue Charter Fellowship (2019)",
-      "ASME IDETC/CIE Best Paper Award (2018)",
-      "Chinese Government Award for Outstanding Self-Financed Students Abroad (2017)"
-    ]
-  },
-  "current": [
-    {
-      "group": "PhD Students",
-      "members": [
-        {
-          "name": "Enshen Zhu",
-          "degree": "PhD Student",
-          "start": "2023.09",
-          "topic": "Human digital twin modeling and simulation",
-          "education": "M.S. University of Guelph · B.S. University of Toronto",
-          "email": "enshen@uoguelph.ca",
-          "period": "2023.09 – Present",
-          "photo": "../images/people/enshen_zhu.jpg",
-          "linkedin": "https://www.linkedin.com/in/enshen-zhu/"
-        },
-        {
-          "name": "Mohammad Vahid Ehteshamfar",
-          "degree": "PhD Student",
-          "start": "2023.09",
-          "topic": "Digital twin for smart additive manufacturing",
-          "education": "M.S. Amirkabir University of Technology · B.S. Babol Noshiravani University of Technology",
-          "email": "mehtesha@uoguelph.ca",
-          "period": "2023.09 – Present",
-          "photo": "../images/people/mohammad_vahid_ehteshamfar.jpg",
-          "linkedin": "https://www.linkedin.com/in/mohammad-vahid-ehteshamfar/"
-        },
-        {
-          "name": "Pranjali Sagar",
-          "degree": "PhD Student",
-          "start": "2024.09",
-          "topic": "AI for novel Agrifood applications",
-          "education": "M.S. University of Guelph · B.S. University of Pune",
-          "email": "psagar@uoguelph.ca",
-          "period": "2024.09 – Present",
-          "photo": "../images/people/pranjali_sagar.jpg",
-          "linkedin": "https://www.linkedin.com/in/pranjali-sagar-1834271a0/"
-        },
-        {
-          "name": "Zichen Wang",
-          "degree": "PhD Student",
-          "start": "2025.03",
-          "topic": "Personalized robot learning",
-          "education": "M.S. University of Guelph · B.S. Carnegie Mellon University",
-          "email": "zwang68@uoguelph.ca",
-          "period": "2025.03 – Present",
-          "photo": "../images/people/zichen_wang.jpg",
-          "linkedin": ""
-        }
-      ]
-    },
-    {
-      "group": "Master's Students",
-      "members": [
-        {
-          "name": "Syad Khwajazada",
-          "degree": "Master's Student",
-          "start": "2025.01",
-          "topic": "Human-robot collaboration for assembly",
-          "education": "B.S. University of Guelph",
-          "email": "skhwajaz@uoguelph.ca",
-          "period": "2025.01 – Present",
-          "photo": "../images/people/syad_khwajazada.jpg",
-          "linkedin": ""
-        },
-        {
-          "name": "Umair Asim",
-          "degree": "Master's Student",
-          "start": "2026.01",
-          "topic": "Human-AI collaboration in nuclear operations",
-          "education": "B.S. National University of Sciences and Technology",
-          "email": "asimu@uoguelph.ca",
-          "period": "2026.01 – Present",
-          "photo": "../images/people/umair_asim.jpg",
-          "linkedin": "https://www.linkedin.com/in/umairasim1326/"
-        },
-        {
-          "name": "Hussein Abdulsada",
-          "degree": "Master's Student",
-          "start": "2026.05",
-          "topic": "Virtual robot learning",
-          "education": "B.S. McMaster University",
-          "email": "habdulsa@uoguelph.ca",
-          "period": "2026.05 – Present",
-          "photo": "../images/people/hussein_abdulsada.jpg",
-          "linkedin": "https://www.linkedin.com/in/hussein-abdulsada/"
-        },
-        {
-          "name": "Kendal Cabral",
-          "degree": "Master's Student",
-          "start": "2026.05",
-          "topic": "Soilless growing media design",
-          "education": "B.S. University of British Columbia",
-          "email": "kcabra01@uoguelph.ca",
-          "period": "2026.05 – Present",
-          "photo": "../images/people/kendal_cabral.jpg",
-          "linkedin": "https://www.linkedin.com/in/kendal-cabral-922806344/"
-        },
-        {
-          "name": "Mohammadreza Zare",
-          "degree": "Master's Student",
-          "start": "2026.09",
-          "topic": "Soilless growing media knowledge representation and learning",
-          "education": "B.S. University of Tehran",
-          "email": "zare@uoguelph.ca",
-          "period": "2026.09 – Present",
-          "photo": "../images/people/mohammadreza_zare.jpg",
-          "linkedin": ""
-        },
-        {
-          "name": "Hunter Adelson",
-          "degree": "Master's Student",
-          "start": "2026.09",
-          "topic": "UAV for strawberry pollination",
-          "education": "B.S. University of Guelph",
-          "email": "hadelson@uoguelph.ca",
-          "period": "2026.09 – Present",
-          "photo": "../images/people/hunter_adelson.jpg",
-          "linkedin": "https://www.linkedin.com/in/hunter-adelson-019414271/"
-        },
-        {
-          "name": "Saim Azfar",
-          "degree": "Master's Student",
-          "start": "2026.09",
-          "topic": "Human-AI collaboration for nuclear power plant",
-          "education": "B.S. York University",
-          "email": "azfars@uoguelph.ca",
-          "period": "2026.09 – Present",
-          "photo": "../images/people/saim_azfar.jpg",
-          "linkedin": ""
-        }
-      ]
-    },
-    {
-      "group": "Undergraduate Students",
-      "members": [
-        {
-          "name": "Mostafa Radwan",
-          "degree": "URA",
-          "start": "2026.05",
-          "topic": "Robotic gripper design",
-          "education": "Systems and Computing Engineering, University of Guelph",
-          "email": "mradwan@uoguelph.ca",
-          "period": "2026.05 – Present",
-          "photo": "../images/people/mostafa_radwan.jpg",
-          "linkedin": ""
-        }
+    "pi":  {
+               "name":  "Dr. Sheng Yang",
+               "role":  "Associate Professor in Digital Transformation / Industrial AI",
+               "university":  "University of Guelph",
+               "photo":  "../images/people/sheng_yang.jpg",
+               "links":  {
+                             "profile":  "https://www.uoguelph.ca/engineering/people/sheng-yang-phd-peng",
+                             "scholar":  "https://scholar.google.ca/citations?user=gJwNDIYAAAAJ\u0026hl=en",
+                             "linkedin":  "https://www.linkedin.com/in/sheng-yang-30b906124/",
+                             "email":  "syang19@uoguelph.ca"
+                         },
+               "education":  [
+                                 {
+                                     "degree":  "Ph.D",
+                                     "field":  "Mechanical Engineering",
+                                     "institution":  "McGill University",
+                                     "years":  "2019"
+                                 },
+                                 {
+                                     "degree":  "M.S",
+                                     "field":  "Aerospace Engineering",
+                                     "institution":  "Northwestern Polytechnical University",
+                                     "years":  "2014"
+                                 },
+                                 {
+                                     "degree":  "B.S",
+                                     "field":  "Manufacturing Engineering",
+                                     "institution":  "Northwestern Polytechnical University",
+                                     "years":  "2011"
+                                 }
+                             ],
+               "awards":  [
+                              "University Research Excellence Award (2025)",
+                              "SME Outstanding Young Manufacturing Engineer Award (2025)",
+                              "CIEI Outstanding Paper Nomination Award (2024)",
+                              "CSME Best Student Paper Award (2024)",
+                              "CEPS Assistant Professor Research Excellence Award (2023)",
+                              "ACU Blue Charter Fellowship (2019)",
+                              "ASME IDETC/CIE Best Paper Award (2018)",
+                              "Chinese Government Award for Outstanding Self-Financed Students Abroad (2017)"
+                          ]
+           },
+    "current":  [
+                    {
+                        "group":  "Postdoc and Research Staff",
+                        "members":  [
 
-      ]
-    }
-  ],
-  "alumni": [
-    {
-      "group": "Postdoc & Research Staff Alumni",
-      "members": [
-        {
-          "name": "Dr. Junfei Li",
-          "detail": "Postdoctoral Fellow → Assistant Professor, Lakehead University",
-          "education": "Ph.D. University of Guelph · B.S. Chongqing University of Posts and Telecommunications",
-          "photo": "../images/people/junfei_li.jpg",
-          "linkedin": "https://www.linkedin.com/in/junfei-li-844471293/",
-          "year": "2022 – 2024"
-        },
-        {
-          "name": "Dr. Ahmad Naser",
-          "detail": "Research Associate → Assistant Professor, University of Manitoba",
-          "education": "Ph.D. University of Guelph · M.S. American University of Sharjah · B.S. American University of Sharjah",
-          "photo": "../images/people/ahmad_naser.jpg",
-          "linkedin": "",
-          "year": "2023 – 2024"
-        },
-        {
-          "name": "Charity Yeboaa",
-          "detail": "Research Intern — Industry big data analytics",
-          "education": "M.S. University of Guelph · B.S. University for Development Studies",
-          "photo": "../images/people/charity_yeboaa.jpg",
-          "linkedin": "",
-          "year": "2022 – 2023"
-        },
-        {
-          "name": "Tony Zhang",
-          "detail": "Research Intern — Industry big data analytics",
-          "education": "M.S. University of Guelph · B.S. University of Toronto",
-          "photo": "../images/people/tony_zhang.jpg",
-          "linkedin": "https://www.linkedin.com/in/tony19990329/",
-          "year": "2022 – 2023"
-        },
-        {
-          "name": "Jonathan Millman",
-          "detail": "Research Assistant — Novel optimized cores for multi-blast sandwich shields",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/jonathan_millman.jpg",
-          "linkedin": "",
-          "year": "2021 – 2021"
-        }
-      ]
-    },
-    {
-      "group": "PhD Alumni",
-      "members": [
-        {
-          "name": "Vahid Haseltalab",
-          "detail": "PhD, Mechanical Engineering → Postdoctoral Fellow, Toronto Metropolitan University",
-          "education": "M.S. Middle East Technical University · B.S. Mashhad Technical University",
-          "photo": "../images/people/vahid_haseltalab.jpg",
-          "linkedin": "https://www.linkedin.com/in/vhaseltalab/",
-          "year": "2021 – 2025"
-        },
-        {
-          "name": "Ahmad Naser",
-          "detail": "PhD, Mechanical Engineering → Assistant Professor, University of Manitoba",
-          "education": "M.S. American University of Sharjah · B.S. American University of Sharjah",
-          "photo": "../images/people/ahmad_naser.jpg",
-          "linkedin": "",
-          "year": "2020 – 2023"
-        }
-      ]
-    },
-    {
-      "group": "Master's Alumni",
-      "members": [
-        {
-          "name": "Alireza Naseri",
-          "detail": "Master's, Engineering Systems & Computing → Research Associate, University of Guelph",
-          "education": "B.S. K.N. Toosi University of Technology",
-          "photo": "../images/people/alireza_naseri.jpg",
-          "linkedin": "",
-          "year": "2024 – 2026"
-        },
-        {
-          "name": "Da Long",
-          "detail": "Master's, Mechanical Engineering → PhD Student, UBC",
-          "education": "B.S. Beihang University",
-          "photo": "../images/people/da_long.jpg",
-          "linkedin": "",
-          "year": "2023 – 2025"
-        },
-        {
-          "name": "Anna Mafor",
-          "detail": "Master's, Engineering Systems & Computing → PhD Student, University of Guelph",
-          "education": "B.S. University of Bamenda",
-          "photo": "../images/people/anna_mafor.jpg",
-          "linkedin": "",
-          "year": "2023 – 2025"
-        },
-        {
-          "name": "Zezhong Yu",
-          "detail": "Master's, Computer Engineering → Research Assistant, University of Guelph",
-          "education": "M.S. University of Science and Technology of China · B.S. Shandong Normal University",
-          "photo": "../images/people/zezhong_yu.jpg",
-          "linkedin": "",
-          "year": "2023 – 2025"
-        },
-        {
-          "name": "Manal Behih",
-          "detail": "Master's, Engineering Systems & Computing → Electrical Engineering Technologist, Edge Design & Engineering",
-          "education": "B.S. McMaster University",
-          "photo": "../images/people/manal_behih.jpg",
-          "linkedin": "",
-          "year": "2023 – 2025"
-        },
-        {
-          "name": "Patrick Haynes",
-          "detail": "Master's, Mechanical Engineering → Mechanical Engineer, Westinghouse Canada",
-          "education": "B.S. Queen's University",
-          "photo": "../images/people/patrick_haynes.jpg",
-          "linkedin": "",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Vipul Patel",
-          "detail": "Master's, Mechanical Engineering",
-          "education": "B.S. G.H. Patel College of Engineering and Technology",
-          "photo": "../images/people/vipul_patel.jpg",
-          "linkedin": "",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Carter Powell",
-          "detail": "Master's, Mechanical Engineering → Director of R&D, NEEB Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/carter_powell.jpg",
-          "linkedin": "https://www.linkedin.com/in/carter-p/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Md Tahmid Bin Touhid",
-          "detail": "Master's, Engineering Systems & Computing → Research Assistant, University of Guelph",
-          "education": "B.S. University of Malaya",
-          "photo": "../images/people/md_tahmid_bin_touhid.jpg",
-          "linkedin": "https://www.linkedin.com/in/tahmid-touhid/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Sayed Amirhossein Mirahmadi",
-          "detail": "Master's, Computer Engineering → Software Design Engineer, AGDATA",
-          "education": "B.S. University of Shahrekord",
-          "photo": "../images/people/sayed_amirhossein_mirahmadi.jpg",
-          "linkedin": "https://www.linkedin.com/in/amirhm97/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Jimit Vyas",
-          "detail": "Master's, Mechanical Engineering",
-          "education": "B.S. Gujarat Technological University",
-          "photo": "../images/people/jimit_vyas.jpg",
-          "linkedin": "https://www.linkedin.com/in/jimit-vyas-1b042519b/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Nilmadhav Godhani",
-          "detail": "Master's, Mechanical Engineering",
-          "education": "B.S. Gujarat Technological University",
-          "photo": "../images/people/nilmadhav_godhani.png",
-          "linkedin": "https://www.linkedin.com/in/nilmadhav-godhani-6a920616a/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Puravkumar Patel",
-          "detail": "Master's, Mechanical Engineering",
-          "education": "B.S. A D Patel Institute of Technology",
-          "photo": "../images/people/puravkumar_patel.jpg",
-          "linkedin": "https://www.linkedin.com/in/patel-purav-0a5724148/",
-          "year": "2021 – 2023"
-        },
-        {
-          "name": "Akash Shashikant Tiwari",
-          "detail": "Master's, Mechanical Engineering → Quality Control Engineer, Linamar",
-          "education": "B.S. SVKM's NMIMS University",
-          "photo": "../images/people/akash_shashikant_tiwari.jpg",
-          "linkedin": "",
-          "year": "2020 – 2022"
-        },
-        {
-          "name": "Purvatya Vishwash Patel",
-          "detail": "Master's, Mechanical Engineering → Instructional Designer, Canada Life",
-          "education": "B.S. Uka Tarsadia University",
-          "photo": "../images/people/purvatya_vishwash_patel.jpg",
-          "linkedin": "https://www.linkedin.com/in/purvatya/",
-          "year": "2020 – 2021"
-        },
-        {
-          "name": "Pinkesh Patel",
-          "detail": "Master's, Mechanical Engineering → Project Control Coordinator, BWXT Canada",
-          "education": "B.S. Sardar Patel University",
-          "photo": "../images/people/pinkesh_patel.jpg",
-          "linkedin": "https://www.linkedin.com/in/pinkesh-patel88/",
-          "year": "2020 – 2021"
-        },
-        {
-          "name": "Mrunal Sangramsinh Marne",
-          "detail": "Master's, Engineering Systems & Computing → Software Test Engineer, TCS",
-          "education": "B.S. Sardar Vallabhai Patel Institute of Technology",
-          "photo": "../images/people/mrunal_sangramsinh_marne.jpg",
-          "linkedin": "https://www.linkedin.com/in/mrunalmarne/",
-          "year": "2020 – 2020"
-        },
-        {
-          "name": "Manan Desai",
-          "detail": "Master's, Engineering Systems & Computing → Software Test Engineer, TCS",
-          "education": "B.S. Charusat University",
-          "photo": "../images/people/manan_desai.jpg",
-          "linkedin": "https://www.linkedin.com/in/manandesai98/",
-          "year": "2020 – 2020"
-        }
-      ]
-    },
-    {
-      "group": "Undergraduate & Intern Alumni",
-      "members": [
-          {
-            "name": "Yiying Mo",
-          "detail": "Mitacs Intern, Computer Science",
-          "education": "B.S. South China Agricultural University",
-          "photo": "../images/people/yiying_mo.JPG",
-          "linkedin": "",
-          "year": "2026"
-        },
-        {
-          "name": "Arwa Mahwash",
-          "detail": "Mitacs Intern, Computer Science, University of Engineering and Technology, Lahore",
-          "photo": "../images/people/arwa_mahwash.jpg",
-          "linkedin": "",
-          "year": "2026"
-        },
-        {
-          "name": "Ahmad Alwan",
-          "detail": "URA, Computer Engineering, University of Guelph",
-          "education": "B.S. University of Guelph",
-          "photo": "",
-          "linkedin": "",
-          "year": "2026"
-        },
-        {
-          "name": "Abdelrhman Aldeeb",
-          "detail": "URA, Computer Engineering, McMaster University",
-          "education": "B.S. McMaster University",
-          "photo": "",
-          "linkedin": "",
-          "year": "2026"
-        },
-        {
-          "name": "Sebastian Valencia",
-          "detail": "Mitacs Globalink Intern, Engineering Physics",
-          "education": "B.S. Universidad Nacional de Colombia",
-          "photo": "../images/people/sebastian_valencia.jpg",
-          "linkedin": "https://www.linkedin.com/in/sebasgaviriav/",
-          "year": "2025"
-        },
-        {
-          "name": "Timothy Khan",
-          "detail": "USRA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/timothy_khan.jpg",
-          "linkedin": "",
-          "year": "2025"
-        },
-        {
-          "name": "Jasmun Banwait",
-          "detail": "URA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/jasmun_banwait.jpg",
-          "linkedin": "",
-          "year": "2024 – 2025"
-        },
-        {
-          "name": "Vidhi Patel",
-          "detail": "URA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/vidhi_patel.jpg",
-          "linkedin": "",
-          "year": "2024"
-        },
-        {
-          "name": "Alejandro Moreno",
-          "detail": "Mitacs Globalink Intern, Mechanical Engineering",
-          "education": "B.S. Universidad Nacional de Colombia",
-          "photo": "../images/people/alejandro_moreno.jpg",
-          "linkedin": "https://www.linkedin.com/in/alejandro-pineros-moreno/",
-          "year": "2024"
-        },
-        {
-          "name": "Saloni Upadhyay",
-          "detail": "Mitacs Globalink Intern, Mechanical Engineering",
-          "education": "B.S. Dayalbagh Educational Institute",
-          "photo": "../images/people/saloni_upadhyay.jpg",
-          "linkedin": "",
-          "year": "2024"
-        },
-        {
-          "name": "Yasser Hariri",
-          "detail": "URA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/yasser_hariri.jpg",
-          "linkedin": "",
-          "year": "2023"
-        },
-        {
-          "name": "Celina Zhou",
-          "detail": "URA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/celina_zhou.jpg",
-          "linkedin": "",
-          "year": "2023"
-        },
-        {
-          "name": "Xiaoqing Zhao",
-          "detail": "URA, Mechanical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/xiaoqing_zhao.jpg",
-          "linkedin": "",
-          "year": "2023"
-        },
-        {
-          "name": "Taha Memon",
-          "detail": "URA, Computer Science",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/taha_memon.jpg",
-          "linkedin": "",
-          "year": "2023"
-        },
-        {
-          "name": "Kritika Khanna",
-          "detail": "URA, Biomedical Engineering",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/kritika_khanna.jpg",
-          "linkedin": "",
-          "year": "2023"
-        },
-        {
-          "name": "Theodore Oskroba",
-          "detail": "USRA, Computer Science",
-          "education": "B.S. University of Guelph",
-          "photo": "../images/people/theodore_oskroba.jpg",
-          "linkedin": "",
-          "year": "2022"
-        },
-        {
-          "name": "Japhet Geonel Kijoe",
-          "detail": "Mitacs Globalink Intern, Mechanical Engineering",
-          "education": "B.S. Vellore Institute of Technology",
-          "photo": "../images/people/japhet_geonel_kijoe.jpg",
-          "linkedin": "",
-          "year": "2022"
-        }
-      ]
-    }
-  ]
+                                    ]
+                    },
+                    {
+                        "group":  "PhD Students",
+                        "members":  [
+                                        {
+                                            "name":  "Enshen Zhu",
+                                            "program":  "PhD Student, Systems and Computing",
+                                            "researchTopic":  "Human digital twin modeling and simulation",
+                                            "education":  "M.S. University of Guelph · B.S. University of Toronto",
+                                            "start":  "2023.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "enshen@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/enshen-zhu/",
+                                            "photo":  "../images/people/enshen_zhu.jpg"
+                                        },
+                                        {
+                                            "name":  "Mohammad Vahid Ehteshamfar",
+                                            "program":  "PhD Student, Mechanical Engineering",
+                                            "researchTopic":  "Digital twin for smart additive manufacturing",
+                                            "education":  "M.S. Amirkabir University of Technology · B.S. Babol Noshiravani University of Technology",
+                                            "start":  "2023.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "mehtesha@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/mohammad-vahid-ehteshamfar/",
+                                            "photo":  "../images/people/mohammad_vahid_ehteshamfar.jpg"
+                                        },
+                                        {
+                                            "name":  "Pranjali Sagar",
+                                            "program":  "PhD Student, Systems and Computing",
+                                            "researchTopic":  "AI for novel Agrifood applications",
+                                            "education":  "M.S. University of Guelph · B.S. University of Pune",
+                                            "start":  "2024.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "psagar@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/pranjali-sagar-1834271a0/",
+                                            "photo":  "../images/people/pranjali_sagar.jpg"
+                                        },
+                                        {
+                                            "name":  "Zichen Wang",
+                                            "program":  "PhD Student, Computer Engineering",
+                                            "researchTopic":  "Personalized robot learning",
+                                            "education":  "M.S. University of Guelph · B.S. Carnegie Mellon University",
+                                            "start":  "2025.03",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "zwang68@uoguelph.ca",
+                                            "linkedin":  "",
+                                            "photo":  "../images/people/zichen_wang.jpg"
+                                        }
+                                    ]
+                    },
+                    {
+                        "group":  "Master\u0027s Students",
+                        "members":  [
+                                        {
+                                            "name":  "Syad Khwajazada",
+                                            "program":  "Master\u0027s Student, Computer Engineering",
+                                            "researchTopic":  "Human-robot collaboration for assembly",
+                                            "education":  "B.S. University of Guelph",
+                                            "start":  "2025.01",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "skhwajaz@uoguelph.ca",
+                                            "linkedin":  "",
+                                            "photo":  "../images/people/syad_khwajazada.jpg"
+                                        },
+                                        {
+                                            "name":  "Umair Asim",
+                                            "program":  "Master\u0027s Student, Mechatronic Engineering",
+                                            "researchTopic":  "Human-AI collaboration in nuclear operations",
+                                            "education":  "B.S. National University of Sciences and Technology",
+                                            "start":  "2026.01",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "asimu@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/umairasim1326/",
+                                            "photo":  "../images/people/umair_asim.jpg"
+                                        },
+                                        {
+                                            "name":  "Hussein Abdulsada",
+                                            "program":  "Master\u0027s Student, Systems and Computing",
+                                            "researchTopic":  "Virtual robot learning",
+                                            "education":  "B.S. McMaster University",
+                                            "start":  "2026.05",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "habdulsa@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/hussein-abdulsada/",
+                                            "photo":  "../images/people/hussein_abdulsada.jpg"
+                                        },
+                                        {
+                                            "name":  "Kendal Cabral",
+                                            "program":  "Master\u0027s Student, Environmental Science",
+                                            "researchTopic":  "Soilless growing media design",
+                                            "education":  "B.S. University of British Columbia",
+                                            "start":  "2026.05",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "kcabra01@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/kendal-cabral-922806344/",
+                                            "photo":  "../images/people/kendal_cabral.jpg"
+                                        },
+                                        {
+                                            "name":  "Mohammadreza Zare",
+                                            "program":  "Master\u0027s Student, Computer Science",
+                                            "researchTopic":  "Soilless growing media knowledge representation and learning",
+                                            "education":  "B.S. University of Tehran",
+                                            "start":  "2026.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "zare@uoguelph.ca",
+                                            "linkedin":  "",
+                                            "photo":  "../images/people/mohammadreza_zare.jpg"
+                                        },
+                                        {
+                                            "name":  "Hunter Adelson",
+                                            "program":  "Master\u0027s Student, Computer Engineering",
+                                            "researchTopic":  "UAV for strawberry pollination",
+                                            "education":  "B.S. University of Guelph",
+                                            "start":  "2026.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "hadelson@uoguelph.ca",
+                                            "linkedin":  "https://www.linkedin.com/in/hunter-adelson-019414271/",
+                                            "photo":  "../images/people/hunter_adelson.jpg"
+                                        },
+                                        {
+                                            "name":  "Saim Azfar",
+                                            "program":  "Master\u0027s Student, Computer Science",
+                                            "researchTopic":  "Human-AI collaboration for nuclear power plant",
+                                            "education":  "B.S. York University",
+                                            "start":  "2026.09",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "azfars@uoguelph.ca",
+                                            "linkedin":  "",
+                                            "photo":  "../images/people/saim_azfar.jpg"
+                                        }
+                                    ]
+                    },
+                    {
+                        "group":  "Undergraduate Students",
+                        "members":  [
+                                        {
+                                            "name":  "Mostafa Radwan",
+                                            "program":  "URA",
+                                            "researchTopic":  "Robotic gripper design",
+                                            "education":  "B.S. University of Guelph",
+                                            "start":  "2026.05",
+                                            "end":  "",
+                                            "currentPosition":  "",
+                                            "email":  "mradwan@uoguelph.ca",
+                                            "linkedin":  "",
+                                            "photo":  "../images/people/mostafa_radwan.jpg"
+                                        }
+                                    ]
+                    }
+                ],
+    "alumni":  [
+                   {
+                       "group":  "Postdoc \u0026 Research Staff Alumni",
+                       "members":  [
+                                       {
+                                           "name":  "Mohammadreza Zare",
+                                           "program":  "Research Assistant",
+                                           "researchTopic":  "Soilless growing media knowledge representation and learning",
+                                           "education":  "B.S. University of Tehran",
+                                           "start":  "2026.01",
+                                           "end":  "2026.08",
+                                           "currentPosition":  "Master's Student, University of Guelph",
+                                           "email":  "zare@uoguelph.ca",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/mohammadreza_zare.jpg"
+                                       },
+                                       {
+                                           "name":  "Zezhong Yu",
+                                           "program":  "Research Assistant",
+                                           "researchTopic":  "Human-robot collaboration",
+                                           "education":  "M.S. University of Science and Technology of China · B.S. Shandong Normal University",
+                                           "start":  "2025.01",
+                                           "end":  "2025.04",
+                                           "currentPosition":  "Software Engineer, Alten Canada",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/zezhong-yu/",
+                                           "photo":  "../images/people/zezhong_yu.jpg"
+                                       },
+                                       {
+                                           "name":  "Dr. Ahmad Naser",
+                                           "program":  "Research Associate",
+                                           "researchTopic":  "",
+                                           "education":  "Ph.D. University of Guelph · M.S. American University of Sharjah · B.S. American University of Sharjah",
+                                           "start":  "2024.02",
+                                           "end":  "2024.06",
+                                           "currentPosition":  "Assistant Professor, University of Manitoba",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/ahmad_naser.jpg"
+                                       },
+                                       {
+                                           "name":  "Dr. Junfei Li",
+                                           "program":  "Postdoctoral Fellow",
+                                           "researchTopic":  "",
+                                           "education":  "Ph.D. University of Guelph · B.S. Chongqing University of Posts and Telecommunications",
+                                           "start":  "2023.09",
+                                           "end":  "2024.09",
+                                           "currentPosition":  "Assistant Professor, Lakehead University",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/junfei-li-844471293/",
+                                           "photo":  "../images/people/junfei_li.jpg"
+                                       },
+                                       {
+                                           "name":  "Charity Yeboaa",
+                                           "program":  "Research Intern",
+                                           "researchTopic":  "Industry big data analytics",
+                                           "education":  "M.S. University of Guelph · B.S. University for Development Studies",
+                                           "start":  "2023.09",
+                                           "end":  "2023.12",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/charity_yeboaa.jpg"
+                                       },
+                                       {
+                                           "name":  "Md Tahmid Bin Touhid",
+                                           "program":  "Research Assistant",
+                                           "researchTopic":  "Digital twin modeling and simulation",
+                                           "education":  "M.S. University of Guelph · B.S. University of Malaya",
+                                           "start":  "2023.09",
+                                           "end":  "2023.11",
+                                           "currentPosition":  "",
+                                           "email":  "mtouhid@uoguelph.ca",
+                                           "linkedin":  "https://www.linkedin.com/in/tahmid-touhid/",
+                                           "photo":  "../images/people/md_tahmid_bin_touhid.jpg"
+                                       },
+                                       {
+                                           "name":  "Tony Zhang",
+                                           "program":  "Research Intern",
+                                           "researchTopic":  "Industry big data analytics",
+                                           "education":  "M.S. University of Guelph · B.S. University of Toronto",
+                                           "start":  "2023.05",
+                                           "end":  "2023.09",
+                                           "currentPosition":  "Data Analyst, Treasury Board Secretariat",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/tony19990329/",
+                                           "photo":  "../images/people/tony_zhang.jpg"
+                                       },
+                                       {
+                                           "name":  "Mrunal Sangramsinh Marne",
+                                           "program":  "Research Assistant",
+                                           "researchTopic":  "Cloud-based digital twin platform development",
+                                           "education":  "M.Eng. University of Guelph · B.S. Sardar Vallabhai Patel Institute of Technology",
+                                           "start":  "2021.08",
+                                           "end":  "2022.08",
+                                           "currentPosition":  "Software Test Engineer, TCS",
+                                           "email":  "mmarne@uoguelph.ca",
+                                           "linkedin":  "https://www.linkedin.com/in/mrunalmarne/",
+                                           "photo":  "../images/people/mrunal_sangramsinh_marne.jpg"
+                                       },
+                                       {
+                                           "name":  "Jonathan Millman",
+                                           "program":  "Research Assistant",
+                                           "researchTopic":  "Novel optimized cores for multi-blast sandwich shields",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2021.05",
+                                           "end":  "2021.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/jonathan_millman.jpg"
+                                       }
+                                   ]
+                   },
+                   {
+                       "group":  "PhD Alumni",
+                       "members":  [
+                                       {
+                                           "name":  "Vahid Haseltalab",
+                                           "program":  "PhD, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "M.S. Middle East Technical University · B.S. Mashhad Technical University",
+                                           "start":  "2021.09",
+                                           "end":  "2025.12",
+                                           "currentPosition":  "Postdoctoral Fellow, Toronto Metropolitan University",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/vhaseltalab/",
+                                           "photo":  "../images/people/vahid_haseltalab.jpg"
+                                       },
+                                       {
+                                           "name":  "Ahmad Naser",
+                                           "program":  "PhD, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "M.S. American University of Sharjah · B.S. American University of Sharjah",
+                                           "start":  "2021.06",
+                                           "end":  "2023.12",
+                                           "currentPosition":  "Assistant Professor, University of Manitoba",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/ahmad_naser.jpg"
+                                       }
+                                   ]
+                   },
+                   {
+                       "group":  "Master\u0027s Alumni",
+                       "members":  [
+                                       {
+                                           "name":  "Alireza Naseri",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. K.N. Toosi University of Technology",
+                                           "start":  "2024.09",
+                                           "end":  "2026.04",
+                                           "currentPosition":  "Research Associate, University of Guelph",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/alireza_naseri.jpg"
+                                       },
+                                       {
+                                           "name":  "Da Long",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Beihang University",
+                                           "start":  "2024.01",
+                                           "end":  "2025.12",
+                                           "currentPosition":  "PhD Student, University of British Columbia",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/da_long.jpg"
+                                       },
+                                       {
+                                           "name":  "Anna Mafor",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Bamenda",
+                                           "start":  "2023.09",
+                                           "end":  "2025.08",
+                                           "currentPosition":  "PhD Student, University of Guelph",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/anna_mafor.jpg"
+                                       },
+                                       {
+                                           "name":  "Zezhong Yu",
+                                           "program":  "Master\u0027s, Computer Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "M.S. University of Science and Technology of China · B.S. Shandong Normal University",
+                                           "start":  "2025.01",
+                                           "end":  "2025.04",
+                                           "currentPosition":  "Software Engineer, Alten Canada",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/zezhong-yu/",
+                                           "photo":  "../images/people/zezhong_yu.jpg"
+                                       },
+                                       {
+                                           "name":  "Manal Behih",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. McMaster University",
+                                           "start":  "2024.01",
+                                           "end":  "2025.04",
+                                           "currentPosition":  "Electrical Engineering Technologist, Edge Design \u0026 Engineering",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/manal_behih.jpg"
+                                       },
+                                       {
+                                           "name":  "Patrick Haynes",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Queen\u0027s University",
+                                           "start":  "2021.09",
+                                           "end":  "2023.12",
+                                           "currentPosition":  "Mechanical Engineer, Westinghouse Canada",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/patrick_haynes.jpg"
+                                       },
+                                       {
+                                           "name":  "Vipul Patel",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. G.H. Patel College of Engineering and Technology",
+                                           "start":  "2023.04",
+                                           "end":  "2023.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/vipul_patel.jpg"
+                                       },
+                                       {
+                                           "name":  "Carter Powell",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2022.01",
+                                           "end":  "2023.08",
+                                           "currentPosition":  "Director of R\u0026D, NEEB Engineering",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/carter-p/",
+                                           "photo":  "../images/people/carter_powell.jpg"
+                                       },
+                                       {
+                                           "name":  "Md Tahmid Bin Touhid",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Malaya",
+                                           "start":  "2022.01",
+                                           "end":  "2023.08",
+                                           "currentPosition":  "Research Assistant, University of Guelph",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/tahmid-touhid/",
+                                           "photo":  "../images/people/md_tahmid_bin_touhid.jpg"
+                                       },
+                                       {
+                                           "name":  "Sayed Amirhossein Mirahmadi",
+                                           "program":  "Master\u0027s, Computer Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Shahrekord",
+                                           "start":  "2022.01",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "Software Design Engineer, AGDATA",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/amirhm97/",
+                                           "photo":  "../images/people/sayed_amirhossein_mirahmadi.jpg"
+                                       },
+                                       {
+                                           "name":  "Jimit Vyas",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Gujarat Technological University",
+                                           "start":  "2022.05",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/jimit-vyas-1b042519b/",
+                                           "photo":  "../images/people/jimit_vyas.jpg"
+                                       },
+                                       {
+                                           "name":  "Nilmadhav Godhani",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Gujarat Technological University",
+                                           "start":  "2022.07",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "Mechatronics and robotics technician, JLL Canada",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/nilmadhav-godhani-6a920616a/",
+                                           "photo":  "../images/people/nilmadhav_godhani.png"
+                                       },
+                                       {
+                                           "name":  "Puravkumar Patel",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. A D Patel Institute of Technology",
+                                           "start":  "2022.07",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "Failure analyst, Alstom",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/patel-purav-0a5724148/",
+                                           "photo":  "../images/people/puravkumar_patel.jpg"
+                                       },
+                                       {
+                                           "name":  "Akash Shashikant Tiwari",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. SVKM\u0027s NMIMS University",
+                                           "start":  "2022.05",
+                                           "end":  "2022.12",
+                                           "currentPosition":  "Quality Control Engineer, Linamar",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/akash_shashikant_tiwari.jpg"
+                                       },
+                                       {
+                                           "name":  "Purvatya Vishwash Patel",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Uka Tarsadia University",
+                                           "start":  "2021.07",
+                                           "end":  "2021.12",
+                                           "currentPosition":  "Instructional Designer, Canada Life",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/purvatya/",
+                                           "photo":  "../images/people/purvatya_vishwash_patel.jpg"
+                                       },
+                                       {
+                                           "name":  "Pinkesh Patel",
+                                           "program":  "Master\u0027s, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Sardar Patel University",
+                                           "start":  "2021.01",
+                                           "end":  "2021.12",
+                                           "currentPosition":  "Project Control Coordinator, BWXT Canada",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/pinkesh-patel88/",
+                                           "photo":  "../images/people/pinkesh_patel.jpg"
+                                       },
+                                       {
+                                           "name":  "Mrunal Sangramsinh Marne",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Sardar Vallabhai Patel Institute of Technology",
+                                           "start":  "2020.09",
+                                           "end":  "2020.12",
+                                           "currentPosition":  "Software Test Engineer, TCS",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/mrunalmarne/",
+                                           "photo":  "../images/people/mrunal_sangramsinh_marne.jpg"
+                                       },
+                                       {
+                                           "name":  "Manan Desai",
+                                           "program":  "Master\u0027s, Engineering Systems \u0026 Computing",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Charusat University",
+                                           "start":  "2020.09",
+                                           "end":  "2020.12",
+                                           "currentPosition":  "Software Test Engineer, TCS",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/manandesai98/",
+                                           "photo":  "../images/people/manan_desai.jpg"
+                                       }
+                                   ]
+                   },
+                   {
+                       "group":  "Undergraduate \u0026 Intern Alumni",
+                       "members":  [
+                                       {
+                                           "name":  "Yiying Mo",
+                                           "program":  "Mitacs Intern, Computer Science",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. South China Agricultural University",
+                                           "start":  "2026.06",
+                                           "end":  "2026.09",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/yiying_mo.JPG"
+                                       },
+                                       {
+                                           "name":  "Arwa Mahwash",
+                                           "program":  "Mitacs Intern, Computer Science",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Engineering and Technology, Lahore",
+                                           "start":  "2026.07",
+                                           "end":  "2027.10",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/arwa_mahwash.jpg"
+                                       },
+                                       {
+                                           "name":  "Ahmad Alwan",
+                                           "program":  "URA, Computer Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2026.05",
+                                           "end":  "2026.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  ""
+                                       },
+                                       {
+                                           "name":  "Abdelrhman Aldeeb",
+                                           "program":  "URA, Computer Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. McMaster University",
+                                           "start":  "2026.05",
+                                           "end":  "2026.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  ""
+                                       },
+                                       {
+                                           "name":  "Sebastian Valencia",
+                                           "program":  "Mitacs Globalink Intern, Engineering Physics",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Universidad Nacional de Colombia",
+                                           "start":  "2025.05",
+                                           "end":  "2025.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/sebasgaviriav/",
+                                           "photo":  "../images/people/sebastian_valencia.jpg"
+                                       },
+                                       {
+                                           "name":  "Timothy Khan",
+                                           "program":  "USRA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2025.05",
+                                           "end":  "2025.12",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/timothy_khan.jpg"
+                                       },
+                                       {
+                                           "name":  "Jasmun Banwait",
+                                           "program":  "URA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2024.05",
+                                           "end":  "2025.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/jasmun_banwait.jpg"
+                                       },
+                                       {
+                                           "name":  "Vidhi Patel",
+                                           "program":  "URA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2024.06",
+                                           "end":  "2024.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/vidhi_patel.jpg"
+                                       },
+                                       {
+                                           "name":  "Alejandro Moreno",
+                                           "program":  "Mitacs Globalink Intern, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Universidad Nacional de Colombia",
+                                           "start":  "2024.06",
+                                           "end":  "2024.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "https://www.linkedin.com/in/alejandro-pineros-moreno/",
+                                           "photo":  "../images/people/alejandro_moreno.jpg"
+                                       },
+                                       {
+                                           "name":  "Saloni Upadhyay",
+                                           "program":  "Mitacs Globalink Intern, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Dayalbagh Educational Institute",
+                                           "start":  "2024.06",
+                                           "end":  "2024.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/saloni_upadhyay.jpg"
+                                       },
+                                       {
+                                           "name":  "Yasser Hariri",
+                                           "program":  "URA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2023.01",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/yasser_hariri.jpg"
+                                       },
+                                       {
+                                           "name":  "Celina Zhou",
+                                           "program":  "URA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2023.02",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/celina_zhou.jpg"
+                                       },
+                                       {
+                                           "name":  "Xiaoqing Zhao",
+                                           "program":  "URA, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2023.01",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/xiaoqing_zhao.jpg"
+                                       },
+                                       {
+                                           "name":  "Taha Memon",
+                                           "program":  "URA, Computer Science",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2021.05",
+                                           "end":  "2023.04",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/taha_memon.jpg"
+                                       },
+                                       {
+                                           "name":  "Kritika Khanna",
+                                           "program":  "URA, Biomedical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2022.11",
+                                           "end":  "2023.01",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/kritika_khanna.jpg"
+                                       },
+                                       {
+                                           "name":  "Theodore Oskroba",
+                                           "program":  "USRA, Computer Science",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. University of Guelph",
+                                           "start":  "2021.10",
+                                           "end":  "2022.12",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/theodore_oskroba.jpg"
+                                       },
+                                       {
+                                           "name":  "Japhet Geonel Kijoe",
+                                           "program":  "Mitacs Globalink Intern, Mechanical Engineering",
+                                           "researchTopic":  "",
+                                           "education":  "B.S. Vellore Institute of Technology",
+                                           "start":  "2022.05",
+                                           "end":  "2022.08",
+                                           "currentPosition":  "",
+                                           "email":  "",
+                                           "linkedin":  "",
+                                           "photo":  "../images/people/japhet_geonel_kijoe.jpg"
+                                       }
+                                   ]
+                   }
+               ]
 }

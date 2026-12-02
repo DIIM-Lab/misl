@@ -290,6 +290,10 @@
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               Team
             </button>
+            <button class="nav-item" data-panel="openings-panel" onclick="switchPanel(this)">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+              Openings
+            </button>
           </div>
           <div class="nav-section">
             <div class="nav-section__label">Tools</div>
@@ -407,6 +411,47 @@
             </div>
           </div>
 
+          <!-- ══ OPENINGS PANEL ══════════════════════════════════════ -->
+          <div class="panel" id="openings-panel">
+            <div class="panel__header">
+              <h2 class="panel__title">Openings</h2>
+              <p class="panel__desc">Manage advertised positions and the shared application contact.</p>
+            </div>
+
+            <div class="tabs" id="openings-tabs">
+              <button class="tab-btn active" onclick="switchTab(this,'tab-positions','openings-tabs')">Positions</button>
+              <button class="tab-btn" onclick="switchTab(this,'tab-opening-contact','openings-tabs')">Application Contact</button>
+            </div>
+
+            <div class="tab-panel active" id="tab-positions">
+              <div class="card">
+                <div class="card__title">
+                  <span>Advertised Positions</span>
+                  <button class="btn btn--sm btn--primary" onclick="openPositionModal()">+ Add Position</button>
+                </div>
+                <div class="item-list" id="positions-editor"></div>
+              </div>
+            </div>
+
+            <div class="tab-panel" id="tab-opening-contact">
+              <div class="card">
+                <div class="card__title">
+                  <span>Application &amp; Contact</span>
+                  <button class="btn btn--sm btn--success" onclick="saveOpeningContact()">Save</button>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label>Email</label><input type="email" id="opening-email" /></div>
+                  <div class="form-group"><label>Email Subject</label><input type="text" id="opening-subject" /></div>
+                </div>
+                <div class="form-group"><label>Introduction</label><textarea id="opening-intro"></textarea></div>
+                <div class="form-group">
+                  <label>Application Checklist (one item per line: Title | Details)</label>
+                  <textarea id="opening-checklist" rows="8" placeholder="Attach your CV | Include your education and experience."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- ══ EXPORT PANEL ════════════════════════════════════════ -->
           <div class="panel" id="export-panel">
             <div class="panel__header">
@@ -438,6 +483,17 @@
                 <div class="export-card__desc">Team members and alumni — replace in <code>DIIMLAB/data/</code></div>
               </div>
               <button class="btn btn--primary btn--sm" onclick="downloadPeopleJson()">Download</button>
+            </div>
+
+            <div class="export-card">
+              <div class="export-card__icon">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
+              <div class="export-card__info">
+                <div class="export-card__name">data/opening.json</div>
+                <div class="export-card__desc">Positions and application contact — replace in <code>MISL/data/</code></div>
+              </div>
+              <button class="btn btn--primary btn--sm" onclick="downloadOpeningJson()">Download</button>
             </div>
 
             <div class="card" style="border-color:rgba(239,68,68,0.2);background:rgba(239,68,68,0.02);margin-top:8px;">
@@ -487,6 +543,7 @@
     ══════════════════════════════════════════════════════════════ */
     let homeData   = null;
     let peopleData = null;
+    let openingData = null;
 
     async function initDashboard() {
       document.getElementById('login-screen').style.display = 'none';
@@ -509,6 +566,13 @@
         pi: {}, current: [], alumni: []
       }));
 
+      // Openings
+      const oo = localStorage.getItem('mislab_opening_data');
+      openingData = oo ? tryParse(oo) : null;
+      if (!openingData) openingData = await fetch('../data/opening.json').then(r => r.json()).catch(() => ({
+        contact: { email: '', subject: '', intro: '', checklist: [] }, positions: []
+      }));
+
       renderAll();
     }
 
@@ -521,6 +585,8 @@
       renderEvents();
       renderCurrent();
       renderAlumni();
+      renderPositions();
+      renderOpeningContact();
     }
 
     /* ══════════════════════════════════════════════════════════════
@@ -529,6 +595,7 @@
     const PANEL_TITLES = {
       'home-panel': 'Home Page',
       'team-panel': 'Team',
+      'openings-panel': 'Openings',
       'export-panel': 'Export / Deploy'
     };
 
@@ -563,6 +630,7 @@
 
     function saveHome()   { localStorage.setItem('mislab_home_data',   JSON.stringify(homeData));   toast(); }
     function savePeople() { localStorage.setItem('mislab_people_data', JSON.stringify(peopleData)); toast(); }
+    function saveOpening() { localStorage.setItem('mislab_opening_data', JSON.stringify(openingData)); toast(); }
 
     /* ══════════════════════════════════════════════════════════════
        STATS
@@ -732,12 +800,19 @@
             <span>${esc(grp.group)} <span class="badge">${grp.members.length}</span></span>
             <button class="btn btn--sm btn--primary" onclick="openMemberModal(${gi})">+ Add Member</button>
           </div>
-          ${grp.members.map((m, mi) => memberRow(m, `openMemberModal(${gi},${mi})`, `delMember(${gi},${mi})`)).join('')}
+          ${grp.members.map((m, mi) => memberRow(
+            m,
+            `openMemberModal(${gi},${mi})`,
+            `delMember(${gi},${mi})`,
+            `openMoveToAlumniModal(${gi},${mi})`
+          )).join('')}
         </div>
       `).join('');
     }
 
-    function memberRow(m, editCall, delCall) {
+    function memberRow(m, editCall, delCall, moveCall = '') {
+      const period = m.start ? `${m.start} – ${m.end || 'Present'}` : '';
+      const summary = m.currentPosition || m.researchTopic || m.program || '';
       const avatarHtml = m.photo
         ? `<div class="member-row__avatar"><img src="${esc(m.photo)}" alt="" onerror="this.parentElement.textContent='👤'" /></div>`
         : `<div class="member-row__avatar">👤</div>`;
@@ -746,9 +821,10 @@
           ${avatarHtml}
           <div class="member-row__info">
             <div class="member-row__name">${esc(m.name)}</div>
-            <div class="member-row__detail">${esc(m.topic||'')}${m.period ? ' · '+esc(m.period) : ''}</div>
+            <div class="member-row__detail">${esc(summary)}${period ? ' · '+esc(period) : ''}</div>
           </div>
           <div class="member-row__actions">
+            ${moveCall ? `<button class="btn btn--sm btn--secondary" onclick="${moveCall}">Move to Alumni</button>` : ''}
             <button class="btn btn--sm btn--secondary" onclick="${editCall}">Edit</button>
             <button class="btn btn--sm btn--danger"    onclick="${delCall}">Remove</button>
           </div>
@@ -765,12 +841,14 @@
       modal(`
         <div class="modal__title">${mi >= 0 ? 'Edit' : 'Add'} Member — ${esc(peopleData.current[gi].group)}</div>
         <div class="form-group"><label>Full Name</label><input type="text" id="_mn" value="${m?esc(m.name):''}" /></div>
-        <div class="form-group"><label>Research Topic</label><input type="text" id="_mt" value="${m?esc(m.topic||''):''}" /></div>
+        <div class="form-group"><label>Program / Lab Role</label><input type="text" id="_mprogram" value="${m?esc(m.program||''):''}" placeholder="PhD, Mechanical Engineering" /></div>
+        <div class="form-group"><label>Research Topic</label><input type="text" id="_mt" value="${m?esc(m.researchTopic||''):''}" /></div>
         <div class="form-group"><label>Education (e.g. M.S. Univ A · B.S. Univ B)</label><input type="text" id="_me" value="${m?esc(m.education||''):''}" /></div>
         <div class="form-row">
-          <div class="form-group"><label>Period</label><input type="text" id="_mp" value="${m?esc(m.period||''):''}" placeholder="2023 – Present" /></div>
-          <div class="form-group"><label>Degree Label</label><input type="text" id="_mdeg" value="${m?esc(m.degree||''):''}" placeholder="PhD Student" /></div>
+          <div class="form-group"><label>Start (YYYY.MM or YYYY)</label><input type="text" id="_mstart" value="${m?esc(m.start||''):''}" placeholder="2023.09" /></div>
+          <div class="form-group"><label>End (leave blank if current)</label><input type="text" id="_mend" value="${m?esc(m.end||''):''}" placeholder="2027.08" /></div>
         </div>
+        <div class="form-group"><label>Current Position (normally blank for current members)</label><input type="text" id="_mposition" value="${m?esc(m.currentPosition||''):''}" /></div>
         <div class="form-row">
           <div class="form-group"><label>Email</label><input type="email" id="_mmail" value="${m?esc(m.email||''):''}" /></div>
           <div class="form-group"><label>LinkedIn URL</label><input type="text" id="_mli" value="${m?esc(m.linkedin||''):''}" /></div>
@@ -785,13 +863,81 @@
 
     function saveMember(gi, mi) {
       const name = v('_mn'); if (!name) { alert('Please enter a name.'); return; }
+      if (!validLabDate(v('_mstart')) || !validLabDate(v('_mend'))) {
+        alert('Use YYYY.MM when the month is known, or YYYY when only the year is known.'); return;
+      }
       const obj = {
-        name, topic: v('_mt'), education: v('_me'), period: v('_mp'),
-        degree: v('_mdeg'), email: v('_mmail'), linkedin: v('_mli'), photo: v('_mphoto')
+        name, program: v('_mprogram'), researchTopic: v('_mt'), education: v('_me'),
+        start: v('_mstart'), end: v('_mend'), currentPosition: v('_mposition'),
+        email: v('_mmail'), linkedin: v('_mli'), photo: v('_mphoto')
       };
       if (mi >= 0) peopleData.current[gi].members[mi] = { ...peopleData.current[gi].members[mi], ...obj };
       else         peopleData.current[gi].members.push(obj);
       closeModal(); renderCurrent(); savePeople();
+    }
+
+    function openMoveToAlumniModal(gi, mi) {
+      const member = peopleData.current[gi]?.members[mi];
+      if (!member) return;
+
+      const groupOptions = '<option value="">Select an alumni group…</option>' + (peopleData.alumni || []).map((group, index) =>
+        `<option value="${index}">${esc(group.group)}</option>`
+      ).join('');
+
+      modal(`
+        <div class="modal__title">Move ${esc(member.name)} to Alumni</div>
+        <div class="form-group">
+          <label>Alumni Group</label>
+          <select id="_movegroup">${groupOptions}</select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>End Date (YYYY.MM or YYYY)</label>
+            <input type="text" id="_moveend" value="${esc(member.end || '')}" placeholder="2027.08" />
+          </div>
+          <div class="form-group">
+            <label>Current Position (optional)</label>
+            <input type="text" id="_moveposition" value="${esc(member.currentPosition || '')}" placeholder="Job title, organization" />
+          </div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">
+          The member's program, research topic, education, contact details, and photo will be preserved.
+        </p>
+        <div class="modal__actions">
+          <button class="btn btn--secondary btn--sm" onclick="closeModal()">Cancel</button>
+          <button class="btn btn--primary btn--sm" onclick="moveToAlumni(${gi},${mi})">Move to Alumni</button>
+        </div>
+      `);
+    }
+
+    function moveToAlumni(gi, mi) {
+      const alumniGroupValue = document.getElementById('_movegroup')?.value ?? '';
+      const alumniGroupIndex = Number(alumniGroupValue);
+      const end = v('_moveend');
+      const currentPosition = v('_moveposition');
+
+      if (alumniGroupValue === '' || !Number.isInteger(alumniGroupIndex) || !peopleData.alumni?.[alumniGroupIndex]) {
+        alert('Please select an alumni group.'); return;
+      }
+      if (!end) {
+        alert('Please enter the graduation or departure date.'); return;
+      }
+      if (!validLabMonth(end)) {
+        alert('Alumni end dates must use YYYY.MM.'); return;
+      }
+      const member = peopleData.current[gi]?.members[mi];
+      if (!member) {
+        alert('This member could not be found. Refresh the page and try again.'); return;
+      }
+
+      const alumniRecord = { ...member, end, currentPosition };
+      peopleData.alumni[alumniGroupIndex].members.push(alumniRecord);
+      peopleData.current[gi].members.splice(mi, 1);
+
+      closeModal();
+      renderCurrent();
+      renderAlumni();
+      savePeople();
     }
 
     /* ══════════════════════════════════════════════════════════════
@@ -819,10 +965,16 @@
       modal(`
         <div class="modal__title">${mi >= 0 ? 'Edit' : 'Add'} — ${esc(peopleData.alumni[gi].group)}</div>
         <div class="form-group"><label>Full Name</label><input type="text" id="_an" value="${m?esc(m.name):''}" /></div>
-        <div class="form-group"><label>Detail / Current Position (prefix → for arrow)</label><input type="text" id="_ad" value="${m?esc(m.detail||''):''}" placeholder="→ Postdoctoral Researcher, MIT" /></div>
+        <div class="form-group"><label>Program / Lab Role</label><input type="text" id="_aprogram" value="${m?esc(m.program||''):''}" placeholder="Master's, Mechanical Engineering" /></div>
+        <div class="form-group"><label>Current Position</label><input type="text" id="_aposition" value="${m?esc(m.currentPosition||''):''}" placeholder="Mechanical Engineer, Example Company" /></div>
+        <div class="form-group"><label>Research Topic (optional; retained for records)</label><input type="text" id="_atopic" value="${m?esc(m.researchTopic||''):''}" /></div>
         <div class="form-group"><label>Education</label><input type="text" id="_ae" value="${m?esc(m.education||''):''}" /></div>
         <div class="form-row">
-          <div class="form-group"><label>Year / Period</label><input type="text" id="_ay" value="${m?esc(m.year||''):''}" placeholder="2021–2023" /></div>
+          <div class="form-group"><label>Start (YYYY.MM or YYYY)</label><input type="text" id="_astart" value="${m?esc(m.start||''):''}" placeholder="2021.09" /></div>
+          <div class="form-group"><label>End (YYYY.MM or YYYY)</label><input type="text" id="_aend" value="${m?esc(m.end||''):''}" placeholder="2023.08" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" id="_amail" value="${m?esc(m.email||''):''}" /></div>
           <div class="form-group"><label>LinkedIn URL</label><input type="text" id="_ali" value="${m?esc(m.linkedin||''):''}" /></div>
         </div>
         <div class="form-group"><label>Photo path</label><input type="text" id="_aphoto" value="${m?esc(m.photo||''):''}" /></div>
@@ -835,10 +987,136 @@
 
     function saveAlumni(gi, mi) {
       const name = v('_an'); if (!name) { alert('Please enter a name.'); return; }
-      const obj = { name, detail: v('_ad'), education: v('_ae'), year: v('_ay'), linkedin: v('_ali'), photo: v('_aphoto') };
+      if (!validLabMonth(v('_astart')) || !validLabMonth(v('_aend'))) {
+        alert('Alumni start and end dates must use YYYY.MM.'); return;
+      }
+      const obj = {
+        name, program: v('_aprogram'), researchTopic: v('_atopic'), education: v('_ae'),
+        start: v('_astart'), end: v('_aend'), currentPosition: v('_aposition'),
+        email: v('_amail'), linkedin: v('_ali'), photo: v('_aphoto')
+      };
       if (mi >= 0) peopleData.alumni[gi].members[mi] = { ...peopleData.alumni[gi].members[mi], ...obj };
       else         peopleData.alumni[gi].members.push(obj);
       closeModal(); renderAlumni(); savePeople();
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       OPENINGS
+    ══════════════════════════════════════════════════════════════ */
+    function renderPositions() {
+      const el = document.getElementById('positions-editor');
+      const positions = openingData.positions || [];
+      if (!positions.length) {
+        el.innerHTML = '<p style="color:var(--muted);font-size:.85rem;padding:8px;">No positions. Click "+ Add Position" to create one.</p>';
+        return;
+      }
+
+      el.innerHTML = positions.map((position, index) => `
+        <div class="list-item">
+          <span class="list-item__date">${index + 1}</span>
+          <div class="list-item__text">
+            <strong>${esc(position.title)}</strong>
+            <div style="font-size:.75rem;color:var(--muted);margin-top:3px;">
+              ${(position.tags || []).map(tag => esc(tag.label)).join(' · ') || 'No tags'}
+            </div>
+          </div>
+          <div class="list-item__actions">
+            <button class="btn btn--sm btn--secondary" onclick="movePosition(${index},-1)" ${index === 0 ? 'disabled' : ''}>Up</button>
+            <button class="btn btn--sm btn--secondary" onclick="movePosition(${index},1)" ${index === positions.length - 1 ? 'disabled' : ''}>Down</button>
+            <button class="btn btn--sm btn--secondary" onclick="openPositionModal(${index})">Edit</button>
+            <button class="btn btn--sm btn--danger" onclick="removePosition(${index})">Remove</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function inferTagStyle(label) {
+      const value = String(label).toLowerCase();
+      if (value.includes('phd')) return 'phd';
+      if (value.includes('msc') || value.includes('masc') || value.includes('meng') || value.includes('master')) return 'msc';
+      if (value.includes('postdoc')) return 'postdoc';
+      if (value.includes('visit')) return 'visiting';
+      if (value.includes('fund')) return 'funded';
+      return 'open';
+    }
+
+    function lines(value) {
+      return String(value || '').split(/\r?\n/).map(item => item.trim()).filter(Boolean);
+    }
+
+    function slugify(value) {
+      return String(value).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function openPositionModal(index = -1) {
+      const position = index >= 0 ? openingData.positions[index] : null;
+      modal(`
+        <div class="modal__title">${index >= 0 ? 'Edit' : 'Add'} Position</div>
+        <div class="form-group"><label>Title</label><input type="text" id="_optitle" value="${position ? esc(position.title) : ''}" /></div>
+        <div class="form-group"><label>Tags (comma separated)</label><input type="text" id="_optags" value="${position ? esc((position.tags || []).map(tag => tag.label).join(', ')) : ''}" placeholder="PhD, Open, Funded" /></div>
+        <div class="form-group"><label>Summary</label><textarea id="_opsummary" rows="4">${position ? esc(position.summary || '') : ''}</textarea></div>
+        <div class="form-group"><label>Requirements (one per line)</label><textarea id="_oprequirements" rows="7">${position ? esc((position.requirements || []).join('\n')) : ''}</textarea></div>
+        <div class="form-group"><label>Research Areas (one per line)</label><textarea id="_opareas" rows="6">${position ? esc((position.researchAreas || []).join('\n')) : ''}</textarea></div>
+        <div class="modal__actions">
+          <button class="btn btn--secondary btn--sm" onclick="closeModal()">Cancel</button>
+          <button class="btn btn--primary btn--sm" onclick="savePosition(${index})">Save</button>
+        </div>`);
+    }
+
+    function savePosition(index) {
+      const title = v('_optitle');
+      if (!title) { alert('Please enter a position title.'); return; }
+      const existing = index >= 0 ? openingData.positions[index] : null;
+      const tags = v('_optags').split(',').map(label => label.trim()).filter(Boolean)
+        .map(label => ({ label, style: inferTagStyle(label) }));
+      const position = {
+        id: existing?.id || slugify(title),
+        title,
+        tags,
+        summary: v('_opsummary'),
+        requirements: lines(document.getElementById('_oprequirements').value),
+        researchAreas: lines(document.getElementById('_opareas').value)
+      };
+      if (index >= 0) openingData.positions[index] = position;
+      else openingData.positions.push(position);
+      closeModal(); renderPositions(); saveOpening();
+    }
+
+    function movePosition(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= openingData.positions.length) return;
+      [openingData.positions[index], openingData.positions[target]] = [openingData.positions[target], openingData.positions[index]];
+      renderPositions(); saveOpening();
+    }
+
+    function removePosition(index) {
+      if (!confirm('Remove this position?')) return;
+      openingData.positions.splice(index, 1);
+      renderPositions(); saveOpening();
+    }
+
+    function renderOpeningContact() {
+      const contact = openingData.contact || {};
+      document.getElementById('opening-email').value = contact.email || '';
+      document.getElementById('opening-subject').value = contact.subject || '';
+      document.getElementById('opening-intro').value = contact.intro || '';
+      document.getElementById('opening-checklist').value = (contact.checklist || [])
+        .map(item => `${item.title || ''} | ${item.detail || ''}`).join('\n');
+    }
+
+    function saveOpeningContact() {
+      const checklist = lines(document.getElementById('opening-checklist').value).map(line => {
+        const separator = line.indexOf('|');
+        return separator === -1
+          ? { title: line, detail: '' }
+          : { title: line.slice(0, separator).trim(), detail: line.slice(separator + 1).trim() };
+      }).filter(item => item.title);
+      openingData.contact = {
+        email: v('opening-email'),
+        subject: v('opening-subject'),
+        intro: v('opening-intro'),
+        checklist
+      };
+      saveOpening();
     }
 
     /* ══════════════════════════════════════════════════════════════
@@ -851,12 +1129,14 @@
     }
     function downloadHomeJson()   { dlJson(homeData,   'home.json'); }
     function downloadPeopleJson() { dlJson(peopleData, 'people.json'); }
+    function downloadOpeningJson() { dlJson(openingData, 'opening.json'); }
 
     function resetData() {
       if (!confirm('Clear all local changes and reload from original files?')) return;
       localStorage.removeItem('mislab_home_data');
       localStorage.removeItem('mislab_people_data');
-      homeData = peopleData = null;
+      localStorage.removeItem('mislab_opening_data');
+      homeData = peopleData = openingData = null;
       loadAll();
     }
 
@@ -882,6 +1162,8 @@
       return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
     function v(id) { return document.getElementById(id)?.value?.trim() ?? ''; }
+    function validLabDate(value) { return value === '' || /^\d{4}(\.(0[1-9]|1[0-2]))?$/.test(value); }
+    function validLabMonth(value) { return /^\d{4}\.(0[1-9]|1[0-2])$/.test(value); }
   </script>
 </body>
 </html>

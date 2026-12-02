@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="../MISL_black_transparent_simple_pcb_true_mirror_wordmark_only.svg" />
+    <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
     <title>Openings | Manufacturing and Intelligent Systems (MIS) Lab</title>
     <meta name="description" content="Open positions and opportunities at the Manufacturing and Intelligent Systems (MIS) Lab, University of Guelph." />
 
@@ -275,6 +275,61 @@
       }
       .info-item__value { font-size: 0.92rem; font-weight: 600; color: var(--color-text); }
 
+      /* ─── LIFE AT GUELPH ─────────────────────────────────────── */
+      .life-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      }
+      .life-card {
+        background: #ffffff; border: 1px solid var(--color-border);
+        border-radius: var(--radius); overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      }
+      .life-card__image { aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface-2); }
+      .life-card__image img { width: 100%; height: 100%; object-fit: cover; }
+      .life-card__caption {
+        padding: 14px 16px; font-size: 0.84rem; font-weight: 600;
+        color: var(--color-text); text-align: center;
+      }
+      .lab-gallery {
+        background: #ffffff; border: 1px solid var(--color-border);
+        border-radius: var(--radius); padding: 14px;
+        box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      }
+      .lab-gallery__stage {
+        position: relative; aspect-ratio: 16 / 8; overflow: hidden;
+        border-radius: calc(var(--radius) - 4px); background: #172033;
+      }
+      .lab-gallery__stage img { width: 100%; height: 100%; object-fit: cover; }
+      .lab-gallery__stage img.is-contained { object-fit: contain; }
+      .lab-gallery__caption {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        padding: 42px 64px 18px; color: #fff; font-size: 0.9rem; font-weight: 700;
+        background: linear-gradient(to top, rgba(15,23,42,0.9), transparent);
+      }
+      .lab-gallery__count { opacity: 0.75; font-weight: 500; margin-left: 8px; }
+      .lab-gallery__nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+        width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.55);
+        border-radius: 50%; background: rgba(15,23,42,0.58); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.15rem; cursor: pointer; transition: background var(--transition);
+      }
+      .lab-gallery__nav:hover { background: rgba(15,23,42,0.82); }
+      .lab-gallery__nav--prev { left: 14px; }
+      .lab-gallery__nav--next { right: 14px; }
+      .lab-gallery__thumbs {
+        display: flex; gap: 9px; overflow-x: auto; padding: 12px 2px 2px;
+        scrollbar-width: thin;
+      }
+      .lab-gallery__thumb {
+        flex: 0 0 92px; aspect-ratio: 4 / 3; padding: 0; overflow: hidden;
+        border-radius: 7px; border: 2px solid transparent; background: var(--color-surface-2);
+        cursor: pointer; opacity: 0.64; transition: opacity var(--transition), border-color var(--transition);
+      }
+      .lab-gallery__thumb:hover { opacity: 0.9; }
+      .lab-gallery__thumb.active { opacity: 1; border-color: var(--color-accent); }
+      .lab-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+
       /* ─── CONTACT CTA ────────────────────────────────────────── */
       .contact-cta {
         background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
@@ -285,6 +340,12 @@
       }
       .contact-cta__title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
       .contact-cta__desc { font-size: 1rem; opacity: 0.85; max-width: 480px; margin: 0 auto 28px; line-height: 1.6; }
+      .contact-cta__checklist {
+        max-width: 720px; margin: 0 auto 28px; padding-left: 1.4em;
+        text-align: left; display: flex; flex-direction: column; gap: 9px;
+        font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.9);
+      }
+      .contact-cta__checklist strong { color: #fff; }
       .contact-cta__btn {
         display: inline-flex; align-items: center; gap: 8px;
         background: #fff; color: var(--color-accent);
@@ -337,6 +398,10 @@
 
       /* ─── RESPONSIVE ─────────────────────────────────────────── */
       @media (max-width: 768px) {
+        .life-grid { grid-template-columns: 1fr; }
+        .lab-gallery__stage { aspect-ratio: 4 / 3; }
+        .lab-gallery__caption { padding: 36px 54px 14px; font-size: 0.8rem; }
+        .lab-gallery__thumb { flex-basis: 76px; }
         .position-card__header { flex-direction: column; }
         .contact-cta { padding: 40px 24px; }
         .footer__content { flex-direction: column; align-items: flex-start; }
@@ -366,7 +431,7 @@
     <nav class="nav">
       <div class="nav__container">
         <a href="../" class="nav__logo">
-          <img src="../MISL_black_transparent_simple_pcb_true_mirror_wordmark_only.svg" class="nav__logo-img" alt="MIS Lab logo" />
+          <img src="../images/MISL_Logo.svg" class="nav__logo-img" alt="MIS Lab logo" />
           <span style="color: var(--color-accent);">Prof. Sheng Yang's Group</span>
         </a>
         <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -397,94 +462,9 @@
         <div class="section-divider fade-in">
           <span class="section-divider__title">Open Positions</span>
           <div class="section-divider__line"></div>
-          <span class="section-divider__count">1 Position</span>
+          <span class="section-divider__count" id="position-count">0 Positions</span>
         </div>
-
-        <!-- Position 1 -->
-        <div class="position-card fade-in">
-          <div class="position-card__header">
-            <div>
-              <div class="position-card__title">Knowledge Representation and Learning for Smart Agriculture</div>
-              <div class="position-card__meta">
-                <span class="position-card__tag position-card__tag--phd">PhD</span>
-                <span class="position-card__tag position-card__tag--open">Open</span>
-                <span class="position-card__tag position-card__tag--funded">Funded</span>
-              </div>
-            </div>
-          </div>
-
-          <p class="position-card__desc">
-            This project focuses on modeling, integrating, and applying agricultural knowledge for intelligent decision-making in digital farming systems. The research sits at the intersection of knowledge representation, machine learning, and smart agriculture — with the goal of enabling AI-driven insights for next-generation food systems.
-          </p>
-
-          <div class="position-card__section-title">Requirements</div>
-          <ul class="position-card__list">
-            <li>Master's degree in Computer Science, Engineering, Artificial Intelligence, or a closely related field</li>
-            <li>Proficiency in programming (Python, C++/C#, or MATLAB mandatory)</li>
-            <li>Experience with ontology engineering or knowledge graph construction</li>
-            <li>Background in machine learning / deep learning with structured or unstructured data</li>
-            <li>Ability to work with agricultural data fusion and multi-source datasets</li>
-            <li>Strong work ethic, communication skills, and ability to collaborate in a team environment</li>
-          </ul>
-
-          <div class="position-card__section-title">Research Areas</div>
-          <ul class="position-card__list">
-            <li>3D/4D printing and additive manufacturing</li>
-            <li>Industry 4.0 and smart manufacturing</li>
-            <li>Sustainable manufacturing and circular economy</li>
-            <li>CAD/CAM and computational design</li>
-            <li>Machine learning and artificial intelligence</li>
-          </ul>
-
-          <a href="mailto:diimlab2020@gmail.com?subject=PhD Application – Knowledge Representation and Learning for Smart Agriculture" class="position-card__apply">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Apply via Email
-          </a>
-        </div>
-
-        <!-- General Openings Note -->
-        <div class="position-card fade-in" style="border-style: dashed; background: var(--color-surface);">
-          <div class="position-card__header">
-            <div>
-              <div class="position-card__title">General Graduate &amp; Postdoc Inquiries</div>
-              <div class="position-card__meta">
-                <span class="position-card__tag position-card__tag--msc">MASc / MEng</span>
-                <span class="position-card__tag position-card__tag--phd">PhD</span>
-                <span class="position-card__tag position-card__tag--postdoc">Postdoc</span>
-                <span class="position-card__tag position-card__tag--visiting">Visiting</span>
-              </div>
-            </div>
-          </div>
-          <p class="position-card__desc">
-            We welcome inquiries from prospective graduate students and postdoctoral fellows interested in any of the lab's research areas — including digital twins, human-robot collaboration, AI for manufacturing, and agri-food systems. Visiting students and scholars are also encouraged to apply.
-          </p>
-          <a href="mailto:diimlab2020@gmail.com?subject=Research Inquiry – Manufacturing and Intelligent Systems (MIS) Lab" class="position-card__apply">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Send Inquiry
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════
-         HOW TO APPLY
-    ════════════════════════════════════════════════════════════ -->
-    <section class="opening-section opening-section--alt">
-      <div class="section-inner">
-        <div class="section-divider fade-in">
-          <span class="section-divider__title">How to Apply</span>
-          <div class="section-divider__line"></div>
-        </div>
-
-        <div class="fade-in" style="max-width: 720px; font-size: 0.95rem; color: var(--color-muted); line-height: 1.9;">
-          <p style="margin-bottom: 16px;">To apply for any position, please send an email to <a href="mailto:diimlab2020@gmail.com" style="color: var(--color-accent);">diimlab2020@gmail.com</a> with the following information:</p>
-          <ol style="padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px;">
-            <li><strong style="color: var(--color-text);">Specify your position</strong> — Indicate the position type you are applying for (undergraduate, MASc, PhD, postdoc, or visiting) and the specific research area you are interested in.</li>
-            <li><strong style="color: var(--color-text);">Summarize your experience</strong> — Briefly describe your prior research experience, technical skills, and any relevant projects or publications that demonstrate your qualifications.</li>
-            <li><strong style="color: var(--color-text);">Note external funding</strong> — If you have or are applying for any external scholarships or fellowships, please mention them. This significantly strengthens your application.</li>
-            <li><strong style="color: var(--color-text);">Attach your CV</strong> — Include your GPA, research background, technical expertise, and a list of publications (if any).</li>
-          </ol>
-        </div>
+        <div id="positions-container"></div>
       </div>
     </section>
 
@@ -572,18 +552,74 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
-         CONTACT CTA
+         LIFE IN THE MIS LAB
     ════════════════════════════════════════════════════════════ -->
     <section class="opening-section">
       <div class="section-inner">
-        <div class="contact-cta fade-in">
-          <div class="contact-cta__title">Interested in Joining the Lab?</div>
-          <p class="contact-cta__desc">Send Dr. Sheng Yang an email with your CV and a brief description of your research interests and background.</p>
-          <a href="mailto:diimlab2020@gmail.com?subject=Research Inquiry – Manufacturing and Intelligent Systems (MIS) Lab" class="contact-cta__btn">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            diimlab2020@gmail.com
-          </a>
+        <div class="section-divider fade-in">
+          <span class="section-divider__title">Life in the MIS Lab</span>
+          <div class="section-divider__line"></div>
         </div>
+
+        <div class="lab-gallery fade-in">
+          <figure class="lab-gallery__stage">
+            <img id="lab-gallery-image" src="" alt="" />
+            <button class="lab-gallery__nav lab-gallery__nav--prev" type="button" aria-label="Previous lab-life image" onclick="changeLabImage(-1)">‹</button>
+            <button class="lab-gallery__nav lab-gallery__nav--next" type="button" aria-label="Next lab-life image" onclick="changeLabImage(1)">›</button>
+            <figcaption class="lab-gallery__caption">
+              <span id="lab-gallery-caption"></span>
+              <span class="lab-gallery__count" id="lab-gallery-count"></span>
+            </figcaption>
+          </figure>
+          <div class="lab-gallery__thumbs" id="lab-gallery-thumbs" role="tablist" aria-label="Lab-life gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LIFE AT GUELPH
+    ════════════════════════════════════════════════════════════ -->
+    <section class="opening-section opening-section--alt">
+      <div class="section-inner">
+        <div class="section-divider fade-in">
+          <span class="section-divider__title">Life at Guelph</span>
+          <div class="section-divider__line"></div>
+        </div>
+
+        <div class="life-grid">
+          <figure class="life-card fade-in">
+            <div class="life-card__image">
+              <img src="../images/opening/campus-johnston.jpg" alt="Johnston Hall at the University of Guelph" loading="lazy" />
+            </div>
+            <figcaption class="life-card__caption">A welcoming research campus</figcaption>
+          </figure>
+          <figure class="life-card fade-in">
+            <div class="life-card__image">
+              <img src="../images/opening/guelph-arboretum.jpg" alt="The Arboretum at the University of Guelph" loading="lazy" />
+            </div>
+            <figcaption class="life-card__caption">Green space at the University Arboretum</figcaption>
+          </figure>
+          <figure class="life-card fade-in">
+            <div class="life-card__image">
+              <img src="../images/opening/guelph-community.jpg" alt="Downtown Guelph and its surrounding community" loading="lazy" />
+            </div>
+            <figcaption class="life-card__caption">A vibrant and connected community</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         APPLICATION & CONTACT
+    ════════════════════════════════════════════════════════════ -->
+    <section class="opening-section">
+      <div class="section-inner">
+        <div class="section-divider fade-in">
+          <span class="section-divider__title">Application &amp; Contact</span>
+          <div class="section-divider__line"></div>
+        </div>
+
+        <div class="contact-cta fade-in" id="application-contact"></div>
       </div>
     </section>
 
@@ -607,14 +643,148 @@
     </footer>
 
     <script>
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((el, i) => {
-          if (el.isIntersecting) {
-            setTimeout(() => el.target.classList.add('visible'), i * 60);
-          }
+      const SVG_EMAIL = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`;
+      const LAB_GALLERY = [
+        { file: 'mislab2026.jpg', caption: 'Lab gathering — 2026', alt: 'MIS Lab members at a 2026 lab gathering' },
+        { file: 'mislab2023.jpg', caption: 'Lab gathering — 2023', alt: 'MIS Lab members together outdoors in 2023' },
+        { file: 'mislab2022s.jpg', caption: 'Lab gathering — 2022', alt: 'MIS Lab members at a 2022 group gathering' },
+        { file: 'CSME2026.jpg', caption: 'CSME Conference — 2026', alt: 'MIS Lab members participating in the 2026 CSME conference', fit: 'contain' },
+        { file: 'CSME2025.jpg', caption: 'CSME Conference — 2025', alt: 'MIS Lab members participating in the 2025 CSME conference', fit: 'contain' },
+        { file: 'HIAM2025.jpg', caption: 'HI-AM Conference — 2025', alt: 'MIS Lab members participating in the 2025 HI-AM conference', fit: 'contain' },
+        { file: 'CSME2024.jpg', caption: 'CSME Conference — 2024', alt: 'MIS Lab members participating in the 2024 CSME conference' },
+        { file: 'CSME2023.jpg', caption: 'CSME Conference — 2023', alt: 'MIS Lab members participating in the 2023 CSME conference' },
+        { file: 'grad2026.jpg', caption: 'Convocation — 2026', alt: 'MIS Lab graduates celebrating at the 2026 University of Guelph convocation' },
+        { file: 'grad2025.jpg', caption: 'Convocation — 2025', alt: 'MIS Lab graduates celebrating at the 2025 University of Guelph convocation' },
+        { file: 'grad2024.jpeg', caption: 'Convocation — 2024', alt: 'MIS Lab graduates celebrating at the 2024 University of Guelph convocation' },
+        { file: 'grad2023_1.jpg', caption: 'Convocation — 2023', alt: 'MIS Lab graduates celebrating at the 2023 University of Guelph convocation' },
+        { file: 'grad2022.jpg', caption: 'Convocation — 2022', alt: 'MIS Lab graduates celebrating at the 2022 University of Guelph convocation' }
+      ];
+      let labGalleryIndex = 0;
+
+      function esc(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderLabGallery(index, scrollThumbnail = false) {
+        labGalleryIndex = (index + LAB_GALLERY.length) % LAB_GALLERY.length;
+        const item = LAB_GALLERY[labGalleryIndex];
+        const image = document.getElementById('lab-gallery-image');
+        image.src = `../images/opening/lab-life/${item.file}`;
+        image.alt = item.alt;
+        image.classList.toggle('is-contained', item.fit === 'contain');
+        document.getElementById('lab-gallery-caption').textContent = item.caption;
+        document.getElementById('lab-gallery-count').textContent = `${labGalleryIndex + 1} / ${LAB_GALLERY.length}`;
+
+        const thumbs = document.getElementById('lab-gallery-thumbs');
+        if (!thumbs.children.length) {
+          thumbs.innerHTML = LAB_GALLERY.map((galleryItem, galleryIndex) => `
+            <button class="lab-gallery__thumb" type="button" role="tab" aria-label="${esc(galleryItem.caption)}" onclick="selectLabImage(${galleryIndex})">
+              <img src="../images/opening/lab-life/${galleryItem.file}" alt="" loading="lazy" />
+            </button>`).join('');
+        }
+
+        [...thumbs.children].forEach((thumb, thumbIndex) => {
+          const active = thumbIndex === labGalleryIndex;
+          thumb.classList.toggle('active', active);
+          thumb.setAttribute('aria-selected', String(active));
+          if (active && scrollThumbnail) thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
+
+      function changeLabImage(direction) { renderLabGallery(labGalleryIndex + direction, true); }
+      function selectLabImage(index) { renderLabGallery(index, true); }
+
+      renderLabGallery(0);
+
+      function renderList(title, items) {
+        if (!Array.isArray(items) || !items.length) return '';
+        return `
+          <div class="position-card__section-title">${esc(title)}</div>
+          <ul class="position-card__list">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+      }
+
+      function renderPosition(position) {
+        const allowedTagStyles = new Set(['phd', 'msc', 'postdoc', 'visiting', 'open', 'funded']);
+        const tags = Array.isArray(position.tags) ? position.tags : [];
+        const tagsHTML = tags.map(tag => {
+          const style = allowedTagStyles.has(tag.style) ? tag.style : 'open';
+          return `<span class="position-card__tag position-card__tag--${style}">${esc(tag.label)}</span>`;
+        }).join('');
+
+        return `
+          <article class="position-card fade-in" id="${esc(position.id || '')}">
+            <div class="position-card__header">
+              <div>
+                <div class="position-card__title">${esc(position.title)}</div>
+                <div class="position-card__meta">${tagsHTML}</div>
+              </div>
+            </div>
+            ${position.summary ? `<p class="position-card__desc">${esc(position.summary)}</p>` : ''}
+            ${renderList('Requirements', position.requirements)}
+            ${renderList('Research Areas', position.researchAreas)}
+          </article>`;
+      }
+
+      function renderOpeningData(data) {
+        const positions = Array.isArray(data.positions) ? data.positions : [];
+        const countLabel = positions.length === 1 ? '1 Position' : `${positions.length} Positions`;
+        document.getElementById('position-count').textContent = countLabel;
+        document.getElementById('positions-container').innerHTML = positions.length
+          ? positions.map(renderPosition).join('')
+          : `<div class="position-card fade-in"><p class="position-card__desc" style="margin:0;">There are no advertised positions at this time.</p></div>`;
+
+        const contact = data.contact || {};
+        const checklist = Array.isArray(contact.checklist) ? contact.checklist : [];
+        const email = contact.email || '';
+        const mailto = email
+          ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(contact.subject || 'MIS Lab Application')}`
+          : '#';
+
+        document.getElementById('application-contact').innerHTML = `
+          <div class="contact-cta__title">Application &amp; Contact</div>
+          ${contact.intro ? `<p class="contact-cta__desc">${esc(contact.intro)}</p>` : ''}
+          ${checklist.length ? `<ol class="contact-cta__checklist">${checklist.map(item =>
+            `<li><strong>${esc(item.title)}</strong> — ${esc(item.detail)}</li>`
+          ).join('')}</ol>` : ''}
+          ${email ? `<a href="${mailto}" class="contact-cta__btn">${SVG_EMAIL}${esc(email)}</a>` : ''}`;
+      }
+
+      function observeFadeIns() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((el, i) => {
+            if (el.isIntersecting) {
+              setTimeout(() => el.target.classList.add('visible'), i * 60);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
+
+      const openingOverride = localStorage.getItem('mislab_opening_data');
+      const openingDataPromise = openingOverride
+        ? Promise.resolve().then(() => JSON.parse(openingOverride))
+        : fetch('../data/opening.json').then(response => {
+            if (!response.ok) throw new Error(`Opening data request failed: ${response.status}`);
+            return response.json();
+          });
+
+      openingDataPromise
+        .then(data => {
+          renderOpeningData(data);
+          observeFadeIns();
+        })
+        .catch(error => {
+          console.error(error);
+          document.getElementById('positions-container').innerHTML =
+            '<div class="position-card"><p class="position-card__desc" style="margin:0;">Opening information is temporarily unavailable.</p></div>';
+          document.getElementById('application-contact').innerHTML =
+            '<div class="contact-cta__title">Application &amp; Contact</div><p class="contact-cta__desc">Please check back later.</p>';
+          observeFadeIns();
+        });
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');
