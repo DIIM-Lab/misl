@@ -34,8 +34,8 @@
        TEXT COLORS
        ========================================== */
   --text-primary: #0f172a; /* Headings, main text */
-  --text-secondary: #475569; /* Body text, descriptions */
-  --text-muted: #94a3b8; /* Subtle text, labels */
+  --text-secondary: #334155; /* Body text, descriptions */
+  --text-muted: #475569; /* Subtle text, labels */
   --text-white: #ffffff; /* Text on dark backgrounds */
 
   /* ==========================================

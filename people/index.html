@@ -21,7 +21,7 @@
         --color-surface-2: #f1f5f9;
         --color-border: rgba(0,0,0,0.08);
         --color-text: #0f172a;
-        --color-muted: #64748b;
+        --color-muted: #334155;
         --color-accent: #2563eb;
         --color-accent-2: #0891b2;
         --color-gold: #d97706;
@@ -127,15 +127,16 @@
         padding: 40px;
         box-shadow: 0 2px 16px rgba(0,0,0,0.06);
         display: grid;
-        grid-template-columns: 200px 1fr auto;
-        gap: 40px;
+        grid-template-columns: 240px 1fr auto;
+        column-gap: 28px;
+        row-gap: 32px;
         align-items: start;
         transition: box-shadow var(--transition);
       }
       .pi-card:hover { box-shadow: 0 8px 40px rgba(37,99,235,0.1); }
 
       .pi-card__photo {
-        width: 200px; height: 200px;
+        width: 240px; height: 280px;
         border-radius: var(--radius);
         overflow: hidden;
         border: 1px solid var(--color-border);
@@ -161,12 +162,18 @@
         display: flex; flex-direction: column; gap: 2px;
       }
       .pi-card__role span { font-size: 0.85rem; color: var(--color-muted); font-weight: 500; }
-      .pi-card__links { display: flex; gap: 8px; flex-wrap: wrap; }
+      .pi-card__links {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        gap: 8px;
+        align-items: start;
+      }
       .pi-card__link {
         display: inline-flex; align-items: center; gap: 6px;
         font-size: 0.8rem; font-weight: 600; color: var(--color-muted);
         border: 1px solid var(--color-border); padding: 6px 12px;
         border-radius: var(--radius-sm);
+        white-space: nowrap;
         transition: all var(--transition);
       }
       .pi-card__link:hover { color: var(--color-accent); border-color: rgba(37,99,235,0.3); background: rgba(37,99,235,0.05); }
@@ -479,6 +486,8 @@
         .nav__link--cta { background: none; color: var(--color-accent); font-weight: 700; padding: 11px 16px; }
       }
       @media (max-width: 480px) {
+        .pi-card__links { grid-template-columns: 1fr; }
+        .pi-card__link { justify-content: center; }
         .members-grid { grid-template-columns: 1fr; }
         .alumni-card-grid { grid-template-columns: 1fr; }
       }
@@ -510,7 +519,7 @@
     <!-- ── PAGE HEADER ─────────────────────────────────────────────── -->
     <div class="page-header">
       <h1 class="page-header__title">Team</h1>
-      <p class="page-header__desc">A multidisciplinary team from mechanical engineering, computer engineering, and data science.</p>
+      <p class="page-header__desc">We’re engineers, coders, and curious minds who love turning ideas into smarter ways to make, grow, and live.</p>
     </div>
 
     <!-- ── PRINCIPAL INVESTIGATOR ──────────────────────────────────── -->
@@ -566,7 +575,7 @@
       /* ── Render PI card ─────────────────────────────────────────── */
       function renderPI(pi) {
         const eduHTML = pi.education.map(e =>
-          `<div class="pi-card__edu-item"><strong>${esc(e.degree)}</strong> ${esc(e.field)} — ${esc(e.institution)} (${esc(e.years)})</div>`
+          `<div class="pi-card__edu-item"><strong>${esc(e.degree)}</strong> ${esc(e.field)}, ${esc(e.institution)} (${esc(e.years)})</div>`
         ).join('');
 
         const awardsHTML = pi.awards.map(a =>

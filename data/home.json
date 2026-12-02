@@ -7,56 +7,62 @@
     { "value": "2020", "label": "Lab Established" },
     { "value": "50+",  "label": "Team Members" },
     { "value": "10+",  "label": "Projects" },
-    { "value": "$2M+", "label": "Overall Funding" }
+    { "value": "$2.5M+", "label": "Funding" }
   ],
   "news": [
+    {
+      "date": "2026.09.10",
+      "html": "Welcome new MISL members Kendal, Hussein, Hunter, Saim, and Mamzi to join our group as Master's students!",
+      "highlight": false
+    },
+    {
+      "date": "2026.05.20",
+      "html": "Our project on smart drone-based pollination was funded by <strong>OMAFA Alliance Grant</strong>, congratulations!",
+      "highlight": false
+    },
+    {
+      "date": "2026.05.15",
+      "html": "Mohammad Vahid Ehteshamfar has won the prestigious NSERC CGS-D scholarship, congratulations!",
+      "highlight": true
+    },
+    {
+      "date": "2026.04.22",
+      "html": "Alireza Naseri has successfully defended his Master's thesis ane he will work as as a Research Associate. Congratulations!",
+      "highlight": true
+    },
+    {
+      "date": "2025.12.18",
+      "html": "Da Long has successfully defended his Master's thesis ane he will join UBC as a PhD student. Congratulations!",
+      "highlight": true
+    },
+    {
+      "date": "2025.12.12",
+      "html": "Vahid Haseltalab has successfully defended his PhD thesis and he will join TMU as a Postdoc. Congratulations!",
+      "highlight": true
+    },
     {
       "date": "2025.09.10",
       "html": "Dr. Junfei Li has joined Lakehead University as a Tenure-Track Assistant Professor, congratulations!",
       "highlight": true
     },
     {
-      "date": "2025.08.25",
-      "html": "Anna has successfully defended her MASc thesis, congratulations!",
-      "highlight": false
-    },
-    {
       "date": "2025.05.15",
       "html": "One PhD position is available on <strong>knowledge representation and learning in smart agriculture</strong> beginning 09/2025 or 01/2026. Master and undergraduate students looking for research projects are also welcomed. <a href=\"opening/\">See openings →</a>",
       "highlight": false
-    },
-    {
-      "date": "2025.05.15",
-      "html": "Enshen, Anna, and Da have won the Braithwaite travel grant for attending international conferences, congratulations!",
-      "highlight": false
-    },
-    {
-      "date": "2025.05.15",
-      "html": "Enshen has won the prestigious NSERC CGS scholarship, congratulations!",
-      "highlight": false
-    },
-    {
-      "date": "2025.04.20",
-      "html": "Manal and Zezhong have successfully defended their Masters' projects, congratulations!",
-      "highlight": false
-    },
-    {
-      "date": "2025.03.20",
-      "html": "Our project on AI for soilless growing media was funded by <strong>NSERC Alliance Grant</strong>, congratulations!",
-      "highlight": false
     }
+
   ],
   "events": [
     {
-      "name": "CSME Congress 2026",
-      "detail": "UBC, Canada\nMay 24–27, 2026\nSubmission deadline: Jan 15, 2026",
+      "name": "CSME Congress 2027",
+      "detail": "UNB, Canada\nMay 29–June 2, 2027\nSubmission deadline: Jan 15, 2027",
       "link": "http://www.csme-scgm.ca/conferences",
       "linkText": "Learn more"
     },
     {
-      "name": "AMD 2025",
-      "detail": "Toronto, Canada\nOctober 21–23, 2025",
-      "link": "https://www.admtoronto.com/en/home.html",
+      "name": "Canadian AI 2027",
+      "detail": "Toronto, Canada\nJune 14-18, 2027 \n Submission deadline: Feb 12, 2027",
+      "link": "https://www.caiac.ca/en/conferences/canadianai-2027/home",
       "linkText": "Learn more"
     }
   ]

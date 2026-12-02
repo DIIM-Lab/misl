@@ -11,9 +11,9 @@
       "email": "syang19@uoguelph.ca"
     },
     "education": [
-      { "degree": "Ph.D", "field": "Mechanical Engineering", "institution": "McGill University", "years": "2014–2019" },
-      { "degree": "M.S", "field": "Aerospace Engineering", "institution": "Northwestern Polytechnical University", "years": "2011–2014" },
-      { "degree": "B.S", "field": "Manufacturing Engineering", "institution": "Northwestern Polytechnical University", "years": "2007–2011" }
+      { "degree": "Ph.D", "field": "Mechanical Engineering", "institution": "McGill University", "years": "2019" },
+      { "degree": "M.S", "field": "Aerospace Engineering", "institution": "Northwestern Polytechnical University", "years": "2014" },
+      { "degree": "B.S", "field": "Manufacturing Engineering", "institution": "Northwestern Polytechnical University", "years": "2011" }
     ],
     "awards": [
       "University Research Excellence Award (2025)",
@@ -37,7 +37,7 @@
           "topic": "Human digital twin modeling and simulation",
           "education": "M.S. University of Guelph · B.S. University of Toronto",
           "email": "enshen@uoguelph.ca",
-          "period": "2023 – Present",
+          "period": "2023.09 – Present",
           "photo": "../images/people/enshen_zhu.jpg",
           "linkedin": "https://www.linkedin.com/in/enshen-zhu/"
         },
@@ -48,7 +48,7 @@
           "topic": "Digital twin for smart additive manufacturing",
           "education": "M.S. Amirkabir University of Technology · B.S. Babol Noshiravani University of Technology",
           "email": "mehtesha@uoguelph.ca",
-          "period": "2023 – Present",
+          "period": "2023.09 – Present",
           "photo": "../images/people/mohammad_vahid_ehteshamfar.jpg",
           "linkedin": "https://www.linkedin.com/in/mohammad-vahid-ehteshamfar/"
         },
@@ -59,7 +59,7 @@
           "topic": "AI for novel Agrifood applications",
           "education": "M.S. University of Guelph · B.S. University of Pune",
           "email": "psagar@uoguelph.ca",
-          "period": "2023 – Present",
+          "period": "2024.09 – Present",
           "photo": "../images/people/pranjali_sagar.jpg",
           "linkedin": "https://www.linkedin.com/in/pranjali-sagar-1834271a0/"
         },
@@ -70,7 +70,7 @@
           "topic": "Personalized robot learning",
           "education": "M.S. University of Guelph · B.S. Carnegie Mellon University",
           "email": "zwang68@uoguelph.ca",
-          "period": "2023 – Present",
+          "period": "2025.03 – Present",
           "photo": "../images/people/zichen_wang.jpg",
           "linkedin": ""
         }
@@ -86,7 +86,7 @@
           "topic": "Human-robot collaboration for assembly",
           "education": "B.S. University of Guelph",
           "email": "skhwajaz@uoguelph.ca",
-          "period": "2025 – Present",
+          "period": "2025.01 – Present",
           "photo": "../images/people/syad_khwajazada.jpg",
           "linkedin": ""
         },
@@ -94,10 +94,10 @@
           "name": "Umair Asim",
           "degree": "Master's Student",
           "start": "2026.01",
-          "topic": "Human-AI collaboration",
+          "topic": "Human-AI collaboration in nuclear operations",
           "education": "B.S. National University of Sciences and Technology",
           "email": "asimu@uoguelph.ca",
-          "period": "2026 – Present",
+          "period": "2026.01 – Present",
           "photo": "../images/people/umair_asim.jpg",
           "linkedin": "https://www.linkedin.com/in/umairasim1326/"
         },
@@ -108,8 +108,8 @@
           "topic": "Virtual robot learning",
           "education": "B.S. McMaster University",
           "email": "habdulsa@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/hussein_abdulsada.jpg",
+          "period": "2026.05 – Present",
+          "photo": "../images/people/hussein_abdulsada.jpg",
           "linkedin": "https://www.linkedin.com/in/hussein-abdulsada/"
         },
         {
@@ -119,8 +119,8 @@
           "topic": "Soilless growing media design",
           "education": "B.S. University of British Columbia",
           "email": "kcabra01@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/kendal_cabral.jpg",
+          "period": "2026.05 – Present",
+          "photo": "../images/people/kendal_cabral.jpg",
           "linkedin": "https://www.linkedin.com/in/kendal-cabral-922806344/"
         },
         {
@@ -130,7 +130,7 @@
           "topic": "Soilless growing media knowledge representation and learning",
           "education": "B.S. University of Tehran",
           "email": "zare@uoguelph.ca",
-          "period": "2026 – Present",
+          "period": "2026.09 – Present",
           "photo": "../images/people/mohammadreza_zare.jpg",
           "linkedin": ""
         },
@@ -141,8 +141,8 @@
           "topic": "UAV for strawberry pollination",
           "education": "B.S. University of Guelph",
           "email": "hadelson@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/hunter_adelson.jpg",
+          "period": "2026.09 – Present",
+          "photo": "../images/people/hunter_adelson.jpg",
           "linkedin": "https://www.linkedin.com/in/hunter-adelson-019414271/"
         },
         {
@@ -152,8 +152,8 @@
           "topic": "Human-AI collaboration for nuclear power plant",
           "education": "B.S. York University",
           "email": "azfars@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/saim_azfar.jpg",
+          "period": "2026.09 – Present",
+          "photo": "../images/people/saim_azfar.jpg",
           "linkedin": ""
         }
       ]
@@ -168,32 +168,11 @@
           "topic": "Robotic gripper design",
           "education": "Systems and Computing Engineering, University of Guelph",
           "email": "mradwan@uoguelph.ca",
-          "period": "2026 – Present",
+          "period": "2026.05 – Present",
           "photo": "../images/people/mostafa_radwan.jpg",
           "linkedin": ""
-        },
-        {
-          "name": "Yiying Mo",
-          "degree": "Mitacs Intern",
-          "start": "2026.06",
-          "topic": "Human digital twin simulation",
-          "education": "Information and Computing Science, South China Agricultural University",
-          "email": "myiying@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "../images/people/yiying_mo.JPG",
-          "linkedin": ""
-        },
-        {
-          "name": "Arwa Mahwash",
-          "degree": "Mitacs Intern",
-          "start": "2026.07",
-          "topic": "AI for soilless growing media design",
-          "education": "Computer Science, University of Engineering and Technology, Lahore",
-          "email": "amahwash@uoguelph.ca",
-          "period": "2026 – Present",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/arwa_mahwash.jpg",
-          "linkedin": ""
         }
+
       ]
     }
   ],
@@ -205,7 +184,7 @@
           "name": "Dr. Junfei Li",
           "detail": "Postdoctoral Fellow → Assistant Professor, Lakehead University",
           "education": "Ph.D. University of Guelph · B.S. Chongqing University of Posts and Telecommunications",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/junfei_li.jpg",
+          "photo": "../images/people/junfei_li.jpg",
           "linkedin": "https://www.linkedin.com/in/junfei-li-844471293/",
           "year": "2022 – 2024"
         },
@@ -213,7 +192,7 @@
           "name": "Dr. Ahmad Naser",
           "detail": "Research Associate → Assistant Professor, University of Manitoba",
           "education": "Ph.D. University of Guelph · M.S. American University of Sharjah · B.S. American University of Sharjah",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/ahmad_naser.jpg",
+          "photo": "../images/people/ahmad_naser.jpg",
           "linkedin": "",
           "year": "2023 – 2024"
         },
@@ -221,7 +200,7 @@
           "name": "Charity Yeboaa",
           "detail": "Research Intern — Industry big data analytics",
           "education": "M.S. University of Guelph · B.S. University for Development Studies",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/charity_yeboaa.jpg",
+          "photo": "../images/people/charity_yeboaa.jpg",
           "linkedin": "",
           "year": "2022 – 2023"
         },
@@ -229,7 +208,7 @@
           "name": "Tony Zhang",
           "detail": "Research Intern — Industry big data analytics",
           "education": "M.S. University of Guelph · B.S. University of Toronto",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/tony_zhang.jpg",
+          "photo": "../images/people/tony_zhang.jpg",
           "linkedin": "https://www.linkedin.com/in/tony19990329/",
           "year": "2022 – 2023"
         },
@@ -237,7 +216,7 @@
           "name": "Jonathan Millman",
           "detail": "Research Assistant — Novel optimized cores for multi-blast sandwich shields",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/jonathan_millman.jpg",
+          "photo": "../images/people/jonathan_millman.jpg",
           "linkedin": "",
           "year": "2021 – 2021"
         }
@@ -250,7 +229,7 @@
           "name": "Vahid Haseltalab",
           "detail": "PhD, Mechanical Engineering → Postdoctoral Fellow, Toronto Metropolitan University",
           "education": "M.S. Middle East Technical University · B.S. Mashhad Technical University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/vahid_haseltalab.jpg",
+          "photo": "../images/people/vahid_haseltalab.jpg",
           "linkedin": "https://www.linkedin.com/in/vhaseltalab/",
           "year": "2021 – 2025"
         },
@@ -258,7 +237,7 @@
           "name": "Ahmad Naser",
           "detail": "PhD, Mechanical Engineering → Assistant Professor, University of Manitoba",
           "education": "M.S. American University of Sharjah · B.S. American University of Sharjah",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/ahmad_naser.jpg",
+          "photo": "../images/people/ahmad_naser.jpg",
           "linkedin": "",
           "year": "2020 – 2023"
         }
@@ -279,7 +258,7 @@
           "name": "Da Long",
           "detail": "Master's, Mechanical Engineering → PhD Student, UBC",
           "education": "B.S. Beihang University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/da_long.jpg",
+          "photo": "../images/people/da_long.jpg",
           "linkedin": "",
           "year": "2023 – 2025"
         },
@@ -287,7 +266,7 @@
           "name": "Anna Mafor",
           "detail": "Master's, Engineering Systems & Computing → PhD Student, University of Guelph",
           "education": "B.S. University of Bamenda",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/anna_mafor.jpg",
+          "photo": "../images/people/anna_mafor.jpg",
           "linkedin": "",
           "year": "2023 – 2025"
         },
@@ -295,7 +274,7 @@
           "name": "Zezhong Yu",
           "detail": "Master's, Computer Engineering → Research Assistant, University of Guelph",
           "education": "M.S. University of Science and Technology of China · B.S. Shandong Normal University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/zezhong_yu.jpg",
+          "photo": "../images/people/zezhong_yu.jpg",
           "linkedin": "",
           "year": "2023 – 2025"
         },
@@ -303,7 +282,7 @@
           "name": "Manal Behih",
           "detail": "Master's, Engineering Systems & Computing → Electrical Engineering Technologist, Edge Design & Engineering",
           "education": "B.S. McMaster University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/manal_behih.jpg",
+          "photo": "../images/people/manal_behih.jpg",
           "linkedin": "",
           "year": "2023 – 2025"
         },
@@ -311,7 +290,7 @@
           "name": "Patrick Haynes",
           "detail": "Master's, Mechanical Engineering → Mechanical Engineer, Westinghouse Canada",
           "education": "B.S. Queen's University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/patrick_haynes.jpg",
+          "photo": "../images/people/patrick_haynes.jpg",
           "linkedin": "",
           "year": "2021 – 2023"
         },
@@ -319,7 +298,7 @@
           "name": "Vipul Patel",
           "detail": "Master's, Mechanical Engineering",
           "education": "B.S. G.H. Patel College of Engineering and Technology",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/vipul_patel.jpg",
+          "photo": "../images/people/vipul_patel.jpg",
           "linkedin": "",
           "year": "2021 – 2023"
         },
@@ -327,7 +306,7 @@
           "name": "Carter Powell",
           "detail": "Master's, Mechanical Engineering → Director of R&D, NEEB Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/carter_powell.jpg",
+          "photo": "../images/people/carter_powell.jpg",
           "linkedin": "https://www.linkedin.com/in/carter-p/",
           "year": "2021 – 2023"
         },
@@ -335,7 +314,7 @@
           "name": "Md Tahmid Bin Touhid",
           "detail": "Master's, Engineering Systems & Computing → Research Assistant, University of Guelph",
           "education": "B.S. University of Malaya",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/md_tahmid_bin_touhid.jpg",
+          "photo": "../images/people/md_tahmid_bin_touhid.jpg",
           "linkedin": "https://www.linkedin.com/in/tahmid-touhid/",
           "year": "2021 – 2023"
         },
@@ -343,7 +322,7 @@
           "name": "Sayed Amirhossein Mirahmadi",
           "detail": "Master's, Computer Engineering → Software Design Engineer, AGDATA",
           "education": "B.S. University of Shahrekord",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/sayed_amirhossein_mirahmadi.jpg",
+          "photo": "../images/people/sayed_amirhossein_mirahmadi.jpg",
           "linkedin": "https://www.linkedin.com/in/amirhm97/",
           "year": "2021 – 2023"
         },
@@ -351,7 +330,7 @@
           "name": "Jimit Vyas",
           "detail": "Master's, Mechanical Engineering",
           "education": "B.S. Gujarat Technological University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/jimit_vyas.jpg",
+          "photo": "../images/people/jimit_vyas.jpg",
           "linkedin": "https://www.linkedin.com/in/jimit-vyas-1b042519b/",
           "year": "2021 – 2023"
         },
@@ -359,7 +338,7 @@
           "name": "Nilmadhav Godhani",
           "detail": "Master's, Mechanical Engineering",
           "education": "B.S. Gujarat Technological University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/nilmadhav_godhani.jpg",
+          "photo": "../images/people/nilmadhav_godhani.png",
           "linkedin": "https://www.linkedin.com/in/nilmadhav-godhani-6a920616a/",
           "year": "2021 – 2023"
         },
@@ -367,7 +346,7 @@
           "name": "Puravkumar Patel",
           "detail": "Master's, Mechanical Engineering",
           "education": "B.S. A D Patel Institute of Technology",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/puravkumar_patel.jpg",
+          "photo": "../images/people/puravkumar_patel.jpg",
           "linkedin": "https://www.linkedin.com/in/patel-purav-0a5724148/",
           "year": "2021 – 2023"
         },
@@ -375,7 +354,7 @@
           "name": "Akash Shashikant Tiwari",
           "detail": "Master's, Mechanical Engineering → Quality Control Engineer, Linamar",
           "education": "B.S. SVKM's NMIMS University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/akash_shashikant_tiwari.jpg",
+          "photo": "../images/people/akash_shashikant_tiwari.jpg",
           "linkedin": "",
           "year": "2020 – 2022"
         },
@@ -383,7 +362,7 @@
           "name": "Purvatya Vishwash Patel",
           "detail": "Master's, Mechanical Engineering → Instructional Designer, Canada Life",
           "education": "B.S. Uka Tarsadia University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/purvatya_vishwash_patel.jpg",
+          "photo": "../images/people/purvatya_vishwash_patel.jpg",
           "linkedin": "https://www.linkedin.com/in/purvatya/",
           "year": "2020 – 2021"
         },
@@ -391,7 +370,7 @@
           "name": "Pinkesh Patel",
           "detail": "Master's, Mechanical Engineering → Project Control Coordinator, BWXT Canada",
           "education": "B.S. Sardar Patel University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/pinkesh_patel.jpg",
+          "photo": "../images/people/pinkesh_patel.jpg",
           "linkedin": "https://www.linkedin.com/in/pinkesh-patel88/",
           "year": "2020 – 2021"
         },
@@ -399,7 +378,7 @@
           "name": "Mrunal Sangramsinh Marne",
           "detail": "Master's, Engineering Systems & Computing → Software Test Engineer, TCS",
           "education": "B.S. Sardar Vallabhai Patel Institute of Technology",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/mrunal_sangramsinh_marne.jpg",
+          "photo": "../images/people/mrunal_sangramsinh_marne.jpg",
           "linkedin": "https://www.linkedin.com/in/mrunalmarne/",
           "year": "2020 – 2020"
         },
@@ -407,7 +386,7 @@
           "name": "Manan Desai",
           "detail": "Master's, Engineering Systems & Computing → Software Test Engineer, TCS",
           "education": "B.S. Charusat University",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/manan_desai.jpg",
+          "photo": "../images/people/manan_desai.jpg",
           "linkedin": "https://www.linkedin.com/in/manandesai98/",
           "year": "2020 – 2020"
         }
@@ -416,6 +395,21 @@
     {
       "group": "Undergraduate & Intern Alumni",
       "members": [
+          {
+            "name": "Yiying Mo",
+          "detail": "Mitacs Intern, Computer Science",
+          "education": "B.S. South China Agricultural University",
+          "photo": "../images/people/yiying_mo.JPG",
+          "linkedin": "",
+          "year": "2026"
+        },
+        {
+          "name": "Arwa Mahwash",
+          "detail": "Mitacs Intern, Computer Science, University of Engineering and Technology, Lahore",
+          "photo": "../images/people/arwa_mahwash.jpg",
+          "linkedin": "",
+          "year": "2026"
+        },
         {
           "name": "Ahmad Alwan",
           "detail": "URA, Computer Engineering, University of Guelph",
@@ -436,7 +430,7 @@
           "name": "Sebastian Valencia",
           "detail": "Mitacs Globalink Intern, Engineering Physics",
           "education": "B.S. Universidad Nacional de Colombia",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/sebastian_valencia.jpg",
+          "photo": "../images/people/sebastian_valencia.jpg",
           "linkedin": "https://www.linkedin.com/in/sebasgaviriav/",
           "year": "2025"
         },
@@ -444,7 +438,7 @@
           "name": "Timothy Khan",
           "detail": "USRA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/timothy_khan.jpg",
+          "photo": "../images/people/timothy_khan.jpg",
           "linkedin": "",
           "year": "2025"
         },
@@ -452,7 +446,7 @@
           "name": "Jasmun Banwait",
           "detail": "URA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/jasmun_banwait.jpg",
+          "photo": "../images/people/jasmun_banwait.jpg",
           "linkedin": "",
           "year": "2024 – 2025"
         },
@@ -460,7 +454,7 @@
           "name": "Vidhi Patel",
           "detail": "URA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/vidhi_patel.jpg",
+          "photo": "../images/people/vidhi_patel.jpg",
           "linkedin": "",
           "year": "2024"
         },
@@ -468,7 +462,7 @@
           "name": "Alejandro Moreno",
           "detail": "Mitacs Globalink Intern, Mechanical Engineering",
           "education": "B.S. Universidad Nacional de Colombia",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/alejandro_moreno.jpg",
+          "photo": "../images/people/alejandro_moreno.jpg",
           "linkedin": "https://www.linkedin.com/in/alejandro-pineros-moreno/",
           "year": "2024"
         },
@@ -476,7 +470,7 @@
           "name": "Saloni Upadhyay",
           "detail": "Mitacs Globalink Intern, Mechanical Engineering",
           "education": "B.S. Dayalbagh Educational Institute",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/saloni_upadhyay.jpg",
+          "photo": "../images/people/saloni_upadhyay.jpg",
           "linkedin": "",
           "year": "2024"
         },
@@ -484,7 +478,7 @@
           "name": "Yasser Hariri",
           "detail": "URA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/yasser_hariri.jpg",
+          "photo": "../images/people/yasser_hariri.jpg",
           "linkedin": "",
           "year": "2023"
         },
@@ -492,7 +486,7 @@
           "name": "Celina Zhou",
           "detail": "URA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/celina_zhou.jpg",
+          "photo": "../images/people/celina_zhou.jpg",
           "linkedin": "",
           "year": "2023"
         },
@@ -500,7 +494,7 @@
           "name": "Xiaoqing Zhao",
           "detail": "URA, Mechanical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/xiaoqing_zhao.jpg",
+          "photo": "../images/people/xiaoqing_zhao.jpg",
           "linkedin": "",
           "year": "2023"
         },
@@ -508,7 +502,7 @@
           "name": "Taha Memon",
           "detail": "URA, Computer Science",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/taha_memon.jpg",
+          "photo": "../images/people/taha_memon.jpg",
           "linkedin": "",
           "year": "2023"
         },
@@ -516,7 +510,7 @@
           "name": "Kritika Khanna",
           "detail": "URA, Biomedical Engineering",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/kritika_khanna.jpg",
+          "photo": "../images/people/kritika_khanna.jpg",
           "linkedin": "",
           "year": "2023"
         },
@@ -524,7 +518,7 @@
           "name": "Theodore Oskroba",
           "detail": "USRA, Computer Science",
           "education": "B.S. University of Guelph",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/theodore_oskroba.jpg",
+          "photo": "../images/people/theodore_oskroba.jpg",
           "linkedin": "",
           "year": "2022"
         },
@@ -532,7 +526,7 @@
           "name": "Japhet Geonel Kijoe",
           "detail": "Mitacs Globalink Intern, Mechanical Engineering",
           "education": "B.S. Vellore Institute of Technology",
-          "photo": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/people/japhet_geonel_kijoe.jpg",
+          "photo": "../images/people/japhet_geonel_kijoe.jpg",
           "linkedin": "",
           "year": "2022"
         }
