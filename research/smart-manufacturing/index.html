@@ -80,13 +80,6 @@
       }
       .page-header__breadcrumb a { color: var(--color-accent); }
       .page-header__breadcrumb a:hover { text-decoration: underline; }
-      .page-header__icon {
-        width: 52px; height: 52px; border-radius: 12px;
-        background: rgba(37,99,235,0.10); color: var(--color-accent);
-        display: flex; align-items: center; justify-content: center;
-        margin-bottom: 18px;
-      }
-      .page-header__icon svg { width: 28px; height: 28px; }
       .page-header__title {
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
@@ -118,6 +111,7 @@
         box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         transition: box-shadow var(--transition), border-color var(--transition);
       }
+      .project-card__content { padding: 0; }
       .project-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); }
       .project-card__num {
         display: inline-flex; align-items: center;
@@ -126,13 +120,28 @@
         background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.18);
         padding: 3px 10px; border-radius: 100px; margin-bottom: 12px;
       }
-      .project-card__title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-      .project-card__desc { font-size: 0.9rem; color: var(--color-muted); line-height: 1.75; }
+      .project-card__title { font-size: 1.3rem; font-weight: 700; color: var(--color-text); margin-bottom: 16px; letter-spacing: -0.01em; text-shadow: none; }
+      .project-card__desc { max-width: 72ch; font-size: 1rem; color: var(--color-muted); line-height: 1.8; }
+      .project-card__desc + .project-card__desc { margin-top: 14px; }
       .project-card__link {
         display: inline-flex; align-items: center; gap: 6px;
-        font-size: 0.82rem; font-weight: 600; color: var(--color-accent);
+        font-size: 0.95rem; font-weight: 600; color: var(--color-accent);
         margin-top: 14px; transition: gap var(--transition);
       }
+      .project-card__tools { max-width: 72ch; margin-top: 18px; color: var(--color-muted); font-size: 1rem; line-height: 1.7; }
+      .project-card__tools-title { color: var(--color-text); font-size: 1rem; margin-bottom: 6px; }
+      .project-card__tools ul { padding-left: 20px; }
+      .project-card__tools li + li { margin-top: 5px; }
+      .project-card__publication { max-width: 72ch; margin-top: 20px; color: var(--color-muted); font-size: 0.95rem; line-height: 1.7; }
+      .project-card__publication summary { cursor: pointer; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__publication summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+      .project-card__publication summary + p { margin-top: 12px; }
+      .project-card__citation-meta { color: var(--color-muted); font-size: 0.875rem; }
+      .project-card__publication p + p { margin-top: 10px; }
+      .project-card__publication a { color: var(--color-accent); text-decoration: underline; }
+      .project-card__resources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+      .project-card__resources-label { flex-basis: 100%; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__resources .project-card__link { margin-top: 0; }
       .project-card__link:hover { gap: 10px; }
       .project-card__link svg { width: 13px; height: 13px; }
 
@@ -176,6 +185,10 @@
       .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
       @media (max-width: 768px) {
+        .page-header { padding: calc(var(--nav-h) + 40px) 20px 40px; }
+        .content-section { padding: 48px 20px; }
+        .section-divider { margin-bottom: 28px; }
+        .project-card { padding: 20px; }
         .footer__content { flex-direction: column; align-items: flex-start; }
         .nav__toggle { display: flex; }
         .nav__links {
@@ -226,11 +239,6 @@
           <span>›</span>
           <span>Smart Manufacturing</span>
         </div>
-        <div class="page-header__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
-        </div>
         <h1 class="page-header__title">Smart Manufacturing</h1>
         <p class="page-header__desc">
           Advancing manufacturing efficiency and quality across the value chain through AI, digital twins, and robotics. Our research includes quality prediction and process optimization, as well as human–robot collaborative disassembly of EV batteries.
@@ -245,33 +253,127 @@
           <span class="section-divider__title">Projects</span>
           <div class="section-divider__line"></div>
         </div>
-
         <div class="projects-list">
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+            <h2 class="project-card__title">Human Digital Twin and Collaborative Manufacturing</h2>
+            <p class="project-card__desc">
+              Advancing human–AI collaboration in manufacturing by combining human digital twins with intelligent systems that understand and respond to people. Our research integrates physical, cognitive, and behavioral information to model worker states, anticipate movement, and support adaptive collaboration, including human–robot EV battery disassembly.
+            </p>
+            <div class="project-card__tools">
+              <h3 class="project-card__tools-title">Tools and methods</h3>
+              <ul>
+                <li>Human digital twin modeling that connects physical, cognitive, and behavioral information.</li>
+                <li>LightPose and motion-prediction methods for efficient, fatigue-aware human-state analysis.</li>
+                <li>Trust- and fatigue-aware planning methods that help robots adapt to people during collaborative work.</li>
+              </ul>
+            </div>
+            <a href="https://diim-lab.github.io/DigitalTwinWebsite/index.html" target="_blank" rel="noopener noreferrer" class="project-card__link">Project website</a>
+            <div class="project-card__resources" aria-label="Human Digital Twin tools and datasets">
+              <h3 class="project-card__resources-label">Tools and datasets</h3>
+              <a href="https://ez26ai.github.io/smplx-viewer/" target="_blank" rel="noopener noreferrer" class="project-card__link">SMPL-X Viewer</a>
+
+            </div>
+            <div class="project-card__resources" aria-label="Human Digital Twin demonstration videos">
+              <h3 class="project-card__resources-label">Demonstration videos</h3>
+              <a href="https://youtu.be/fVhgT_Aw3Yw" target="_blank" rel="noopener noreferrer" class="project-card__link">Human Digital Twin Modeling</a>
+              <a href="https://youtu.be/E_SfK_zN75Q" target="_blank" rel="noopener noreferrer" class="project-card__link">LLM for Interactive Assembly Instructions</a>
+            </div>
+
+              <details class="project-card__publication"><summary>Key publications (4)</summary>
+              <p><a href="https://doi.org/10.3390/machines14101165" target="_blank" rel="noopener noreferrer">A novel neurodynamics-based approach to fatigue-aware motion planning in human–robot collaborative assembly</a> <span class="project-card__citation-meta">(Li et al., 2026; <em>Machines</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1016/j.jii.2025.100988" target="_blank" rel="noopener noreferrer">LightPose: A lightweight fatigue-aware pose estimation framework</a> <span class="project-card__citation-meta">(Long &amp; Yang, 2025; <em>J. Industrial Information Integration</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1016/j.jii.2025.100975" target="_blank" rel="noopener noreferrer">Towards human digital twin: Reviewing human modelling and simulation</a> <span class="project-card__citation-meta">(Zhu &amp; Yang, 2025; <em>J. Industrial Information Integration</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1016/j.jmsy.2025.04.009" target="_blank" rel="noopener noreferrer">A novel digital twins-driven mutual trust framework for human–robot collaborations</a> <span class="project-card__citation-meta">(Li et al., 2025; <em>J. Manufacturing Systems</em>)</span>.</p>
+            </details>
+            </div>
+          </div>
 
           <div class="project-card fade-in">
-            <div class="project-card__num">Project 1</div>
-            <div class="project-card__title">Digital Twin for Smart Manufacturing</div>
-            <p class="project-card__desc">
-              This project develops AI-powered digital twin systems that create virtual replicas of physical manufacturing environments, with a focus on human workers and collaborative robot cells. Key capabilities include real-time fatigue detection through computer vision, AI-based pose estimation and motion prediction, and eye-state monitoring — all using lightweight neural networks optimized for the factory floor. The goal is to improve worker safety, enable safer human-robot collaboration, and increase the transparency and resilience of manufacturing processes.
-            </p>
-            <a href="https://diim-lab.github.io/DigitalTwinWebsite/index.html" target="_blank" class="project-card__link">
-              Visit project website
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div class="project-card__content">
+              <h2 class="project-card__title">AI-Enabled Perception and Robotic Assembly/Disassembly</h2>
+              <p class="project-card__desc">
+                Developing computer vision methods to locate fasteners for robotic disassembly of electric vehicle batteries. The research examines the accuracy and robustness of screw detectors and explores fine localization to support reliable tool positioning in challenging visual conditions.
+              </p>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>Comparative evaluation of YOLO and Faster R-CNN for screw detection under changing visual conditions.</li>
+                  <li>A proposed coarse-to-fine localization pipeline combining object detection, segmentation, and learned position refinement.</li>
+                </ul>
+              </div>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and datasets</h3>
+                <p>Resources will be added when available.</p>
+              </div>
+              <div class="project-card__resources" aria-label="AI-enabled perception and robotic assembly and disassembly demonstration videos">
+                <h3 class="project-card__resources-label">Demonstration videos</h3>
+                <a href="https://youtu.be/bYtTCJcJUSs" target="_blank" rel="noopener noreferrer" class="project-card__link">Screw Detection and Localization</a>
+                <a href="https://youtu.be/hW_jFCe8yow" target="_blank" rel="noopener noreferrer" class="project-card__link">RAG for Vision–Language-Based Robotic Manipulation</a>
+              </div>
+              <details class="project-card__publication"><summary>Key publications (1)</summary>
+                <p><a href="https://doi.org/10.1007/s00170-026-17984-z" target="_blank" rel="noopener noreferrer">Comparative analysis of YOLO and faster R-CNN models for EV battery screw detection</a> <span class="project-card__citation-meta">(Naseri et al., 2026; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+              </details>
+            </div>
           </div>
 
-          <div class="project-card fade-in" hidden>
-            <div class="project-card__num">Project 2</div>
-            <div class="project-card__title">Project Title</div>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+            <h2 class="project-card__title">AI-Enabled Quality Prediction</h2>
             <p class="project-card__desc">
-              Project description will be added here.
+              Building an AI-enabled manufacturing quality value chain that connects standardized data collection, quality prediction, and process optimization. Our work includes layer-by-layer vision measurements, structure-aware models for machining and multistage production, and inverse design of feasible additive manufacturing parameters. A future direction is digital twin-enabled, in-situ feedback control.
             </p>
-          </div>
 
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>A vision-based framework for collecting layer-by-layer dimensional accuracy data in additive manufacturing.</li>
+                  <li>Structure-aware AI models for predicting machining and multistage production quality.</li>
+                  <li>An inverse-design method for selecting feasible additive manufacturing parameters to achieve target dimensions.</li>
+                </ul>
+              </div>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and datasets</h3>
+                <p>Resources will be added when available.</p>
+              </div>
+              <details class="project-card__publication"><summary>Key publications (4)</summary>
+              <p><a href="https://doi.org/10.1016/j.compind.2026.104520" target="_blank" rel="noopener noreferrer">Data-driven inverse parameter design for stable dimensional control in extrusion-based additive manufacturing</a> <span class="project-card__citation-meta">(Haseltalab et al., 2026; <em>Computers in Industry</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1007/s00170-025-16429-3" target="_blank" rel="noopener noreferrer">Standardizing the data collection framework for additive manufacturing quality prediction: a dimensional accuracy case study</a> <span class="project-card__citation-meta">(Haseltalab et al., 2025; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1016/j.jmsy.2024.03.007" target="_blank" rel="noopener noreferrer">Time series prediction for production quality in a machining system using spatial-temporal multi-task graph learning</a> <span class="project-card__citation-meta">(Wang et al., 2024; <em>J. Manufacturing Systems</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1016/j.rcim.2024.102815" target="_blank" rel="noopener noreferrer">Machining quality prediction of multi-feature parts using integrated multi-source domain dynamic adaptive transfer learning</a> <span class="project-card__citation-meta">(Wang et al., 2024; <em>Robotics and Computer-Integrated Manufacturing</em>)</span>.</p>
+            </details>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+            <h2 class="project-card__title">Labs on the Cloud</h2>
+            <p class="project-card__desc">
+              Connecting physical manufacturing equipment with cloud-based digital twins and virtual reality to enable remote monitoring, interactive simulation, and immersive learning. The research also evaluates synchronization between physical systems and their digital counterparts, broadening access to manufacturing laboratories while supporting understanding and troubleshooting of complex processes.
+            </p>
+            <div class="project-card__tools">
+              <h3 class="project-card__tools-title">Tools and methods</h3>
+              <ul>
+                <li>A cloud-based digital twin for remote monitoring, 3D simulation, and control of a robotic assembly system.</li>
+                <li>A computer-vision approach to evaluate synchronization between physical and digital systems.</li>
+                <li>A virtual reality learning environment connected to the digital twin.</li>
+              </ul>
+            </div>
+            <div class="project-card__resources" aria-label="Labs on the Cloud resources">
+              <h3 class="project-card__resources-label">Demonstration videos</h3>
+              <a href="https://youtu.be/1eW_UWikfWk" target="_blank" rel="noopener noreferrer" class="project-card__link">Digital Twin &amp; VR Training</a>
+              <a href="https://youtu.be/eWXjugChoDc" target="_blank" rel="noopener noreferrer" class="project-card__link">Cloud-Based Digital Twin Platform</a>
+
+            </div>
+            <details class="project-card__publication"><summary>Key publications (3)</summary>
+              <p><a href="https://doi.org/10.1007/s00170-025-15078-w" target="_blank" rel="noopener noreferrer">Live digital twin with virtual reality for accessible and immersive manufacturing education</a> <span class="project-card__citation-meta">(Yang et al., 2025; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1007/s00170-024-14182-7" target="_blank" rel="noopener noreferrer">Evaluation of digital twin synchronization in robotic assembly using YOLOv8</a> <span class="project-card__citation-meta">(Bin Touhid et al., 2024; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1007/s00170-023-12611-7" target="_blank" rel="noopener noreferrer">Building a cloud-based digital twin for remote monitoring and control of a robotic assembly system</a> <span class="project-card__citation-meta">(Bin Touhid et al., 2023; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+            </details>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ── FOOTER ──────────────────────────────────────────────────── -->
     <footer class="footer">
       <div class="footer__content">
