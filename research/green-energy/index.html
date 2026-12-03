@@ -56,7 +56,7 @@
       .nav__logo span { line-height: 1; align-self: center; }
       .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
       .nav__logo:hover .nav__logo-text { color: #0e7490; }
-      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
+      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
       .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
       .nav__link {
         padding: 7px 14px; border-radius: var(--radius-sm);
@@ -80,13 +80,6 @@
       }
       .page-header__breadcrumb a { color: var(--color-accent); }
       .page-header__breadcrumb a:hover { text-decoration: underline; }
-      .page-header__icon {
-        width: 52px; height: 52px; border-radius: 12px;
-        background: rgba(37,99,235,0.10); color: var(--color-accent);
-        display: flex; align-items: center; justify-content: center;
-        margin-bottom: 18px;
-      }
-      .page-header__icon svg { width: 28px; height: 28px; }
       .page-header__title {
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
@@ -118,6 +111,7 @@
         box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         transition: box-shadow var(--transition), border-color var(--transition);
       }
+      .project-card__content { padding: 0; }
       .project-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); }
       .project-card__num {
         display: inline-flex; align-items: center;
@@ -126,8 +120,30 @@
         background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.18);
         padding: 3px 10px; border-radius: 100px; margin-bottom: 12px;
       }
-      .project-card__title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-      .project-card__desc { font-size: 0.9rem; color: var(--color-muted); line-height: 1.75; }
+      .project-card__title { font-size: 1.3rem; font-weight: 700; color: var(--color-text); margin-bottom: 16px; letter-spacing: -0.01em; text-shadow: none; }
+      .project-card__desc { max-width: 72ch; font-size: 1rem; color: var(--color-muted); line-height: 1.8; }
+      .project-card__desc + .project-card__desc { margin-top: 14px; }
+      .project-card__link {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 0.95rem; font-weight: 600; color: var(--color-accent);
+        margin-top: 14px; transition: gap var(--transition);
+      }
+      .project-card__tools { max-width: 72ch; margin-top: 18px; color: var(--color-muted); font-size: 1rem; line-height: 1.7; }
+      .project-card__tools-title { color: var(--color-text); font-size: 1rem; margin-bottom: 6px; }
+      .project-card__tools ul { padding-left: 20px; }
+      .project-card__tools li + li { margin-top: 5px; }
+      .project-card__publication { max-width: 72ch; margin-top: 20px; color: var(--color-muted); font-size: 0.95rem; line-height: 1.7; }
+      .project-card__publication summary { cursor: pointer; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__publication summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+      .project-card__publication summary + p { margin-top: 12px; }
+      .project-card__citation-meta { color: var(--color-muted); font-size: 0.875rem; }
+      .project-card__publication p + p { margin-top: 10px; }
+      .project-card__publication a { color: var(--color-accent); text-decoration: underline; }
+      .project-card__resources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+      .project-card__resources-label { flex-basis: 100%; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__resources .project-card__link { margin-top: 0; }
+      .project-card__link:hover { gap: 10px; }
+      .project-card__link svg { width: 13px; height: 13px; }
 
       /* ─── FOOTER ─────────────────────────────────────────────── */
       .footer {
@@ -148,8 +164,8 @@
       .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
 
-      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
+      .js-animate .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .js-animate .fade-in.visible { opacity: 1; transform: translateY(0); }
 
       /* ─── HAMBURGER ─────────────────────────────────────────── */
       .nav__toggle {
@@ -169,6 +185,10 @@
       .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
       @media (max-width: 768px) {
+        .page-header { padding: calc(var(--nav-h) + 40px) 20px 40px; }
+        .content-section { padding: 48px 20px; }
+        .section-divider { margin-bottom: 28px; }
+        .project-card { padding: 20px; }
         .footer__content { flex-direction: column; align-items: flex-start; }
         .nav__toggle { display: flex; }
         .nav__links {
@@ -219,53 +239,58 @@
           <span>›</span>
           <span>Green Energy</span>
         </div>
-        <div class="page-header__icon" style="background:rgba(22,163,74,0.10);color:#16a34a;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 20h20M5 20V10l7-7 7 7v10M9 20v-5h6v5"/>
-          </svg>
-        </div>
         <h1 class="page-header__title">Green Energy</h1>
         <p class="page-header__desc">
-          Advancing sustainable energy and safety-critical operations through human–AI collaboration and materials innovation. Our research includes biosignal-informed support for nuclear power plant operations and catalyst development for upcycling plastic waste into diesel fuel.
+          Advancing sustainable energy through waste conversion and human&ndash;AI collaboration in safety-critical operations. Our research explores structured catalysts for upcycling waste and human factors in nuclear power plant digital control rooms.
         </p>
       </div>
     </div>
 
     <!-- ── PROJECTS ────────────────────────────────────────────────── -->
-    <section class="content-section" hidden>
+    <section class="content-section">
       <div class="section-inner">
-        <div class="section-divider fade-in">
-          <span class="section-divider__title">Projects</span>
-          <div class="section-divider__line"></div>
-        </div>
-
+        <div class="section-divider fade-in"><span class="section-divider__title">Projects</span><div class="section-divider__line"></div></div>
         <div class="projects-list">
-
-          <div class="project-card fade-in" hidden>
-            <div class="project-card__num">Project 1</div>
-            <div class="project-card__title">Project Title</div>
-            <p class="project-card__desc">
-              Project description will be added here.
-            </p>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+              <h2 class="project-card__title">Upcycling Waste into Fuels and Chemicals</h2>
+              <p class="project-card__desc">Developing structured catalysts and additive manufacturing methods to support the conversion of waste into useful fuels and chemicals. The research examines catalytic upgrading of plastic-derived vapors and the design of 3D-printed catalysts for biomass-to-bio-oil conversion.</p>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>Direct ink writing of structured zeolite catalysts with controlled channel geometries.</li>
+                  <li>Thermal cracking and catalytic upgrading of polyethylene, including catalyst regeneration and product analysis.</li>
+                  <li>Design and assessment of structured catalysts for biomass conversion.</li>
+                </ul>
+              </div>
+              <details class="project-card__publication"><summary>Key publications (2)</summary>
+                <p><a href="https://doi.org/10.1016/j.enconman.2026.121849" target="_blank" rel="noopener noreferrer">Structure-controlled, recyclable 3D-printed HZSM-5/bentonite monoliths for ex-situ catalytic cracking of polyethylene into monocyclic aromatics</a> <span class="project-card__citation-meta">(Haseltalab et al., 2026; <em>Energy Conversion and Management</em>)</span>.</p>
+                <p><a href="https://doi.org/10.1016/j.jcat.2022.12.013" target="_blank" rel="noopener noreferrer">On the 3D printed catalyst for biomass-bio-oil conversion: Key technologies and challenges</a> <span class="project-card__citation-meta">(Haseltalab et al., 2023; <em>Journal of Catalysis</em>)</span>.</p>
+              </details>
+            </div>
           </div>
-
-          <div class="project-card fade-in" hidden>
-            <div class="project-card__num">Project 2</div>
-            <div class="project-card__title">Project Title</div>
-            <p class="project-card__desc">
-              Project description will be added here.
-            </p>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+              <h2 class="project-card__title">Human&ndash;AI Collaboration in Nuclear Control Rooms</h2>
+              <p class="project-card__desc">Investigating how digital interfaces and AI-assisted workflows affect operator workload, vigilance, situational awareness, and decision-making in small modular reactor control rooms. The proposed research uses simulated operations to inform human&ndash;AI collaboration in safety-critical settings.</p>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>A virtual control-room simulation with routine and abnormal operating scenarios.</li>
+                  <li>Human-in-the-loop studies comparing manual, advisory, and supervisory assistance.</li>
+                  <li>Eye tracking, physiological sensing, performance measures, and participant feedback to assess workload and trust.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
         </div>
       </div>
     </section>
-
-    <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+<!-- ── FOOTER ──────────────────────────────────────────────────── -->
     <footer class="footer">
       <div class="footer__content">
         <a href="../../" class="footer__logo">
-          <img src="../../images/sponsors/Guelph_icon.jpg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          <img src="../../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
           MIS Lab
         </a>
         <div class="footer__links">
@@ -276,11 +301,13 @@
           <a href="../../teaching/" class="footer__link">Teaching</a>
           <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
         </div>
-        <div class="footer__copy">© 2025 MIS Lab · University of Guelph</div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
       </div>
     </footer>
 
     <script>
+      if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-animate');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((el, i) => {
           if (el.isIntersecting) {
@@ -289,6 +316,7 @@
         });
       }, { threshold: 0.08 });
       document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');

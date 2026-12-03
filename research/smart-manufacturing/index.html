@@ -56,7 +56,7 @@
       .nav__logo span { line-height: 1; align-self: center; }
       .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
       .nav__logo:hover .nav__logo-text { color: #0e7490; }
-      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
+      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
       .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
       .nav__link {
         padding: 7px 14px; border-radius: var(--radius-sm);
@@ -164,8 +164,8 @@
       .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
 
-      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
+      .js-animate .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .js-animate .fade-in.visible { opacity: 1; transform: translateY(0); }
 
       /* ─── HAMBURGER ─────────────────────────────────────────── */
       .nav__toggle {
@@ -241,7 +241,7 @@
         </div>
         <h1 class="page-header__title">Smart Manufacturing</h1>
         <p class="page-header__desc">
-          Advancing manufacturing efficiency and quality across the value chain through AI, digital twins, and robotics. Our research includes quality prediction and process optimization, as well as human–robot collaborative disassembly of EV batteries.
+          Advancing manufacturing through AI, digital twins, and robotics. Our research spans human–robot collaboration, visual perception, quality prediction, and connected manufacturing laboratories.
         </p>
       </div>
     </div>
@@ -293,26 +293,24 @@
             <div class="project-card__content">
               <h2 class="project-card__title">AI-Enabled Perception and Robotic Assembly/Disassembly</h2>
               <p class="project-card__desc">
-                Developing computer vision methods to locate fasteners for robotic disassembly of electric vehicle batteries. The research examines the accuracy and robustness of screw detectors and explores fine localization to support reliable tool positioning in challenging visual conditions.
+                Developing computer vision methods to locate fasteners for robotic disassembly of electric vehicle batteries. The research examines screw detection and fine localization for tool positioning, and ensemble-based detection of components and human features in assembly environments.
               </p>
               <div class="project-card__tools">
                 <h3 class="project-card__tools-title">Tools and methods</h3>
                 <ul>
                   <li>Comparative evaluation of YOLO and Faster R-CNN for screw detection under changing visual conditions.</li>
                   <li>A proposed coarse-to-fine localization pipeline combining object detection, segmentation, and learned position refinement.</li>
+                  <li>Ensemble learning for multi-object detection in human-robot assembly.</li>
                 </ul>
-              </div>
-              <div class="project-card__tools">
-                <h3 class="project-card__tools-title">Tools and datasets</h3>
-                <p>Resources will be added when available.</p>
               </div>
               <div class="project-card__resources" aria-label="AI-enabled perception and robotic assembly and disassembly demonstration videos">
                 <h3 class="project-card__resources-label">Demonstration videos</h3>
                 <a href="https://youtu.be/bYtTCJcJUSs" target="_blank" rel="noopener noreferrer" class="project-card__link">Screw Detection and Localization</a>
                 <a href="https://youtu.be/hW_jFCe8yow" target="_blank" rel="noopener noreferrer" class="project-card__link">RAG for Vision–Language-Based Robotic Manipulation</a>
               </div>
-              <details class="project-card__publication"><summary>Key publications (1)</summary>
+              <details class="project-card__publication"><summary>Key publications (2)</summary>
                 <p><a href="https://doi.org/10.1007/s00170-026-17984-z" target="_blank" rel="noopener noreferrer">Comparative analysis of YOLO and faster R-CNN models for EV battery screw detection</a> <span class="project-card__citation-meta">(Naseri et al., 2026; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+                <p>Ensemble learning-based multi-object detection in assembly production <span class="project-card__citation-meta">(Khwajazada et al., 2026; <em>CSME-CFDSC-CSR 2026</em>)</span>.</p>
               </details>
             </div>
           </div>
@@ -321,7 +319,7 @@
             <div class="project-card__content">
             <h2 class="project-card__title">AI-Enabled Quality Prediction</h2>
             <p class="project-card__desc">
-              Building an AI-enabled manufacturing quality value chain that connects standardized data collection, quality prediction, and process optimization. Our work includes layer-by-layer vision measurements, structure-aware models for machining and multistage production, and inverse design of feasible additive manufacturing parameters. A future direction is digital twin-enabled, in-situ feedback control.
+              Building an AI-enabled manufacturing quality value chain that connects standardized data collection, quality prediction, and process optimization. Our work includes layer-by-layer vision measurements, structure-aware models for machining and multistage production, and inverse design of feasible additive manufacturing parameters. The research also reviews quality-centric digital twins and their potential for monitoring and feedback control.
             </p>
 
               <div class="project-card__tools">
@@ -332,12 +330,9 @@
                   <li>An inverse-design method for selecting feasible additive manufacturing parameters to achieve target dimensions.</li>
                 </ul>
               </div>
-              <div class="project-card__tools">
-                <h3 class="project-card__tools-title">Tools and datasets</h3>
-                <p>Resources will be added when available.</p>
-              </div>
-              <details class="project-card__publication"><summary>Key publications (4)</summary>
+              <details class="project-card__publication"><summary>Key publications (5)</summary>
               <p><a href="https://doi.org/10.1016/j.compind.2026.104520" target="_blank" rel="noopener noreferrer">Data-driven inverse parameter design for stable dimensional control in extrusion-based additive manufacturing</a> <span class="project-card__citation-meta">(Haseltalab et al., 2026; <em>Computers in Industry</em>)</span>.</p>
+              <p><a href="https://doi.org/10.1080/27525783.2026.2613469" target="_blank" rel="noopener noreferrer">Quality-centric digital twins in additive manufacturing: a review of the state-of-the-art, challenges, and future directions</a> <span class="project-card__citation-meta">(Ehteshamfar et al., 2026; <em>Digital Twin</em>)</span>.</p>
               <p><a href="https://doi.org/10.1007/s00170-025-16429-3" target="_blank" rel="noopener noreferrer">Standardizing the data collection framework for additive manufacturing quality prediction: a dimensional accuracy case study</a> <span class="project-card__citation-meta">(Haseltalab et al., 2025; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
               <p><a href="https://doi.org/10.1016/j.jmsy.2024.03.007" target="_blank" rel="noopener noreferrer">Time series prediction for production quality in a machining system using spatial-temporal multi-task graph learning</a> <span class="project-card__citation-meta">(Wang et al., 2024; <em>J. Manufacturing Systems</em>)</span>.</p>
               <p><a href="https://doi.org/10.1016/j.rcim.2024.102815" target="_blank" rel="noopener noreferrer">Machining quality prediction of multi-feature parts using integrated multi-source domain dynamic adaptive transfer learning</a> <span class="project-card__citation-meta">(Wang et al., 2024; <em>Robotics and Computer-Integrated Manufacturing</em>)</span>.</p>
@@ -378,7 +373,7 @@
     <footer class="footer">
       <div class="footer__content">
         <a href="../../" class="footer__logo">
-          <img src="../../images/sponsors/Guelph_icon.jpg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          <img src="../../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
           MIS Lab
         </a>
         <div class="footer__links">
@@ -389,11 +384,13 @@
           <a href="../../teaching/" class="footer__link">Teaching</a>
           <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
         </div>
-        <div class="footer__copy">© 2025 MIS Lab · University of Guelph</div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
       </div>
     </footer>
 
     <script>
+      if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-animate');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((el, i) => {
           if (el.isIntersecting) {
@@ -402,6 +399,7 @@
         });
       }, { threshold: 0.08 });
       document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');

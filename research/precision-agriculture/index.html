@@ -56,7 +56,7 @@
       .nav__logo span { line-height: 1; align-self: center; }
       .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
       .nav__logo:hover .nav__logo-text { color: #0e7490; }
-      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
+      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; }
       .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
       .nav__link {
         padding: 7px 14px; border-radius: var(--radius-sm);
@@ -80,13 +80,6 @@
       }
       .page-header__breadcrumb a { color: var(--color-accent); }
       .page-header__breadcrumb a:hover { text-decoration: underline; }
-      .page-header__icon {
-        width: 52px; height: 52px; border-radius: 12px;
-        background: rgba(37,99,235,0.10); color: var(--color-accent);
-        display: flex; align-items: center; justify-content: center;
-        margin-bottom: 18px;
-      }
-      .page-header__icon svg { width: 28px; height: 28px; }
       .page-header__title {
         font-size: clamp(1.8rem, 4vw, 2.8rem);
         font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
@@ -118,6 +111,7 @@
         box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         transition: box-shadow var(--transition), border-color var(--transition);
       }
+      .project-card__content { padding: 0; }
       .project-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); }
       .project-card__num {
         display: inline-flex; align-items: center;
@@ -126,8 +120,30 @@
         background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.18);
         padding: 3px 10px; border-radius: 100px; margin-bottom: 12px;
       }
-      .project-card__title { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
-      .project-card__desc { font-size: 0.9rem; color: var(--color-muted); line-height: 1.75; }
+      .project-card__title { font-size: 1.3rem; font-weight: 700; color: var(--color-text); margin-bottom: 16px; letter-spacing: -0.01em; text-shadow: none; }
+      .project-card__desc { max-width: 72ch; font-size: 1rem; color: var(--color-muted); line-height: 1.8; }
+      .project-card__desc + .project-card__desc { margin-top: 14px; }
+      .project-card__link {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 0.95rem; font-weight: 600; color: var(--color-accent);
+        margin-top: 14px; transition: gap var(--transition);
+      }
+      .project-card__tools { max-width: 72ch; margin-top: 18px; color: var(--color-muted); font-size: 1rem; line-height: 1.7; }
+      .project-card__tools-title { color: var(--color-text); font-size: 1rem; margin-bottom: 6px; }
+      .project-card__tools ul { padding-left: 20px; }
+      .project-card__tools li + li { margin-top: 5px; }
+      .project-card__publication { max-width: 72ch; margin-top: 20px; color: var(--color-muted); font-size: 0.95rem; line-height: 1.7; }
+      .project-card__publication summary { cursor: pointer; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__publication summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+      .project-card__publication summary + p { margin-top: 12px; }
+      .project-card__citation-meta { color: var(--color-muted); font-size: 0.875rem; }
+      .project-card__publication p + p { margin-top: 10px; }
+      .project-card__publication a { color: var(--color-accent); text-decoration: underline; }
+      .project-card__resources { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+      .project-card__resources-label { flex-basis: 100%; color: var(--color-text); font-size: 1rem; font-weight: 700; }
+      .project-card__resources .project-card__link { margin-top: 0; }
+      .project-card__link:hover { gap: 10px; }
+      .project-card__link svg { width: 13px; height: 13px; }
 
       /* ─── FOOTER ─────────────────────────────────────────────── */
       .footer {
@@ -148,8 +164,8 @@
       .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
 
-      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
+      .js-animate .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .js-animate .fade-in.visible { opacity: 1; transform: translateY(0); }
 
       /* ─── HAMBURGER ─────────────────────────────────────────── */
       .nav__toggle {
@@ -169,6 +185,10 @@
       .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
       @media (max-width: 768px) {
+        .page-header { padding: calc(var(--nav-h) + 40px) 20px 40px; }
+        .content-section { padding: 48px 20px; }
+        .section-divider { margin-bottom: 28px; }
+        .project-card { padding: 20px; }
         .footer__content { flex-direction: column; align-items: flex-start; }
         .nav__toggle { display: flex; }
         .nav__links {
@@ -219,53 +239,57 @@
           <span>›</span>
           <span>Precision Agriculture</span>
         </div>
-        <div class="page-header__icon" style="background:rgba(217,119,6,0.10);color:var(--color-gold);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M12 6v6l4 2"/>
-          </svg>
-        </div>
         <h1 class="page-header__title">Precision Agriculture</h1>
         <p class="page-header__desc">
-          Advancing agricultural intelligence and automation through AI, sensing, and customized drone platforms. Our research includes greenhouse monitoring, agricultural decision-making, and autonomous operations.
+          Advancing controlled-environment agriculture through AI-driven growing media design and smart greenhouse automation.
         </p>
       </div>
     </div>
 
     <!-- ── PROJECTS ────────────────────────────────────────────────── -->
-    <section class="content-section" hidden>
+    <section class="content-section">
       <div class="section-inner">
         <div class="section-divider fade-in">
           <span class="section-divider__title">Projects</span>
           <div class="section-divider__line"></div>
         </div>
-
         <div class="projects-list">
-
-          <div class="project-card fade-in" hidden>
-            <div class="project-card__num">Project 1</div>
-            <div class="project-card__title">Project Title</div>
-            <p class="project-card__desc">
-              Project description will be added here.
-            </p>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+              <h2 class="project-card__title">AI-Driven Soilless Growing Media Design</h2>
+              <p class="project-card__desc">Developing data-driven methods to design soilless growing media with desired physical and chemical properties. The research combines material characterization and machine learning to support the formulation of consistent, peat-reduced blends for controlled-environment agriculture.</p>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>Experimental characterization of growing media ingredients and blends.</li>
+                  <li>Machine learning models that predict blend properties from material proportions.</li>
+                  <li>Exploration of inverse design and knowledge sharing to support new formulations.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
-          <div class="project-card fade-in" hidden>
-            <div class="project-card__num">Project 2</div>
-            <div class="project-card__title">Project Title</div>
-            <p class="project-card__desc">
-              Project description will be added here.
-            </p>
+          <div class="project-card fade-in">
+            <div class="project-card__content">
+              <h2 class="project-card__title">Smart Drone-Based Pollination System</h2>
+              <p class="project-card__desc">Developing a drone-based pollination system for greenhouse crops, including strawberries. The proposed system brings together flower detection, autonomous navigation, and targeted pollination to support consistent and efficient greenhouse production.</p>
+              <div class="project-card__tools">
+                <h3 class="project-card__tools-title">Tools and methods</h3>
+                <ul>
+                  <li>Vision and machine learning for flower detection and localization.</li>
+                  <li>Drone path planning and control for greenhouse environments.</li>
+                  <li>Drone-mounted pollination mechanisms and greenhouse trials to evaluate system performance.</li>
+                </ul>
+              </div>
+            </div>
           </div>
-
         </div>
       </div>
     </section>
-
-    <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+<!-- ── FOOTER ──────────────────────────────────────────────────── -->
     <footer class="footer">
       <div class="footer__content">
         <a href="../../" class="footer__logo">
-          <img src="../../images/sponsors/Guelph_icon.jpg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          <img src="../../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
           MIS Lab
         </a>
         <div class="footer__links">
@@ -276,11 +300,13 @@
           <a href="../../teaching/" class="footer__link">Teaching</a>
           <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
         </div>
-        <div class="footer__copy">© 2025 MIS Lab · University of Guelph</div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
       </div>
     </footer>
 
     <script>
+      if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-animate');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((el, i) => {
           if (el.isIntersecting) {
@@ -289,6 +315,7 @@
         });
       }, { threshold: 0.08 });
       document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');

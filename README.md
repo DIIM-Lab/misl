@@ -12,14 +12,14 @@ The site presents the lab's research, people, publications, teaching activities,
 - **Publications** — selected journal and conference publications
 - **Openings** — available positions and application guidance
 - **Teaching** — courses taught by the lab's principal investigator
-- **Admin** — browser-based editor for home and people data
+- **Admin** — browser-based editor for Home, Team, and Openings data
 
 ## Project structure
 
 ```text
 MISL/
 ├── index.html                         # Home page
-├── team/index.html                  # Team directory
+├── team/index.html                    # Team directory
 ├── research/
 │   ├── index.html                     # Research overview
 │   ├── smart-manufacturing/
@@ -29,10 +29,10 @@ MISL/
 ├── publications/index.html
 ├── opening/index.html
 ├── teaching/index.html
-├── admin/index.html                   # Local content editor
+├── admin/index.html                   # Browser-based content editor
 ├── data/
 │   ├── home.json                      # Home statistics, news, and events
-│   ├── team.json                    # PI, members, and alumni
+│   ├── team.json                      # PI, members, and alumni
 │   └── opening.json                   # Open positions and application contact
 ├── css/
 │   ├── styles.css                     # Shared styles
@@ -40,7 +40,7 @@ MISL/
 └── images/
     ├── MISL_Logo.svg                  # Site logo and favicon
     ├── Banner.jpg                     # Home-page banner image
-    ├── research.png                   # Research overview diagram
+    ├── research-overview-v2.png       # Research overview diagram
     ├── opening/                       # Openings-page campus and community photos
     │   └── lab-life/                  # Lab gatherings, conferences, and graduations
     ├── team/                          # Team profile photos
@@ -57,7 +57,7 @@ The following folders support local development and version control but are not 
 
 ## Local preview
 
-The Home and Team pages load JSON with `fetch()`, so opening the HTML files directly may leave dynamic content blank. Run a local web server from the repository root instead.
+The Home, Team, and Openings pages load JSON with `fetch()`, so opening the HTML files directly may leave dynamic content blank. Run a local web server from the repository root instead.
 
 On Windows with the Python launcher:
 
@@ -80,7 +80,8 @@ Stop the server with `Ctrl+C`.
 - Update `data/home.json` for home-page statistics, news, events, and banner content.
 - Update `data/team.json` for the PI profile, members, collaborators, and alumni.
 - Update `data/opening.json` for advertised positions and the single application/contact section. Add another object to the `positions` array to publish an additional opening.
-- Store team photos under `images/team/` and use repository-relative paths in `team.json`.
+- Store team photos under `images/team/` and use paths relative to the Team page (for example, `../images/team/name.jpg`) in `team.json`.
+- Edit research project descriptions, publications, and video links directly in the relevant `research/<area>/index.html` file. Portrait-specific crop rules are in `team/index.html`.
 
 Keep the existing JSON structure and validate the files before committing.
 
@@ -91,8 +92,9 @@ Keep the existing JSON structure and validate the files before committing.
 3. Edit the Home, Team, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview.
 4. Open **Export / Deploy** and download the corresponding `home.json`, `team.json`, and/or `opening.json` file.
 5. Replace the corresponding files in `data/`, review the site, and commit the changes.
+6. After saving any drafts you need, use **Clear Local Changes** in the editor to remove browser overrides and load the latest JSON files. This clears all three local drafts; export them first if needed.
 
-The admin editor does not publish changes by itself. Exported JSON must be added to the repository and deployed.
+The admin editor does not publish changes by itself. Exported JSON must be added to the repository and deployed. Local drafts are specific to the browser and site origin and can mask newer repository data until cleared. The sign-in check is client-side and is not security: anyone with access to the page can inspect its code. Do not store sensitive information in the editor or repository.
 
 ## Design conventions
 
@@ -112,10 +114,10 @@ The repository can be hosted directly with GitHub Pages:
 4. Choose the default branch and the repository root (`/`).
 5. Save and wait for the deployment to complete.
 
-For this repository, the published site is expected at:
+The repository includes a `CNAME` file configuring the custom domain:
 
 ```text
-https://diim-lab.github.io/MISL/
+https://mislab.ca/
 ```
 
 ## Browser support

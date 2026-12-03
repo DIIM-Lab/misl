@@ -497,6 +497,29 @@
         .members-grid { grid-template-columns: 1fr; }
         .alumni-card-grid { grid-template-columns: 1fr; }
       }
+      /* Portrait focal points for images with extra space below the face. */
+      .member-card__photo img[src$="/mohammad_vahid_ehteshamfar.jpg"],
+      .alumni-card__photo img[src$="/mohammad_vahid_ehteshamfar.jpg"] {
+        object-position: 50% 0%; transform: scale(1.25); transform-origin: 60% 20%;
+      }
+      .member-card:hover .member-card__photo img[src$="/mohammad_vahid_ehteshamfar.jpg"],
+      .alumni-card:hover .alumni-card__photo img[src$="/mohammad_vahid_ehteshamfar.jpg"] { transform: scale(1.3); }
+      .member-card__photo img[src$="/jasmun_banwait.jpg"],
+      .alumni-card__photo img[src$="/jasmun_banwait.jpg"] { object-fit: contain; object-position: center; background: #e0d2b6; transform: scale(1.45); transform-origin: 50% 0%; }
+      .member-card:hover .member-card__photo img[src$="/jasmun_banwait.jpg"],
+      .alumni-card:hover .alumni-card__photo img[src$="/jasmun_banwait.jpg"] { transform: scale(1.45); }
+      .member-card__photo img[src$="/manal_behih.jpg"],
+      .alumni-card__photo img[src$="/manal_behih.jpg"] {
+        object-fit: contain; object-position: center; background: #f1f5f9; transform: scale(1.6); transform-origin: 50% 0%;
+      }
+      .member-card:hover .member-card__photo img[src$="/manal_behih.jpg"],
+      .alumni-card:hover .alumni-card__photo img[src$="/manal_behih.jpg"] { transform: scale(1.6); }
+      .member-card__photo img[src$="/puravkumar_patel.jpg"],
+      .alumni-card__photo img[src$="/puravkumar_patel.jpg"],
+      .member-card__photo img[src$="/akash_shashikant_tiwari.jpg"],
+      .alumni-card__photo img[src$="/akash_shashikant_tiwari.jpg"],
+      .member-card__photo img[src$="/manan_desai.jpg"],
+      .alumni-card__photo img[src$="/manan_desai.jpg"] { object-position: 50% 0%; }
     </style>
   <link rel="stylesheet" href="../css/research-menu.css" />
     <script defer src="../js/research-menu.js"></script>
@@ -549,7 +572,7 @@
     <footer class="footer">
       <div class="footer__content">
         <a href="../" class="footer__logo">
-          <img src="../images/sponsors/Guelph_icon.jpg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          <img src="../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
           MIS Lab
         </a>
         <div class="footer__links">
@@ -559,7 +582,7 @@
           <a href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg" target="_blank" class="footer__link">YouTube</a>
           <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
         </div>
-        <div class="footer__copy">© 2025 MIS Lab · University of Guelph</div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
       </div>
     </footer>
 
