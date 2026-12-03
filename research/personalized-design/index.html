@@ -164,8 +164,8 @@
       .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
 
-      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-      .fade-in.visible { opacity: 1; transform: translateY(0); }
+      .js-animate .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .js-animate .fade-in.visible { opacity: 1; transform: translateY(0); }
 
       /* ─── HAMBURGER ─────────────────────────────────────────── */
       .nav__toggle {
@@ -256,27 +256,16 @@
         <div class="projects-list">
           <div class="project-card fade-in">
             <div class="project-card__content">
-              <h2 class="project-card__title">Data-Driven Product Customization</h2>
-              <p class="project-card__desc">Developing data-driven methods to understand and predict customer preferences for customized products. The research uses crowdsourced preferences and machine learning to support product customization decisions.</p>
+              <h2 class="project-card__title">Data-Driven and Automated Personalized Design</h2>
+              <p class="project-card__desc">Developing data-driven and automated methods for personalized products, from predicting customer preferences to generating designs from individual geometry. The work also explores tacit knowledge management in product design and its role in mass personalization.</p>
               <div class="project-card__tools">
                 <h3 class="project-card__tools-title">Tools and methods</h3>
-                <ul><li>Preference prediction and decision support using customer input and product features.</li></ul>
+                <ul><li>Preference prediction and decision support using customer input and product features.</li><li>Video-based facial data capture and automated customized mask design.</li><li>Tacit knowledge management for product design and personalization.</li></ul>
               </div>
-              <details class="project-card__publication"><summary>Key publications (1)</summary>
+              <details class="project-card__publication"><summary>Key publications (3)</summary>
                 <p><a href="https://doi.org/10.1016/j.aei.2023.102321" target="_blank" rel="noopener noreferrer">A data-driven approach to predicting consumer preferences for product customization</a> <span class="project-card__citation-meta">(Powell et al., 2024; <em>Advanced Engineering Informatics</em>)</span>.</p>
-              </details>
-            </div>
-          </div>
-          <div class="project-card fade-in">
-            <div class="project-card__content">
-              <h2 class="project-card__title">Automated Personalized Design</h2>
-              <p class="project-card__desc">Developing automated design methods that use individual geometry to create personalized products. A video-based approach generates customized facial mask designs, reducing reliance on specialized scanning and manual geometric modeling.</p>
-              <div class="project-card__tools">
-                <h3 class="project-card__tools-title">Tools and methods</h3>
-                <ul><li>Video-based facial data capture and automated customized mask design.</li></ul>
-              </div>
-              <details class="project-card__publication"><summary>Key publications (1)</summary>
                 <p><a href="https://doi.org/10.1007/s00170-024-13876-2" target="_blank" rel="noopener noreferrer">A video-based method for supporting automated facial mask customization</a> <span class="project-card__citation-meta">(Zhu et al., 2024; <em>Int. J. Advanced Manufacturing Technology</em>)</span>.</p>
+                <p><a href="https://doi.org/10.1080/09544828.2023.2301232" target="_blank" rel="noopener noreferrer">On tacit knowledge management in product design: status, challenges, and trends</a> <span class="project-card__citation-meta">(Sun et al., 2024; <em>Journal of Engineering Design</em>)</span>.</p>
               </details>
             </div>
           </div>
@@ -300,14 +289,22 @@
               <div class="project-card__tools">
                 <h3 class="project-card__tools-title">Tools and methods</h3>
                 <ul>
-                  <li>Machine-learning-assisted assessment of parts and assemblies for additive manufacturing.</li>
-                  <li>Design methods for identifying and consolidating parts.</li>
+                  <li><strong>ConsolidDesign Assistant</strong>: A Rhinoceros plugin that helps identify parts for consolidation and guides their redesign for additive manufacturing, with potential benefits including fewer parts, shorter supply chains, and improved structural integrity.</li>
+                  <li><strong>Automated Candidate Detection for AM</strong>: A tool that uses machine learning and historical data to assess parts and assemblies for additive manufacturing based on economic feasibility and potential benefits.</li>
                   <li>Geometry-based manufacturability prediction.</li>
                 </ul>
               </div>
-              <details class="project-card__publication"><summary>Key publications (2)</summary>
+              <div class="project-card__resources" aria-label="Design for Additive Manufacturing demonstration videos">
+                <h3 class="project-card__resources-label">Demonstration videos</h3>
+                <a href="https://youtu.be/xYziBUV7LiM" target="_blank" rel="noopener noreferrer" class="project-card__link">ConsolidDesign Assistant</a>
+                <a href="https://youtu.be/5Jcq_aT3mew" target="_blank" rel="noopener noreferrer" class="project-card__link">Automated Candidate Detection for AM</a>
+              </div>
+              <details class="project-card__publication"><summary>Key publications (5)</summary>
+                <p><a href="https://doi.org/10.1002/9781394168439" target="_blank" rel="noopener noreferrer">Design for Additive Manufacturing: Fundamental Principles and Advanced Strategies</a> <span class="project-card__citation-meta">(Zhao et al., 2026; <em>Wiley</em>)</span>.</p>
                 <p><a href="https://doi.org/10.31399/asm.hb.v24A.a0006949" target="_blank" rel="noopener noreferrer">Part consolidation and assemblies</a> <span class="project-card__citation-meta">(Yang &amp; Zhao, 2023; <em>ASM Handbook</em>)</span>.</p>
+                <p><a href="https://doi.org/10.1016/j.addma.2021.101946" target="_blank" rel="noopener noreferrer">Predictive manufacturability assessment system for laser powder bed fusion based on a hybrid machine learning model</a> <span class="project-card__citation-meta">(Zhang et al., 2021; <em>Additive Manufacturing</em>)</span>.</p>
                 <p><a href="https://doi.org/10.1007/s10845-020-01545-6" target="_blank" rel="noopener noreferrer">Towards an automated decision support system for the identification of additive manufacturing part candidates</a> <span class="project-card__citation-meta">(Yang et al., 2020; <em>Journal of Intelligent Manufacturing</em>)</span>.</p>
+                <p><a href="https://doi.org/10.1007/s00163-018-0298-3" target="_blank" rel="noopener noreferrer">A numerical-based part consolidation candidate detection approach with modularization considerations</a> <span class="project-card__citation-meta">(Yang et al., 2019; <em>Research in Engineering Design</em>)</span>.</p>
               </details>
             </div>
           </div>
@@ -335,6 +332,8 @@
     </footer>
 
     <script>
+      if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-animate');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((el, i) => {
           if (el.isIntersecting) {
@@ -343,6 +342,7 @@
         });
       }, { threshold: 0.08 });
       document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+      }
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');
