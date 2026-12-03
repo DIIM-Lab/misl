@@ -153,6 +153,29 @@ section {
   fill: white;
 }
 
+/* Keep the lab identity prominent across all page headers. */
+.nav .nav__logo {
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.nav .nav__logo-img {
+  height: 38px;
+  top: 0;
+}
+
+.nav .nav__logo-text {
+  white-space: nowrap;
+  line-height: 1.2;
+  transform: translateY(5px);
+}
+
+@media (max-width: 768px) {
+  .nav .nav__logo { gap: 6px; font-size: 0.85rem; }
+  .nav .nav__logo-img { height: 33px; }
+  .nav .nav__logo-text { transform: translateY(4px); }
+}
+
 .nav__links {
   display: flex;
   gap: 2rem;
