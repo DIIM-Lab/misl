@@ -1036,6 +1036,7 @@
       if (value.includes('msc') || value.includes('masc') || value.includes('meng') || value.includes('master')) return 'msc';
       if (value.includes('postdoc')) return 'postdoc';
       if (value.includes('visit')) return 'visiting';
+      if (value.includes('closed')) return 'closed';
       if (value.includes('fund')) return 'funded';
       return 'open';
     }
@@ -1054,6 +1055,7 @@
         <div class="modal__title">${index >= 0 ? 'Edit' : 'Add'} Position</div>
         <div class="form-group"><label>Title</label><input type="text" id="_optitle" value="${position ? esc(position.title) : ''}" /></div>
         <div class="form-group"><label>Tags (comma separated)</label><input type="text" id="_optags" value="${position ? esc((position.tags || []).map(tag => tag.label).join(', ')) : ''}" placeholder="PhD, Open, Funded" /></div>
+        <div class="form-group"><label>Application deadline (optional)</label><input type="date" id="_opdeadline" value="${position ? esc(position.deadline || '') : ''}" /></div>
         <div class="form-group"><label>Summary</label><textarea id="_opsummary" rows="4">${position ? esc(position.summary || '') : ''}</textarea></div>
         <div class="form-group"><label>Requirements (one per line)</label><textarea id="_oprequirements" rows="7">${position ? esc((position.requirements || []).join('\n')) : ''}</textarea></div>
         <div class="form-group"><label>Research Areas (one per line)</label><textarea id="_opareas" rows="6">${position ? esc((position.researchAreas || []).join('\n')) : ''}</textarea></div>
@@ -1073,6 +1075,7 @@
         id: existing?.id || slugify(title),
         title,
         tags,
+        deadline: v('_opdeadline'),
         summary: v('_opsummary'),
         requirements: lines(document.getElementById('_oprequirements').value),
         researchAreas: lines(document.getElementById('_opareas').value)

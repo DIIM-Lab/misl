@@ -26,9 +26,10 @@
     {
       "id": "phd-smart-agriculture-knowledge-learning",
       "title": "Knowledge Representation and Learning for Smart Agriculture",
+      "deadline": "2026-05-30",
       "tags": [
         { "label": "PhD", "style": "phd" },
-        { "label": "Open", "style": "open" },
+        { "label": "Closed", "style": "closed" },
         { "label": "Funded", "style": "funded" }
       ],
       "summary": "This project focuses on modeling, integrating, and applying agricultural knowledge for intelligent decision-making in digital farming systems. The research sits at the intersection of knowledge representation, machine learning, and smart agriculture, with the goal of enabling AI-driven insights for next-generation food systems.",
