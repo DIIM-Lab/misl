@@ -373,20 +373,21 @@
         text-underline-offset: 3px; transition: color var(--transition), text-decoration-color var(--transition);
       }
       .about__text p a:hover { color: #155e75; text-decoration-color: currentColor; }
-      .about__links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
-      .about__link {
-        display: inline-flex; align-items: center; gap: 6px;
+      .about__social { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 28px; }
+      .about__social-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .about__social-link {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
         font-size: 0.85rem; font-weight: 600; color: #1e3a52;
         background: #f1f5f9; border: 1px solid rgba(30,58,82,0.16); padding: 8px 14px;
         border-radius: var(--radius-sm);
         box-shadow: 0 1px 3px rgba(15,23,42,0.04);
         transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
       }
-      .about__link:hover {
+      .about__social-link:hover {
         color: #164e63; background: #e6f1f4; border-color: rgba(14,116,144,0.32);
         box-shadow: 0 4px 10px rgba(15,23,42,0.08); transform: translateY(-1px);
       }
-      .about__link svg { width: 14px; height: 14px; color: #0e7490; }
+      .about__social-link svg { width: 14px; height: 14px; color: #0e7490; }
 
       .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .pillar {
@@ -640,17 +641,19 @@
               Working with industry partners, we advance
               <strong>smart manufacturing, personalized products, precision agriculture, and green energy</strong>.
             </p>
-            <div class="about__links">
-              <a href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg" target="_blank" class="about__link">
+          </div>
+        <div class="about__social fade-in">
+          <div class="about__social-links">
+              <a href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg" target="_blank" rel="noopener noreferrer" class="about__social-link">
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
                 YouTube Channel
               </a>
-              <a href="https://www.linkedin.com/company/mislab/" target="_blank" rel="noopener noreferrer" class="about__link">
+              <a href="https://www.linkedin.com/company/mislab/" target="_blank" rel="noopener noreferrer" class="about__social-link">
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="4" height="12"/><path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11 21V9h4v2a4.5 4.5 0 0 1 4-2c2.2 0 2 2.5 2 5v7h-4v-6c0-1.5-.5-2.5-2-2.5s-2 1-2 2.5v6z"/></svg>
                 Follow on LinkedIn
               </a>
             </div>
-          </div>
+        </div>
       </div>
     </section>
 
