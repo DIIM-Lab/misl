@@ -99,10 +99,10 @@ section {
   margin: 0 auto 4rem;
 }
 
-/* Group project resources as compact, wrapping link chips. */
+/* Group project resources as compact, wrapping links. */
 .project-card .project-card__resources {
   align-items: flex-start;
-  gap: 8px;
+  gap: 8px 24px;
   max-width: 72ch;
   margin-top: 20px;
 }
@@ -117,10 +117,7 @@ section {
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #cbdcf5;
-  border-radius: 8px;
-  background: #f5f9ff;
+  padding: 4px 0;
   line-height: 1.4;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -138,8 +135,8 @@ section {
 
 .project-card__resources .project-card__link:hover,
 .project-card__resources .project-card__link:focus-visible {
-  background: #e8f1ff;
-  border-color: #93b8ef;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .project-card__resources .project-card__link:focus-visible {
@@ -148,7 +145,7 @@ section {
 }
 
 @media (max-width: 480px) {
-  .project-card__resources .project-card__link { width: 100%; }
+  .project-card__resources .project-card__link { width: 100%; min-height: 44px; }
 }
 
 /* --------------------------------------------
