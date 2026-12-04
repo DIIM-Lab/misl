@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="120 130 1480 515"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg21"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <title
+     id="title">MISL Black Wordmark with Truly Mirrored Simple PCB Circuit I</title>
+  <desc
+     id="desc">MISL black wordmark with a top-bottom mirrored simplified PCB circuit-styled I, gear icon, and transparent background for light or white surfaces.</desc>
+  <defs
+     id="defs1">
+    <style
+       id="style1">
+      .black {
+        fill: #000000;
+      }
+      .cyan-stroke {
+        fill: none;
+        stroke: #2ee8f2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .word {
+        fill: #000000;
+        font-family: &quot;Arial Black&quot;, Impact, &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        font-size: 508px;
+        font-weight: 900;
+        letter-spacing: -18px;
+      }
+    </style>
+  </defs>
+  <!-- Transparent background intentionally left empty for use on white/light backgrounds. -->
+  <path
+     d="m 185.9668,271.36328 h 147.83593 l 57.05079,221.25781 56.80273,-221.25781 H 594.99609 V 635 H 503.21875 V 357.68359 L 432.0293,635 H 348.93359 L 277.99219,357.68359 V 635 H 185.9668 Z"
+     id="text1"
+     class="word"
+     style="font-weight:900;font-size:508px;font-family:'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif;letter-spacing:-18px"
+     aria-label="M" />
+  <g
+     id="true-mirror-simple-pcb-circuit-i"
+     transform="translate(690 137)">
+    <g
+       transform="translate(62 76)"
+       id="g11">
+      <g
+         class="black"
+         id="g8">
+        <rect
+           x="-14"
+           y="-75"
+           width="28"
+           height="34"
+           rx="2"
+           id="rect1" />
+        <rect
+           x="-14"
+           y="41"
+           width="28"
+           height="34"
+           rx="2"
+           id="rect2" />
+        <rect
+           x="-75"
+           y="-14"
+           width="34"
+           height="28"
+           rx="2"
+           id="rect3" />
+        <rect
+           x="41"
+           y="-14"
+           width="34"
+           height="28"
+           rx="2"
+           id="rect4" />
+        <rect
+           x="-14"
+           y="-75"
+           width="28"
+           height="34"
+           rx="2"
+           transform="rotate(45)"
+           id="rect5" />
+        <rect
+           x="-14"
+           y="41"
+           width="28"
+           height="34"
+           rx="2"
+           transform="rotate(45)"
+           id="rect6" />
+        <rect
+           x="-75"
+           y="-14"
+           width="34"
+           height="28"
+           rx="2"
+           transform="rotate(45)"
+           id="rect7" />
+        <rect
+           x="41"
+           y="-14"
+           width="34"
+           height="28"
+           rx="2"
+           transform="rotate(45)"
+           id="rect8" />
+        <circle
+           cx="0"
+           cy="0"
+           r="58"
+           id="circle8" />
+      </g>
+      <circle
+         cx="0"
+         cy="0"
+         r="31"
+         fill="#ffffff"
+         id="circle9" />
+      <circle
+         class="black"
+         cx="0"
+         cy="0"
+         r="20"
+         id="circle10" />
+      <circle
+         class="cyan-stroke"
+         cx="0"
+         cy="0"
+         r="30"
+         stroke-width="11"
+         id="circle11" />
+    </g>
+    <rect
+       class="black"
+       x="0"
+       y="163"
+       width="125"
+       height="334"
+       id="rect11" />
+    <g
+       transform="translate(0 163)"
+       id="g20">
+      <path
+         class="cyan-stroke"
+         d="M32 22V312"
+         stroke-width="5.5"
+         id="path11" />
+      <path
+         class="cyan-stroke"
+         d="M93 22V312"
+         stroke-width="5.5"
+         id="path12" />
+      <path
+         class="cyan-stroke"
+         d="M32 96H62.5V142H93"
+         stroke-width="5"
+         id="path13" />
+      <path
+         class="cyan-stroke"
+         d="M32 238H62.5V192H93"
+         stroke-width="5"
+         id="path14" />
+      <circle
+         cx="32"
+         cy="96"
+         r="11"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="5"
+         id="circle14" />
+      <circle
+         cx="93"
+         cy="142"
+         r="11"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="5"
+         id="circle15" />
+      <circle
+         cx="93"
+         cy="192"
+         r="11"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="5"
+         id="circle16" />
+      <circle
+         cx="32"
+         cy="238"
+         r="11"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="5"
+         id="circle17" />
+      <rect
+         x="24"
+         y="21"
+         width="16"
+         height="16"
+         rx="3"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="4"
+         id="rect17" />
+      <rect
+         x="85"
+         y="21"
+         width="16"
+         height="16"
+         rx="3"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="4"
+         id="rect18" />
+      <rect
+         x="24"
+         y="297"
+         width="16"
+         height="16"
+         rx="3"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="4"
+         id="rect19" />
+      <rect
+         x="85"
+         y="297"
+         width="16"
+         height="16"
+         rx="3"
+         fill="#000000"
+         stroke="#2ee8f2"
+         stroke-width="4"
+         id="rect20" />
+    </g>
+  </g>
+  <path
+     d="M 877.61133,514.69727 984.51953,508 q 3.47266,26.04492 14.13867,39.6875 17.3633,22.07617 49.6094,22.07617 24.0605,0 36.959,-11.16211 13.1464,-11.41015 13.1464,-26.29297 0,-14.13867 -12.4023,-25.30078 -12.4023,-11.16211 -57.5469,-21.08398 -73.91794,-16.61914 -105.41989,-44.15235 -31.75,-27.5332 -31.75,-70.19726 0,-28.0293 16.12304,-52.83399 16.3711,-25.05273 48.86524,-39.1914 32.74218,-14.38672 89.54491,-14.38672 69.7012,0 106.1641,26.04492 36.7109,25.79688 43.6562,82.35156 l -105.916,6.20118 q -4.2168,-24.55665 -17.8594,-35.71875 -13.3945,-11.16211 -37.207,-11.16211 -19.5957,0 -29.5176,8.43359 -9.92185,8.18555 -9.92185,20.0918 0,8.68164 8.18555,15.62695 7.9375,7.19336 37.7031,13.39453 73.6699,15.875 105.4199,32.24609 31.9981,16.12305 46.3848,40.1836 14.6348,24.06055 14.6348,53.82617 0,34.97461 -19.3477,64.49219 -19.3476,29.51758 -54.0742,44.89648 -34.7266,15.13086 -87.5605,15.13086 -92.76958,0 -128.48833,-35.71875 -35.71875,-35.71875 -40.43164,-90.78515 z"
+     id="text20"
+     class="word"
+     style="font-weight:900;font-size:508px;font-family:'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif;letter-spacing:-18px"
+     aria-label="S" />
+  <path
+     d="m 1267.207,271.36328 h 112.3653 v 274.0918 h 175.3691 V 635 H 1267.207 Z"
+     id="text21"
+     class="word"
+     style="font-weight:900;font-size:508px;font-family:'Arial Black', Impact, 'Helvetica Neue', Arial, sans-serif;letter-spacing:-18px"
+     aria-label="L" />
+</svg>
