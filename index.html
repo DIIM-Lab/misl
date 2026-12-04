@@ -205,8 +205,9 @@
       .hero__title {
         font-size: clamp(2.2rem, 5vw, 3.5rem);
         font-weight: 700; line-height: 1.15;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.03em; color: #1f5f8b;
       }
+
       .gradient-text {
         background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -505,7 +506,10 @@
       }
       @media (max-width: 768px) {
         .hero__content { grid-template-columns: 1fr; gap: 40px; }
-        .hero__stats { display: none; }
+        .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .hero__stat-card { min-width: 0; padding: 20px 8px; }
+        .hero__stat-value { font-size: clamp(1.25rem, 6vw, 1.75rem); }
+        .hero__stat-label { font-size: 0.75rem; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; }
         .contact__grid { grid-template-columns: 1fr; }
         .pillars-grid { grid-template-columns: 1fr; }
         .footer__content { flex-direction: column; align-items: flex-start; }
@@ -567,10 +571,10 @@
 
       <div class="hero__content">
         <div class="hero__left fade-in">
-          
+
           <h1 class="hero__title">
             Manufacturing and<br>
-            <span class="gradient-text">Intelligent Systems Lab (MISL)</span>
+            Intelligent Systems Lab (MISL)
           </h1>
           <p class="hero__description">
             We develop next-generation intelligent engineering systems through synergistic research on AI,
