@@ -783,10 +783,12 @@
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
       }
 
-      const openingOverride = localStorage.getItem('mislab_opening_data');
+      const pycharmPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && location.port === '63342';
+      const previewDraft = new URLSearchParams(location.search).get('draft') === '1';
+      const openingOverride = (!pycharmPreview || previewDraft) ? localStorage.getItem('mislab_opening_data') : null;
       const openingDataPromise = openingOverride
         ? Promise.resolve().then(() => JSON.parse(openingOverride))
-        : fetch('../data/opening.json').then(response => {
+        : fetch('../data/opening.json', { cache: 'no-store' }).then(response => {
             if (!response.ok) throw new Error(`Opening data request failed: ${response.status}`);
             return response.json();
           });

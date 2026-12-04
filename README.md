@@ -89,7 +89,7 @@ Keep the existing JSON structure and validate the files before committing.
 
 1. Start the local preview server.
 2. Open `http://127.0.0.1:8000/admin/`.
-3. Edit the Home, Team, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview.
+3. Edit the Home, Team, or Openings content. Draft changes are stored in the current browser's `localStorage` and appear in the local preview. In PyCharm on port 63342, the normal Openings page shows the current file; use the saved Openings draft link in the editor to preview the draft.
 4. Open **Export / Deploy** and download the corresponding `home.json`, `team.json`, and/or `opening.json` file.
 5. Replace the corresponding files in `data/`, review the site, and commit the changes.
 6. After saving any drafts you need, use **Clear Local Changes** in the editor to remove browser overrides and load the latest JSON files. This clears all three local drafts; export them first if needed.
