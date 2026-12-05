@@ -1,0 +1,1857 @@
+1
+Retrieval-Augmented Generation for Vision-Language-Based Robotic
+Manipulation
+Zezhong Yu, Enshen Zhu, Sheng Yang
+y
+zyu12@uoguelph.ca, enshen@uoguelph.ca, syang19@uoguelph.ca
+Department of Mechanical Engineering
+University of Guelph, Ontario, Canada
+y
+Corresponding author
+Abstract
+ ŠCurrent robotic action plannings are constrained by
+its dependence on large task-specic datasets, limiting general-
+ization to new objects or environments. This study introduces
+a framework that leverages pre-trained Vision-Language Models
+(VLMs) to generate robot arm action sequences without requiring
+direct ne-tuning. High-level instructions are decomposed into
+sequential steps using Retrieval-Augmented Generation (RAG)
+and Chain-of-Thought (CoT) reasoning, supported by multi-
+modal modules: Gemini 2.5 Pro for 2D segmentation, Visual
+Geometry Grounded Transformer (VGGT) for depth estimation,
+and Principal Component Analysis (PCA) for discrete orientation
+classication. A feedback loop with a wrist-mounted (eye-in-
+hand) camera further renes the gripper's alignment. The
+physical experiments show the proposed framework's robust
+generalization capability from minimal demonstrations, achieving
+reliable grasping and placement of varied objects in different ori-
+entations. Although inference latency limits overall performance,
+the results demonstrate the promise of VLMs as exible, training-
+free robotic action planners.
+Index Terms
+ŠVLMs, RAG, CoT, Prompt-based Robotic Ac-
+tion Planning.
+I . I
+ N T R O D U C T I O N
+The modern production industry is undergoing a signicant
+transformation, driven by the demand for greater efciency,
+exibility, and cost-effectiveness [1]. Central to this evolu-
+tion is the smart automation system, particularly the robotic
+manipulation, which offers the potential to execute complex
+tasks with minimal human intervention [2]. However, the
+widespread adoption of such advanced systems is constrained
+by the limitations inherent in traditional robot programming
+paradigms. Due to the reliance on manually crafted scripts
+and rule-based task denitions, these conventional practices
+are characterized by rigidity and high costs when adapting
+to new tasks or environmental changes [3]. This challenge
+is most acute for small and medium-sized enterprises (SMEs),
+where frequent reprogramming for task changes or small-batch
+production incurs prohibitive costs and downtime [4], [5].
+The recent advent of large, multimodal foundation models,
+particularly Vision-Language Models (VLMs) such as GPT-
+4V, Gemini, and PaLM-E, illustrates a potential paradigm shift
+in robot task planning and execution [6]. A VLM integrates a
+large language model (LLM) with a vision encoder, enabling
+the multimodal interpretation of visual data such as images
+and videos [7]. Pre-trained on large-scale multimodal datasets,
+these VLMs deliver strong zero-shot and few-shot results
+across both natural-language processing and visual reasoning
+tasks [6], [8], [9]. VLMs demonstrate the ability to compre-
+hend natural language commands, interpret visual scenes, and
+formulate high-level action plans without requiring extensive
+task-specic learning. Driven by these advanced capabilities,
+current research has begun investigating their application in
+robot control, often in conjunction with inference-based action
+planning methodologies [10].
+Advancements in VLM suggest its potential as a strong can-
+didate for robotic action planning, providing a well-trained and
+generalizable tool that enables humans to guide robots through
+natural language, images, and video. However, integration of
+VLM into robotic action planning has not yet seen widespread
+adoption. Traditional action generation strategies, particularly
+those based on Imitation Learning (IL) and Reinforcement
+Learning (RL), still exhibit weak generalization capabilities.
+Imitation Learning fundamentally requires extensive, task-
+specic datasets and is susceptible to distributional shift issues,
+where minor execution errors can rapidly compound into task
+failure [11]. While reinforcement learning enables autonomous
+learning, it is notoriously data-inefcient, computationally
+expensive, and difcult to scale due to the complexity of re-
+ward design [12]. Furthermore, the acqu isition of high-quality
+robotic data in real-world physical environments remains ex-
+pensive, time-consuming, and constrained by safety concerns
+[13]. Moreover, recent works such as Action Chunking with
+Transformers (ACT) [14], Diffusion Policy [15], and
+ 
+0
+[16]
+leverage pre-trained vision or vision-language backbones for
+enhanced task decomposition and action generation. However,
+they still require a substantial amount of demonstration data.
+In most cases, these approaches also require re-training for
+each new task. Consequently, they often struggle to generalize
+to unforeseen situations and typically lack broad analytical
+capabilities.
+To overcome the limitations of existing methods, this re-
+search proposes a Retrieval-Augmented Generation (RAG)
+and Chain-of-Thought Prompting (CoT) framework, where a
+corresponding demonstration video of the framework's case
+study can be found at [17]. Such a framework leverages the
+commonsense reasoning capabilities of pre-trained VLMs to
+generate action sequences, while mitigating weaknesses in
+3D spatial grounding and the tendency toward hallucination
+
+2
+that can compromise safety and accuracy. Unlike prior work,
+the approach retrieves relevant multimodal examples (im-
+ageŒaction pairs) from a lightweight vector database, typically
+constructed from a few kinesthetic demonstrations. These
+examples are incorporated into in-context prompts to guide
+stepwise CoT reasoning. This process enables the VLM to
+produce structured action plans from visual input without
+requiring task-specic training.
+To further enhance operational robustness, the system incor-
+porates a feedback correction system driven by online visual
+supervision. Throughout task execution, the robot continuously
+assesses whether its intermediate state aligns with the task.
+Upon detecting a deviation, the system triggers a correc-
+tion cycle, proposing a corrective adjustment to the robot
+arm's pose or path and immediately adapting to the new
+conditions. This iterative process creates a closed-loop control
+system that bolsters the resilience of the approach against
+real-world uncertainties. Crucially, such an iterative process
+enables automatic adaptation to new object orientations, novel
+environments, and unexpected state changes without the need
+for re-training.
+This study's primary contributions include: (1) proposing
+a new action planning methodology that utilizes a RAG and
+CoT paradigm to prompt pre-trained VLMs, enabling them
+to produce complex, sequential action plans from high-level
+instructions without any task-specic training; (2) showcasing
+a closed-loop control system that incorporates online visual
+feedback to correct the robot's actions during execution dy-
+namically.
+The following contents are structured as follows: Section
+2 is a literature review on Robotics, VLMs, RAG, CoT,
+Depth Estimation, Object Detection and Visual Grounding;
+Section 3 proposes the methodology that integrates all modules
+introduced in the Section 2; Section 4 presents the experi-
+mental setup, including hardware, framework, and all settings;
+Section 5 analysis results of different methods; discussion and
+limitations are in Section 6; Section 7 is a overall conclusion.
+I I . L
+ I T E R AT U R E
+ R
+ E V I E W
+The review examines existing literature across six princi-
+pal technical domains relevant to this study: robotic action
+models, VLMs, RAG, CoT, depth estimation, and object-level
+grounding.
+A. Robotic Action Models
+The core principle of end-to-end robotic action models
+is to train direct mappings from visual perception and task
+commands to executable actions. This approach eliminates the
+need for hand-engineered modules for perception, planning, or
+control. A pioneering example is RT-1 [18], whose policy was
+trained on an extensive dataset of over 130,000 demonstrations
+across 700 tasks, built upon the Transformer architecture. As
+input, RT-1 utilizes a sequence of several RGB frames and
+a natural language instruction to produce discretized action
+tokens. Such a format simplies the control problem as the
+actions are dened within a discrete space.
+Building upon this work, RT-2 [19] introduces a vision-
+language-action (VLA) model that represents robotic actions
+as language tokens. The model is co-trained on both robotic
+trajectory data and large-scale web data, enabling it to gen-
+eralize to novel commands and environments. This integrated
+learning approach enhances closed-loop control and high-level
+robotic decision-making by reframing the control problem as
+a form of natural language inference.
+Following a similar approach, OpenVLA [20] integrates
+an LLaMA 2 (7B) language backbone with robust vision
+encoders, such as SigLIP and DINOv2, to process visual in-
+formation. It frames action prediction as a language generation
+problem where output tokens are directly decoded into control
+commands for the robot. Crucially, this model continues to
+employ a discretized action space, a design choice intended
+to promote greater stability and improve generalization across
+various tasks.
+Alongside direct tokenization methods, generative latent-
+variable models have also been explored for robotic control. A
+notable example is the Action Chunking Transformer (ACT)
+[14], which introduces temporal abstraction by modelling
+chunks of actions via a Conditional Variational Autoencoder
+(CVAE). The CVAE framework consists of an encoder that
+compresses a demonstrated action sequence into a latent
+representation. The decoder then reconstructs this action se-
+quence, conditioned on both the latent representation and
+the corresponding observation. Although this architecture is
+designed to improve longer-horizon reasoning, its training is
+still dependent on task-specic demonstration data.
+Diffusion Policy [15] casts action sequence prediction as a
+denoising diffusion process, drawing inspiration from genera-
+tive image models. The model operates by iteratively denois-
+ing a latent action representation to generate stochastic and
+multimodal behaviours. Despite its effectiveness, its primary
+limitations are signicant data inefciency, often requiring tens
+of thousands of demon strations per task, and the need for re-
+training on new task distributions.
+
+0
+[16] introduces a framework designed for various robot
+morphologies, including single-arm, bimanual, and mobile
+platforms. The system utilizes pre-trained vision-language
+backbones for high-level instruction comprehension. Crucially,
+it employs a learned ow-matching head to convert this com-
+prehension into executable actions. This technique is notable
+for its ability to generate continuous action sequences with
+high inference speed, thus addressing a key bottleneck in
+prior generative models. Although the system demonstrates
+impressive generalization, it relies on a large volume of
+demonstration data.
+RDT-1B [21] represents a signicant development, com-
+bining a billion-parameter transformer with a diffusion-based
+continuous control mechanism. In contrast to prior token-based
+systems, RDT-1B generates continuous action trajectories.
+These trajectories are inherently more physically feasible,
+resulting in greater compatibility across a wide range of robot
+hardware. Furthermore, the model exhibits strong zero-shot
+generalization capabilities and a few-shot learning ability.
+Despite their architectural diversity, these models share
+a critical limitation: they are fundamentally data-intensive,
+
+3
+typically requiring a large volume of task-specic training data
+(often exceeding 100,000 demonstrations). Furthermore, their
+performance usually degrades signicantly when applied to
+new tasks or new robot congurations.
+B. Vision-Language Models (VLMs)
+VLMs have emerged as a highly successful class of foun-
+dation models capable of processing multimodal inputs that
+combine visual and linguistic data. Their training methodol-
+ogy involves pre-training on internet-scale datasets of paired
+images and text. The primary objective of this training is
+to align visual and linguistic representations within a shared
+semantic space. This alignment enables VLMs to perform a
+diverse range of downstream tasks, such as image captioning,
+visual question answering (VQA), and grounded language
+understanding.
+ChatGPT [22] from OpenAI, and its subsequent evolution
+into the multimodal GPT-4V, represents a signicant develop-
+ment in LLMs. These models are notable for their integration
+of Reinforcement Learning from Human Feedback (RLHF).
+Such a training methodology improves their ability to engage
+in coherent dialogue and perform zero-shot reasoning. It is this
+robust reasoning and instruction-following, honed by RLHF,
+that enables the base model to serve as an effective backbone
+for general-purpose multimodal applications when combined
+with visual encoders.
+Qwen-3 embedding [23] is a powerful model that produces
+robust, dense representations for multilingual text. It belongs
+to the Qwen family of models, which are specically designed
+to ensure strong cross-lingual semantic alignment. A notable
+characteristic of Qwen-3 is its performance in vector similarity
+searches; it excels at balancing performance with low compu-
+tational cost. Consequently, it is an ideal choice for powering
+large-scale information retrieval systems and serving as the
+retrieval backbone in memory augmentation frameworks, such
+as RAG.
+Gemini 2.5 Pro [24] by Google DeepMind is a powerful
+multimodal foundation model, distinguished by its advanced
+reasoning capabilities across both text and vision. A critical
+feature of its architecture is the capacity to generate an
+explicit reasoning path before nalizing its output, a principle
+also known as ﬂthink before you speak.ﬂ Such a principle
+allows the model to deconstruct high-level instructions into a
+sequence of executable sub-steps. Although this preliminary
+reasoning is an intermediate step and not the nal output
+itself, it is instrumental in ensuring the logical coherence and
+accuracy of the result. As a result of this robust reasoning
+framework, it achieves strong performance on tasks requiring
+deep multimodal understanding, such as image captioning,
+visual entailment, and multimodal question answering. The
+model also integrates specialized functionalities, including
+parameterized segmentation and a strong capacity for spatial
+reasoning.
+C. Retrieval-Augmented Generation (RAG)
+RAG is an architectural paradigm that augments the capa-
+bilities of LLMs and VLMs by providing them with access
+to external knowledge sources during inference [25]. This ap-
+proach addresses the limitations of relying purely on a model's
+parametric memoryŠthe knowledge implicitly encoded in its
+weights during trainingŠwhich can be static and prone to
+hallucination. RAG supplements this with a non-parametric
+memory system, which employs a retriever to fetch relevant
+documents from a specied knowledge base dynamically. The
+retrieved information is then appended to the user's prompt and
+fed into the generator model, which uses the added context to
+produce an answer that is more factually accurate, veriable,
+and up-to-date.
+The initial application of RAG targeted knowledge-intensive
+NLP pipelines, including open-domain question answering and
+specialized summarization. In these areas, it is essential to
+ground the model's generation on current, factually accu-
+rate, or domain-specic information, a core strength of the
+RAG approach [26]. Consequently, RAG systems are typically
+composed of a dense retriever and a sequence-to-sequence
+generator. The retriever's role (fullled by models like DPR
+or ColBERT) is to efciently query a large document corpus
+and rank documents based on their semantic similarity to
+the user's input. The highest-ranked documents (top-k) are
+then concatenated with the original query and provided to
+the generator model (such as BART, T5, or GPT), which
+formulates a nal answer conditioned on this augmented
+context.
+The RAG paradigm has since evolved to incorporate more
+sophisticated techniques. Recent developments include dense-
+sparse hybrid retrieval for improved accuracy, context com-
+pression to manage longer documents, and adaptive memory
+selection. The latter often involves learning relevance scores
+to construct the most effective prompt for the generator
+dynamically. Beyond text, RAG has also been extended into
+multimodal domains, which enables models to leverage cross-
+modal retrieval, accessing visual or auditory memories based
+on a textual query, thereby creating a richer and more com-
+prehensive knowledge base [27], [28].
+A primary advantage of the RAG framework is its ability
+to enhance generalization without requiring model re-training.
+Instead of bein g re-trained, the model is dynamically supplied
+with task-specic or domain-relevant knowledge through its
+input context. This ﬂjust-in-timeﬂ knowledge provision makes
+RAG particularly well-suited for applications characterized by
+small, sparse, or rapidly evolving datasets, where re-training
+a large model would be impractical.
+D. Chain-of-Thought Prompting (CoT)
+CoT is an advanced prompting methodology that prompts
+an LLM to externalize its reasoning process. The primary goal
+is not merely to obtain a nal answer, but to compel the model
+rst to articulate the logical sequence of steps required to reach
+it. By forcing the model to ﬂthink out loudﬂ, CoT signicantly
+enhances its ability to successfully navigate complex, multi-
+step problems that would otherwise be prone to error.
+CoT has been demonstrated to enhance the reasoning capa-
+bilities of large-scale models, particularly in tasks involving
+arithmetic, commonsense reasoning, and symbolic reasoning.
+
+4
+This prompting technique is an emergent property of scale;
+it is notably effective when applied to instruction-tuned or
+sufciently large LLMs, whereas smaller models often fail to
+generate coherent or logical intermediate steps.
+Such a CoT framework was further advanced with the
+development of automatic CoT generation (Auto-CoT) [29]
+and the introduction of few-shot an d zero-shot CoT. The latter
+is notable for using simple trigger phrases, such as ﬂLet's think
+step by step,ﬂ to elicit a reasoning process without requiring
+any examples. To improve robustness, CoT was also integrated
+with self-consistency decoding, a technique that generates
+multiple reasoning paths and selects the most common nal
+answer via a majority vote [30].
+CoT is a powerful prompting technique that signicantly
+improves the multi-step reasoning abilities of LLMs. A key
+advantage of CoT is that it achieves this performance boost
+during inference, requiring no additional ne-tuning or model
+updates. Given its effectiveness and low-resource nature, CoT
+is poised to be a fundamental building block for future
+language-based AI systems that must perform complex, se-
+quential inference.
+E. Depth Estimation for 3D Perception
+Effective robotic manipulation fundamentally relies on ro-
+bust 3D perception. Such a principle is especially signicant
+in unstructured settings, where the system must deduce the
+position, size, and spatial organization of objects with minimal
+prior knowledge, relying solely on its sensor inputs. Over the
+last few years, a signicant advancement in this area has
+been the development of monocular depth estimationŠthe
+task of inferring dense depth information from a single RGB
+image. This progress is primarily attributable to innovations
+in transformer-based network architectures and the maturation
+of self-supervised and scale-aware learning techniques.
+Metric3D [31] introduces a novel framework for zero-
+shot metric depth prediction from a single image, aiming to
+overcome the inherent scale ambiguity in monocular depth es-
+timation. Its key innovation is a canonical camera space trans-
+formation module that unies heterogeneous camera models,
+enabling stable, large-scale training across millions of images
+from diverse sources. Consequently, the model achieves strong
+zero-shot generalization without camera-specic ne-tuning.
+Building on this foundation, Metric3Dv2 [32] enhances the
+framework by jointly learning metric depth and surface nor-
+mals. It introduces a joint depthŒnormal optimization module
+that distills rich depth annotations into the surface normal
+branch, thereby overcoming the scarcity of high-quality nor-
+mal labels. Trained on over 16 million images with diverse
+supervision signals and camera settings, Metric3Dv2 achieves
+superior zero-shot performance on both depth and normal
+benchmarks.
+The Depth Anything model family [33] represents another
+powerful approach to monocular depth estimation. Instead of
+training from scratch, it leverages large, pre-trained image
+encoders, such as DINOv2, and ne-tunes them for the depth
+estimation task with a lightweight decoder. By treating depth
+estimation as a downstream vision task, this method inher-
+its the strong generalization capabilities of the foundational
+encoder. A key advantage of depth-anything models is their
+excellent zero-shot transfer performance to diverse, unseen
+datasets without any task-specic ne-tuning. This zero-shot
+capability is particularly valuable for robotics applications,
+where a robot may need to operate in rapidly changing
+environments (e.g., moving from a warehouse to a kitchen).
+In such scenarios, the ability to maintain high performance
+without the need for inefcient, on-the-y re-training of a large
+model is a critical advantage.
+VGGT (Visual Geometry Grounded Transformer) [34] is
+a feed-forward transformer architecture capable of simulta-
+neously predicting key 3D scene attributes, including depth
+maps, point maps, camera parameters, and 3D point tracks,
+from one or multiple views in a single forward pass. Its al-
+ternating self-attention mechanism, switching between frame-
+level and global attention, enables both ne-grained local rea-
+soning and broad contextual integration, resulting in efcient
+and accurate reconstructions. Unlike traditional multi-view
+methods, VGGT eliminates the need for iterative geometric
+optimization and operates in under a few seconds, outperform-
+ing its counterpart models.
+F. Object Detection and Visual Grounding
+Accurate object perception is a crucial prerequisite for
+robotic manipulation tasks. This capability is essential across
+all scenarios, from navigating cluttered environments to per-
+forming ne-grained spatial reasoning for precise interactions.
+Recently, the integration of large-scale, pre-trained vision
+transformers has signicantly advanced object-level percep-
+tion. These models enable a robot to ground natural language
+commands in the visual world effectively. For instance, a robot
+can now track and identify a target object based on a textual
+description or a user-provided visual prompt.
+DINOv2 [35] is a self-supervised visual representation
+learning framework introduced by Meta AI, building upon
+the original DINO model and leveraging the Vision Trans-
+former (ViT) architecture. The method adopts a self-distillation
+paradigm, where a teacherŒstudent network design enables the
+model to learn semantically consistent features from large-
+scale unlabeled data. Compared to its predecessor, DINOv2 in-
+corporates improvements in training objectives, data diversity,
+and robustness, supported by advanced data augmentation and
+regularization strategies. As a result, it produces highly trans-
+ferable representations that generalize well across downstream
+tasks. Empirical results demonstrate that features learned by
+DINOv2 achieve competitive or superior performance to su-
+pervised baselines on image classication, object detection,
+and semantic segmentation benchmarks, while also exhibiting
+strong cross-dataset transferability and stability during ne-
+tuning.
+The Segment Anything Model (SAM) [36] represents a sig-
+nicant milestone in foundation models for computer vision,
+particularly in the domain of image segmentation. Unlike con-
+ventional segmentation approaches that are typically trained
+for specic tasks or datasets, SAM is designed as a general-
+purpose, promptable segmentation model. It introduces a novel
+architecture consisting of a powerful image encoder (based
+
+5
+on Vision Transformers) and a lightweight prompt encoder
+that accepts various forms of visual prompt inputŠsuch as
+points, bounding boxes, or masksŠto guide segmentation. A
+decoder module then integrates both sources of information
+to generate high-quality segmentation masks. Trained on the
+large-scale SA-1B dataset, which contains over one billion
+masks across 11 million images, SAM achieves unprecedented
+generalization, enabling it to perform zero-shot segmentation
+on diverse, unseen domains without task-specic ne-tuning.
+Such characteristics of the SAM make it particularly inu-
+ential in advancing research on universal segmentation and
+interactive vision systems.
+Gemini 2.5 Pro [24] stands out for its advanced multimodal
+grounding ability, achieved through the deep coupling of visual
+and linguistic understanding with pixel-accurate segmentation.
+This integration enables the model to interpret ne-grained
+textual references, such as ﬂthe red cup on the leftﬂ, and map
+them to precise spatial regions within an image, producing
+segmentation masks, bounding boxes, or object centroids. In
+doing so, it creates a highly faithful correspondence between
+linguistic expressions and visual elements. These capabilities
+make Gemini 2.5 Pro particularly effective for sophisticated
+robotic manip ulation tasks that require distinguishing among
+visually similar objects based on spatial or relational instruc-
+tions (e.g., ﬂpick the smaller screw next to the wrenchﬂ).
+I I I . M
+ E T H O D O L O G Y
+The methodology section outlines the proposed process for
+robotic action planning and execution through VLMs, using
+RAG and CoT prompts. The primary components within the
+proposed methodology include task formulation, data collec-
+tion and data pre-processing, RAG-based knowledge retrieval,
+CoT-based multimodal reasoning, and action execution with a
+visual feedback loop. Figure 1 shows an overall workow for
+the framework.
+A. Task Formulation
+The primary objective of this study is to assess whether a
+pre-trained VLM can be effectively integrated into a robotic
+action planning system. The approach relies solely on prompt
+engineering and in-context learning, eliminating the need for
+any task-specic ne-tun ing. The system takes as input a
+natural language instruction and a single top-down RGB image
+of the environment, producing as output the predicted robot ac-
+tion expressed in end-effector Cartesian coordinatesŠa format
+selected to complement the VLM's spatial reasoning abilities.
+Ultimately, the research seeks to establish a broadly general-
+izable framework for adaptive robotic manipulation that can
+operate effectively in unfamiliar settings and respond to novel
+commands, thereby bridging large-scale VLM perceptual and
+reasoning capacities with real-world robotic control tasks.
+B. Data Collection and Data Pre-processing
+It is important to note that large-scale robotic data collection
+remains a resource-intensive undertaking. Accordingly, this
+study constructed a compact, task-oriented dataset to facilitate
+the development of a multimodal retrieval and grounding
+framework. The dataset was acquired through a sequence of
+tabletop object manipulation experiments involving everyday
+items such as glue sticks and containers.
+In Algorithm 1, each distinct task is demonstrated four
+times under varied initial conditions. Each demonstration
+is conducted through kinesthetic teaching, where a human
+operator physically guides the robot arm. The resulting dataset,
+denoted as
+ D
+ , is multimodal and comprises:
+
+ RGB video streams
+ E
+ from both a top-view camera
+ I
+top
+and a wrist-mounted (eye-in-hand) camera.
+
+ Time-synchronized end-effector poses, represented as
+Cartesian coordinates.
+
+ Gripper states (open/closed) corresponding to each video
+frame.
+
+ A natural language instruction
+ I
+ describing the task.
+From the raw demonstration data, several types of feature
+vector embeddings are generated and indexed into specialized
+FAISS [37] databases. Specically, the
+ Qwen
+ model gener-
+ates instruction embeddings FAISS database (
+F
+inst
+), while the
+Contrastive Language-Image Pre-training (
+CLIP
+) model en-
+codes top-view images into environment embeddings database
+(
+F
+env
+). CLIP is a framework that trains two neural networks,
+one for processing images and the other for processing text, us-
+ing a contrastive learning objective to align visual and linguis-
+tic representations [8]. The 3D Cartesian coordinates
+ (
+x; y ; z
+ )
+are determined using
+ Ge mini
+ for the lateral coordinates and
+VGGT
+ for the height; these positions are then stored in the
+ F
+loc
+database. Finally, a continuous rotation vector set
+ (
+r x; r y ; r z
+ )
+is calculated via
+ PCA
+ and then mapped to a discrete orientation
+label
+ d
+ using the
+ DiscretizeOrientation
+ function;
+these labels are indexed in the
+ F
+ori
+database. This structured,
+multi-database format enables the rapid retrieval of relevant
+vision, language, and pose information, establishing a knowl-
+edge base that provides the necessary prior context for solving
+novel tasks.
+Algorithm 1:
+ Embedding Extraction and Storage
+Input:
+ Dataset
+ D
+ of
+ (
+I
+ ;
+ E
+ )
+ pairs
+Output:
+ FAISS databases:
+ F
+inst
+,
+ F
+env
+,
+ F
+loc
+,
+ F
+ori
+1
+ foreach
+ (
+I
+ ;
+ E
+ )
+ in
+ D
+ do
+2
+ I
+top
+ 
+ TopView
+(
+E
+ )
+3
+ F
+inst
+ F
+inst
+[
+ Qwen
+(
+I
+ )
+4
+ F
+env
+ F
+env
+[
+ CLIP
+(
+I
+top
+)
+5
+ (
+x; y
+ )
+;
+ Seg
+  
+ Gemini
+(
+I
+ ;
+ I
+top
+)
+6
+ z ;
+ point_cloud
+  
+ VGGT
+(
+x; y
+ )
+7
+ F
+loc
+ F
+loc
+[
+ [
+x; y ; z
+ ]
+8
+ r x; r y ; r z
+  
+ PCA
+(
+Seg
+;
+ point_cloud
+)
+9
+ d
+  
+ DiscretizeOrientation
+(
+r x; r y ; r z
+ )
+10
+ F
+ori
+ F
+ori
+[
+ d
+11
+ return
+ F
+inst
+;
+ F
+env
+;
+ F
+loc
+;
+ F
+ori
+C. RAG-based Knowledge Retrieval
+RAG serves as the cornerstone of the inference pipeline. It
+enables the system to dynamically query a database of past
+
+6
+Fig. 1:
+ Overall System Workow. The system takes a top-view image and instructions as input, retrieves relevant examples
+from a knowledge base, generates a step-by-step action plan via CoT reasoning, and renes the execution using a real-time
+visual feedback loop.
+demonstrations for relevant examples that guide the action
+planning process for the current task. Specically, the func-
+tions of RAG in the proposed framework can be categorized
+as follows:
+1) Instruction Embedding:
+ To process natural language
+commands, the system employs the Qwen-3 embedding
+model, comprising 0.6 billion parameters (0.6B), which en-
+codes user instructions into dense vector representations. The
+adoption of this compact model is deliberate: since robotic task
+instructions are typically concise, employing a larger and more
+computationally demanding model would yield limited benet.
+This design choice enables efcient embedding generation
+without dependence on high-performance GPU resources.
+The resulting vector representations are primarily used to
+retrieve demonstrations with semantically similar goals from
+a database, thereby promoting robust generalization across
+diverse linguistic expressions of the same task objective.
+2) Visual Matching:
+ Concurrently, the top-view scene im-
+age is encoded using the CLIP model (ViT-B/32) to generate
+a scene embedding. This embedding is then used to retrieve
+visually similar contexts from the database by computing the
+cosine similarity against pre-computed image embeddings.
+3) Spatial Localization:
+ To determine the target's 3D po-
+sition, the localization process is decomposed into estimating
+the lateral coordinates
+ (
+x; y
+ )
+ and the height
+ (
+z
+ )
+:
+
+ Lateral Position Estimation:
+ Gemini 2.5 Pro is utilized
+for visual grounding. Given the natural language instruc-
+tion, Gemini processes the top-view image to generate a
+segmentation mask of the target object, as illustrated in
+Figure 2, while the 2D bounding box is calculated at the
+same time.
+
+ Height Estimation:
+ The VGGT model is employed to
+directly generate both a dense depth map and a corre-
+sponding 3D point cloud from the top-view image in
+a single forward pass, as visualized in Figure 3. To
+determine the object's height, the previously generated
+segmentation mask is applied to this depth map. The nal
+z
+ coordinate is then calculated by taking the mean height
+of all points within the masked region.
+This hybrid strategy integrates the advantages of large foun-
+dation models for semantic understanding with the precision
+of specialized depth estimation, enabling reliable 3D local-
+ization even under partial occlusions or variable illumination
+conditions.
+4) Orientation Estimation.:
+ Object orientation is inferred
+by applying PCA to the 3D point cloud (generated by VGGT)
+and the seg mentation mask (provided by Gemini 2.5 Pro).
+To simplify the action generation task for the VLM, the
+continuous orientation is discretized into four canonical classes
+based on the primary axis of this local frame:
+
+ Left-Right:
+ The primary axis is aligned horizontally.
+
+ Top-Bottom:
+ The primary axis is aligned vertically.
+
+ Top-Left to Bottom-Right:
+ The primary axis is oriented
+at approximately -45 degrees.
+
+ Top-Right to Bottom-Left:
+ The primary axis is oriented
+at approximately +45 degrees.
+
+7
+Fig. 2:
+ Comparison of the original image and the Gemini 2.5 Pro output.
+ Left
+: The initial top-view image of the scene.
+ Right
+:
+The grounding and segmentation result, where the model has successfully identied and masked the target object.
+Fig. 3:
+ An illustration of the 3D reconstruction process with VGGT.
+ Left
+: the top-view RGB image of the physical environment.
+Right
+: a detailed 3D point cloud generation, capturing the geometry of the scene.
+These discrete classes correspond to prototypical grasping
+and placement orientations for tabletop manipulation, thereby
+reducing the ambiguity inherent in generating open-ended
+action commands.
+Finally, all retrieved informationŠincluding the original in-
+struction, 3D position, discrete orientation, and corresponding
+historical action sequences from the databaseŠis serialized
+into a structured textual format. This text serves as the
+nal, comprehensive prompt for the VLM's language-based
+reasoning process.
+D. CoT-based Multimodal Reasoning
+CoT is employed to guide the VLM in generating a compre-
+hensible and generalizable action chunk. Rather than directly
+outputting an action sequence, the model is prompted rst
+to produce intermediate reasoning steps. As Gemini 2.5 Pro
+is a powerful reasoning engine, it allows it to formulate a
+coherent plan by following a structured thought process. In
+the Algorithm 2, the CoT prompt template guides the model
+through the following key reasoning stages:
+1)
+ Input Structuring and World-Action Synchroniza-
+tion:
+ The model is instructed on the output format: a
+sequence of 7-dimensional actions
+ [x, y, z, rx,
+ry, rz, gripper_state]
+. It is also prompted to
+explicitly consider the problem of synchronizing its
+perceptual input (the camera view) with the required
+actions in the robot's coordinate space.
+2)
+ Coordinate System Grounding:
+ The prompt claries
+that a pre-computed hand-eye calibration provides the
+camera-to-robot transformation matrix. Therefore, the
+object's identied location is already in the robot's
+coordinate frame. The model is instructed to maintain
+this target pose for the nal grasping phase, ensuring
+spatial reliability without requiring modication of the
+target data.
+
+8
+3)
+ Reference-Based Reasoning:
+ The model is prompted
+to analyze the provided example trajectories to infer
+general patterns of movement. For determining the cor-
+rect end-effector orientation
+ (rx, ry, rz)
+, it is in-
+structed to refer to at least one similar example to ensure
+the generated orientation is consistent with successful
+past attempts and avoids arbitrary or invalid angles.
+4)
+ Gripper State Logic:
+ The prompt encodes logical
+conditions governing gripper state transitions according
+to the current task phase. For instance, during a pick
+action, th e gripper remains open
+ (state=0)
+ while
+approaching the object and closes
+ (state=1)
+ when
+lifting it. Conversely, a place action involves transporting
+the object with the gripper closed and opening it upon
+release. This formalization embeds gripper control logic
+within the CoT reasoning framework.
+5)
+ Safe Z-Axis Approach:
+ The prompt includes a safety-
+critical instruction for all grasping motions: the robot's
+end-effector must remain at or above a safe z-coordinate
+(e.g.,
+ z
+ 
+ 150
+) during any travel across the workspace.
+This ensures the gripper safely clears the desk and any
+potential obstacles.
+6)
+ Commented Reasoning:
+ The model is instructed to
+interleave the 7D action sequence with commented lines
+(prexed with
+ #
+). These comments serve as an explicit
+rationale, explaining the reasoning behind each step,
+such as the origin of a coordinate, the choice of orienta-
+tion, or the logic for a gripper state change. Such features
+make the generated plan interpretable and traceable for
+human operators.
+7)
+ Format Verication:
+ As a nal verication stage, the
+model must ensure that its complete output conforms
+precisely to the prescribed 7D action sequence format.
+If any formatting inconsistencies are detected, the entire
+action plan needs to be regenerated until compliance
+is achieved. This built-in self-correction mechanism en-
+hances the reliability and robustness of the action plan
+for subsequent execution by the robot controller.
+By compelling the model to externalize its rationale, CoT
+signicantly reduces the likelihood of hallucinations and
+grounds the nal plan in the provided knowledge. The experi-
+mental results conrm that this approach leads to a measurable
+improvement in the quality and success rate of the generated
+action sequences.
+Algorithm 2 details the action prediction pipeline, which
+leverages RAG and CoT. The process is initiated with a natural
+language instruction
+ I
+ from the user and a top-view image
+ I
+top
+of the current scene. From these inputs, the system computes
+an instruction embedding
+ E
+inst
+and an environment embedding
+E
+env
+. 3D localization is performed concurrently. The Gemini
+model provides the lateral coordinates
+ (
+x; y
+ )
+ of the target
+object along with a seg mentation mask,
+ seg
+. Subsequently,
+the VGGT model is used to generate the corresponding height
+value
+ z
+ and a point cloud set. These are combined to form
+the localization embedding
+ E
+loc
+= [
+x; y ; z
+ ]
+. As mentioned
+in Algorithm 1, the orientation embedding
+ E
+ori
+is also gen-
+erated. With these four query embeddings generated, the
+FAISS-Search
+ function retrieves a set of relevant examples
+R
+ by performing a similarity search across each corresponding
+aspect (instruction, environment, location, and orientation).
+The
+ FormatPrompt
+ function then serializes all of this
+retrieved information, along with the original instruction
+ I
+and CoT constraints, into a single, structured text prompt
+P
+ . Finally, the Gemini model processes this comprehensive
+prompt to generate the nal, robot-executable action sequence
+A
+.
+Algorithm 2:
+ Action Prediction via Retrieval-
+Augmented Prompting
+Input:
+ Top-view image
+ I
+top
+, instruction
+ I
+Output:
+ Predicted action sequence
+ A
+1
+ E
+inst
+ 
+ Qwen
+(
+I
+ )
+2
+ E
+env
+ 
+ CLIP
+(
+I
+top
+)
+3
+ (
+x; y
+ )
+;
+ seg
+  
+ Gemini
+(
+I
+ ;
+ I
+top
+)
+4
+ z ;
+ point_cloud
+  
+ VGGT
+(
+x; y
+ )
+5
+ E
+loc
+ 
+ [
+x; y ; z
+ ]
+6
+ r x; r y ; r z
+  
+ PCA
+(
+seg
+;
+ point_cloud
+)
+7
+ d
+  
+ DiscretizeOrientation
+(
+r x; r y ; r z
+ )
+8
+ E
+ori
+ 
+ [
+d
+]
+9
+ R  
+ FAISS-Search
+(
+E
+inst
+;
+ E
+env
+;
+ E
+loc
+;
+ E
+ori
+)
+10
+ P  
+ FormatPrompt
+(
+R
+;
+ I
+ ;
+ CoT
+;
+ constraints
+)
+11
+ A  
+ Gemini
+(
+P
+ )
+E. Action Execution with a Visual Feedback Loop
+Once the VLM completes its reasoning process, the struc-
+tured textual output is translated into robot-executable com-
+mands through a multi-stage execution pipeline.
+1) Post-Processing and Safety Validation:
+ The raw output
+from the VLM is rst processed to prepare it for execution
+and ensure safety:
+
+ Post-Processing:
+ The plan generated by the VLM com-
+bines 7-DoF (seven degrees of freedom) motion com-
+mands with explanatory comments marked by the prex
+#
+. During processing, the output is parsed to extract only
+the numerical 7D trajectory data, while all descriptive text
+is removed. This procedure produces a rened, executable
+action sequence for the robot controller.
+
+ Safety Check:
+ To mitigate risks from unsafe actions, a
+series of rule-based safety checks is implemented. These
+checks validate each action against pre-dened spatial
+boundaries, preventing any command that would cause
+a collision with the robot's own body or the tabletop
+environment.
+2) Visual Feedback for Fine-Grained Correction:
+ While the
+VLM can generate a coarse action plan, task success often
+depends on ne-grained adjustments, such as precise gripper
+orientation or minor positional shifts, especially when manip-
+ulating small objects. A slight angular offset, for instance, can
+cause a grasp to fail even if the end-effector is in proximity to
+the target. To resolve this issue, a visual feedback loop utilizing
+a wrist-mounted RGB camera is introduced. The execution
+process is staged as follows:
+
+9
+
+ Initial Execution:
+ The robot executes the planned action
+sequence up to the point just before gripper actuation
+(e.g., closing the gripper).
+
+ Visual Assessment:
+ At this pre-contact stage, the wrist
+camera captures an image of the end-effector relative to
+the target object. The collected image is then sent back
+to the VLM.
+
+ Corrective Action Generation:
+ The VLM is prompted
+to evaluate the spatial alignment within the image. Upon
+detecting any deviation, it is instructed to recommend a
+corrective movement in one of six pre-dened directions:
+left, right, up, down, forward,
+ or
+ backward
+.
+The Algorithm 3 on the assessment and correction is
+performed iteratively. Each proposed correction corresponds
+to a slight, xed-step movement (e.g., 20 units in the robot
+representation) to allow for ne-grained adjustments. The loop
+terminates when the VLM conrms successful alignment,
+a maximum number of attempts is reached, or a proposed
+correction violates a safety constraint. All corrective actions
+are subject to the same safety checks as the original plan.
+Such a feedback-based correction mechanism is critical for
+two reasons: it recties minor inaccuracies in the initial
+open-loop plan, and it demonstrates the VLM's capacity
+for visual commonsense reasoning and decision-making in a
+physical environment. Such a feature is achieved through a
+GeminiCheck
+ function, which prompts Gemini 2.5 Pro to
+assess the current wrist-view image against the task instruction
+and determine if the grasp is likely to succeed.
+Algorithm 3:
+ Feedback-Based Correction After Exe-
+cution
+Input:
+ Instruction
+ I
+ , action sequence
+ A
+, max
+iterations
+ N
+Output:
+ Success ag
+ S
+1
+ Execute
+ A
+ up to gripper state change point;
+2
+ for
+ i
+ = 1
+ to
+ N
+ do
+3
+ Capture wrist-view image
+ I
+wrist
+;
+4
+ (
+S ; 
+ )
+  
+ GeminiCheck
+(
+I
+wrist
+;
+ I
+ )
+;
+5
+ if
+ S
+ =
+ success
+ then
+6
+ Execute gripper action;
+7
+ return
+ success
+8
+ Move along direction
+ 
+ ;
+9
+ ResetToStart
+();
+10
+ return
+ failure
+The proposed approach demonstrates that by combining
+RAG, CoT, and a VLM-based visual verication loop, a
+robot can successfully perform real-world manipulation tasks
+without any task-specic ne-tuning. This work lays the foun-
+dation for future advancements in closed-loop reasoning, long-
+horizon planning, and the scalable deployment of intelligent
+robotic systems on low-cost hardware.
+I V. E
+ X P E R I M E N TA L
+ S
+ E T U P
+A. Robotic Arm
+As shown in the demonstration video [17], a Mycobot 320
+M5 Stack is employed to set up the experiment. This com-
+pact 6-degree-of-freedom (6-DoF) collaborative robotic arm,
+developed by Elephant Robotics, is optimized for lightweight
+manipulation tasks in desktop-scale workspaces. Its modular
+and open architecture makes it ideal for research and educa-
+tional purposes, particularly in domains such as humanŒrobot
+interaction and AI-driven control. Outtted with a standard
+parallel gripper, the Mycobot 320 enables precise and repeat-
+able object handling within its conned operational range.
+The robotic arm supports both forward kinematic control,
+where individual joint rotations are directly manipulated, and
+inverse kinematic control, where the position of the end-
+effector is adjusted by specifying its target coordinates in
+3D space. A real-time API, accessible via USB or Wi-Fi,
+provides access to the robotic key state information, including
+joint angles, the 6D end-effector pose, and gripper status.
+The API also enables motion commands to be issued in
+either joint-angle or Cartesian-coordinate formats, allowing
+for accurate trajectory planning and execution. While the
+Mycobot 320 does not provide force or torque feedback, its
+high repeatability and straightforward API integration make it
+well-suited for data collection and real-time control.
+B. Hardware Setup
+All experiments are conducted on a robotic work cell con-
+sisting of a at desktop-scale workspace where manipulation
+tasks are performed. The system is equipped with two RGB
+cameras: one in a xed top-down conguration and another
+mounted on the robot's wrist (eye-in-hand).
+The top-down camera provides the primary visual input for
+overall scene understanding, object localization, and segmen-
+tation. This camera feed is used to generate image embeddings
+with CLIP and serves as the input for Gemini's visual ground-
+ing capabilities. Conversely, the wrist-mounted camera is used
+exclusively for the visual feedback loop. It captures close-up
+images of the end-effector and target object just before the
+nal manipulation step (e.g., grasping). This close-up view is
+crucial for verifying and correcting the gripper's nal pose,
+a vital step for successfully manipulating small or delicate
+objects where high precision is essential.
+All computations are performed on a local workstation with
+an AMD Ryzen 7 7700X CPU and an NVIDIA GeForce RTX
+4060 Ti GPU (8GB VRAM). Except for the Google Gemini
+2.5 Pro API, all modelsŠincluding Qwen3, CLIP, and VGGT
+are run locally. This local execution strategy is chosen to
+ensure low-latency performance and continuous availability,
+which are critical for robotic control. Robot communication
+is handled via Wi-Fi. The complete experimental setup is
+illustrated in Figure 4.
+C. Lerobot Framework and Data Collection Modications
+The data collection and training pipeline is managed using
+Lerobot, an open-source embodied AI framework from Hug-
+ging Face. Successfully used to train policies like ACT and
+Diffusion Policy, Lerobot's typical data collection method is
+teleoperation, where a human operator's commands and the
+corresponding robot states are recorded.
+
+10
+Fig. 4:
+ Experimental Environment
+However, the Mycobot 320 platform employed in this study
+lacks teleoperation functionality. To address this limitation,
+data acquisition was performed through kinesthetic teaching,
+in which an operator manually guides the robotic arm along
+the intended trajectory. Consequently, the Lerobot framework
+was modied to accommodate this form of data collection.
+The resulting dataset consists of four demonstrations for
+each task, with each demonstration recorded under different
+initial conditions. This data was collected through a two-stage
+process: rst, an operator records a human-guided trajectory
+via kinesthetic teaching. The robot then replays this trajectory
+autonomously. During this replay, the required data streams
+are logged at each timestep, consisting of synchronized images
+from two camera views (top-down and wrist-mounted) and a 7-
+dimensional state vector (end-effector pose and gripper status).
+This adaptation enables the utilization of the full Lerobot
+toolchain with the hardware, ensuring that the data collected
+via kinesthetic teaching is correctly formatted for subsequent
+model training.
+D. Models
+The proposed schema is a composite system that integrates
+several pre-trained foundation models to achieve robotic ma-
+nipulation, eliminating the need for task-specic ne-tuning.
+To ground a given task, the framework rst performs mul-
+timodal retrieval. The Qwen-3 model is used to generate
+an embedding for the natural language instruction, retriev-
+ing semantically similar past instructions. In contrast, CLIP
+concurrently generates an embedding for the top-view scene
+image to retrieve visually identical past environments.
+For 3D object localization, the process is decomposed into
+two steps. First, Gemini 2.5 Pro performs visual grounding by
+processing the top-view image and the instruction to produce
+a precise segmentation mask and a bounding box of the target
+object. The 2D centroid of the bounding box determines the
+object's (x,y) coordinates. Second, the VGGT model generates
+a dense depth map and a 3D point cloud from the same
+image. The object's height z is then calculated from the mean
+depth of the point cloud within the region dened by Gemini's
+segmentation mask. To determine the object's orientation, PCA
+is applied to the 3D points of the segmented object and the
+resulting primary axis is discretized into one of four canonical
+classes, simplifying the subsequent generation stage.
+Finally, all retrieved and inferred informationŠincluding
+the instruction, similar examples, the target's 3D pose, and
+its discrete orientationŠis serialized into a comprehensive
+prompt. This prompt is fed to the VLM-based planner, which
+generates the nal, robot-executable action sequence. The
+proposed approach will be benchmarked against state-of-the-
+art ofine methods, such as ACT, Diffusion Policy, and
+ 
+0
+,
+which will be trained from scratch on the small demonstration
+dataset. Unlike these methods, which require a distinct training
+phase, this framework operates in a few-shot manner, directly
+
+11
+generating actions from the combination of its pre-trained
+components and pre-collected examples without any model
+updates or ne-tuning.
+V. E
+ X P E R I M E N TA L
+ R
+ E S U LT S A N D
+ A
+ N A LY S I S
+To evaluate the generalization and robustness of this VLM-
+based action prediction system, a set of manipulation exper-
+iments was designed. The evaluation was structured along
+two primary axes: scene complexity (simple vs. cluttered) and
+object familiarity (seen vs. unseen). Simple scenes contained
+a single target object, while cluttered scenes included multiple
+distractor objects. Crucially, all experiments were conducted
+in a few-shot, zero-ne-tuning setting, meaning no model
+weights were updated. A trial was deemed successful if the
+robot completed the instructed task as judged by a human
+observer. Each task condition was evaluated over 10 trials. As
+shown in Table I, this approach also demonstrates superior data
+efciency compared to baseline methods. In simple single-
+object scenes, this system achieved a success rate of
+ 78.0%
+with the closed-loop feedback mechanism and
+ 64.0%
+ in
+a purely open-loop conguration. The system demonstrated
+strong generalization to novel objects; for example, the closed-
+loop variant successfully manipulated a previously unseen
+marker pen in 9 out of 10 trials and a shovel in 8 out of
+10 trials. The importance of the visual feedback loop was
+particularly evident when manipulating small or challenging
+objects. With a small battery, the closed-loop success rate
+was 70% (7/10), whereas the open-loop performance dropped
+signicantly to 30% (3/10). This disparity highlights the need
+for visual correction in tasks that require high precision with
+small or partially occluded items. When distractor objects were
+introduced to create cluttered, multi-object scenes, the closed-
+loop system maintained a high success rate of
+ 74.0%
+, while
+the open-loop performance saw a marginal decrease to
+ 60.0%
+.
+These results indicate that this system's perception module can
+effectively identify and ground the correct target object even
+in the presence of distractors.
+Furthermore, the system's generalization capacity to rst-
+seen objects remained strong in cluttered environments,
+achieving an 80% success rate (8/10) with a rst-seen marker
+pen. Such a result again highlights the robust generalization
+capabilities of the underlying vision-language architecture for
+robotic control. The battery grasping task best illustrates
+the necessity of the feedback loop. While the initial 3D
+localization of the object was accurate, the task's success
+ultimately depended on the nal pose of the gripper. Due
+to the battery's small size, even minor orientation errors at
+the point of contact would lead to grasp failure. The closed-
+loop mechanism mitigates this sensitivity by introducing a
+nal, high-precision correction step. The system uses the wrist
+camera to visually verify the gripper's alignment relative to
+the object and iteratively adjust its pose to correct for any
+detected misalignment. This process, illustrated in Figure 5,
+is crucial for achieving the high degree of precision necessary
+for handling small or fragile items. It demonstrates that com-
+bining coarse, open-loop planning with ne-grained, closed-
+loop correction is an effective strategy for a broad class of
+manipulation problems.
+V I . D
+ I S C U S S I O N A N D
+ L
+ I M I TAT I O N S
+Having presented a system that employs RAG and CoT to
+control a robot arm directly from a VLM, this study concludes
+by reecting on the key design decisions, critically examining
+current limitations, and outlining promising directions for
+future research.
+A. Training-Free Deployment with Minimal Data
+The design is primarily driven by the goal of avoiding
+costly, task-specic model training. By using VLM along
+with a small, easily gathered set of demonstration samples,
+the system can be quickly adapted to new environments.
+This approach substantially reduces the technical threshold
+to robotic manipulation, especially in situations where data
+acquisition is challenging or where manually designing reward
+functions for reinforcement learning is impractical.
+The result demonstrates strong performance on both seen
+and novel objects, despite being conditioned on only a small
+number of demonstrations. This nding provides compelling
+evidence that, with the proper prompting and grounding tech-
+niques, large pre-trained models can be effectively adapted to
+solve complex, low-data manipulation tasks.
+B. Direct Use of VLMs as Action Policies
+A key contribution of this work is the formulation of the
+VLM as a direct action generator. In contrast to approaches
+that use VLMs solely for high-level planning, this system
+leverages their capabilities for low-level spatial and semantic
+reasoning to inform action execution directly. Through ground-
+ing and CoT, the model can reason about task objectives and
+environmental constraints.
+However, this direct application also exposes several inher-
+ent limitations. Since VLMs are not pre-trained specically for
+generating robot control commands, their raw output can be
+noisy and often requires the intermediate correction provided
+by the feedback loop. Furthermore, while the RAG mechanism
+provides relevant visual and linguistic context, the VLM still
+lacks a formalized understanding of action plausibility or
+physical constraints, such as dynamics and kinematics.
+C. Slow Inference Time
+The system's primary limitation is its high inference latency,
+a consequence of its multi-stage design. The RAG-based
+retrieval process alone introduces an upfront delay of approx-
+imately 30 seconds for embedding generation and database
+searches. The main bottleneck, however, is the CoT reasoning
+phase, which requires the Gemini 2.5 Pro model to generate
+a lengthy thought process. This core step currently requires
+around 3 minutes per action plan.
+This cumulative latency can pose a signicant bottleneck
+for real-time applications, particularly those requiring rapid
+responses or seamless humanŒrobot interaction. To mitigate
+this limitation in future work, several optimization strategies
+may be explored. These include adopting smaller and more
+efcient VLM backbones, applying knowledge distillation to
+derive compact and faster policy models, and implementing
+advanced caching mechanisms for embeddings and generated
+action plans to minimize redundant computations.
+
+12
+TABLE I: Quantitative results across some pick-and-place tasks.
+The rst ve tasks test on a single environment, while
+the latter focus on a multi-object scene.
+Tasks ACT Diffusion Policy
+ 
+0
+Ours
+Closed-loop Open-loop
+Single-object scene
+Pick up glue stick (Seen) 1/10 1/10 2/10
+ 8/10
+ 7/10
+Pick up marker pen (Unseen) 0/10 1/10 1/10
+ 9/10
+ 7/10
+Grab shovel (Unseen) 0/10 0/10 0/10
+ 8/10
+ 8/10
+Grab the small battery (Unseen) 0/10 0/10 1/10
+ 7/10
+ 3/10
+Put things on the gripper into box (Seen) 2/10 1/10 2/10
+ 7/10
+ 7/10
+Total (%)
+ 6% 6% 12%
+ 78.0%
+ 64.0%
+Multi-object scene
+Pick up glue stick (Seen) 0/10 1/10 1/10
+ 7/10
+ 7/10
+Pick up marker pen (Unseen) 0/10 0/10 1/10
+ 8/10
+ 8/10
+Grab shovel (Unseen) 0/10 0/10 0/10
+ 7/10
+ 6/10
+Grab the small battery (Unseen) 0/10 0/10 0/10
+ 7/10
+ 2/10
+Put things on the gripper into box (Seen) 1/10 1/10 2/10
+ 8/10
+ 7/10
+Total (%)
+ 2% 4% 8%
+ 74.0%
+ 60.0%
+D. Scalability and Generalization
+The proposed framework demonstrates strong generalization
+to novel objects, positions, and environments. This success is
+attributed to the powerful commonsense reasoning capabilities
+inherent in the pre-trained VLM, combined with the structured
+problem decomposition enforced by CoT. However, the scal-
+ability of this approach to more complex scenarios remains
+an open question. Future work should evaluate the system's
+performance on tasks involving dynamic or moving objects
+and address the challenges of long-horizon planning.
+V I I . C
+ O N C L U S I O N
+This study presents a novel paradigm for robotic manip-
+ulation that enables a large-scale VLM to function as a
+direct action policy without any task-specic ne-tuning. This
+approach leverages RAG and CoT to empower the VLM
+to generate executable manipulation sequences for real-world
+scenarios, effectively combining instruction understanding,
+visual grounding, and structured reasoning.
+This study has demonstrated that the retrieval component
+can be effectively guided by a small number of demonstrations
+acquired via kinesthetic teaching, eliminating the need for
+large, costly datasets. The methodology decomposes the com-
+plex 3D grounding problem into distinct sub-tasks. Among all
+sub-tasks, Gemini 2.5 Pro is used for 2D semantic grounding
+and segmentation to determine the (x, y) coordinates. At
+the same time, VGGT is employed for depth estimation to
+determine the z-coordinate. Additionally, PCA is used to
+simplify orientation into one of four canonical directions.
+This modular decomposition reduces the cognitive load on
+the VLM, enhancing the interpretability and robustness of the
+resulting action plans.
+The experimental results demonstrate that the system gen-
+eralizes effectively to novel objects and poses, including those
+that are visually and semantically distinct from the limited
+examples stored in the retrieval database. Such a capability was
+validated across diverse categories of tools (e.g., glue sticks,
+markers, shovels) and containers.
+However, the framework is subject to limitations, most no-
+tably the high inference latency caused by the complex, multi-
+stage prompting pipeline. Optimizing this reasoning pipeline
+for real-time deployment is a critical direction for future work.
+Overall, the framework provides compelling evidence that
+pre-trained VLMs, when properly prompted and grounded,
+can serve as general-purpose, data-efcient, and zero -shot task
+planners and action generators for robotic manipulation.
+R
+ E F E R E N C E S
+[1]
+ International Federation of Robotics, ﬁTop ve trends in robotics
+and automation for industry in 2023,ﬂ
+ IFR Report
+, 2023. [Online].
+Available: https://ifr.org/
+[2]
+ A. A. Malik
+ et al.
+, ﬁIntelligent humanoids in manufacturing to address
+worker shortage and skill gaps: Case of tesla optimus,ﬂ
+ arXiv preprint
+arXiv:2304.04949
+, 2023.
+[3]
+ J. Kr
+¨
+uger, T. K. Lien, and A. Verl, ﬁIndustrial robotics: Programming,
+simulation and applications,ﬂ
+ Robotics and Computer-Integrated Manu-
+facturing
+, vol. 27, no. 4, pp. 849Œ859, 2011.
+[4]
+ S. Mittal, M. A. Khan, D. Romero, and T. Wuest, ﬁA critical review of
+smart manufacturing & industry4.0 maturity models: Implications for
+small and medium-sized enterprises (smes),ﬂ
+ Journal of Manufacturing
+Systems
+, vol. 49, pp. 194Œ214, 2018.
+[5]
+ A. or Author Name, ﬁThe role of automation in complexities of
+high-mix, low-volume production,ﬂ
+ Robotics and Computer-Integrated
+Manufacturing
+, 2021, special Issue: Volume 72.
+[6]
+ Z. Li, X. Wu, H. Du, F. Liu, H. Nghiem, and G. Shi, ﬁA
+survey of state of the art large vision language models: Alignment,
+benchmark, evaluations and challenges,ﬂ 2025. [Online]. Available:
+https://arxiv.org/abs/2501.02189
+[7]
+ F. Bordes, R. Y. Pang, A. Ajay, A. C. Li, A. Bardes, S. Petryk,
+O. Ma
+Ÿ
+nas, Z. Lin, A. Mahmoud, B. Jayaraman, M. Ibrahim,
+M. Hall, Y. Xiong, J. Lebensold, C. Ross, S. Jayakumar, C. Guo,
+D. Bouchacourt, H. Al-Tahan, K. Padthe, V. Sharma, H. Xu, X. E.
+Tan, M. Richards, S. Lavoie, P. Astol, R. A. Hemmat, J. Chen,
+K. Tirumala, R. Assouel, M. Moayeri, A. Talattof, K. Chaudhuri,
+Z. Liu, X. Chen, Q. Garrido, K. Ullrich, A. Agrawal, K. Saenko,
+A. Celikyilmaz, and V. Chandra, ﬁAn introduction to vision-language
+modeling,ﬂ 2024. [Online]. Available: https://arxiv.org/abs/2405.17247
+[8]
+ A. Radford, J. W. Kim
+ et al.
+, ﬁLearning transferable visual models from
+natural language supervision,ﬂ
+ ICML
+, 2021.
+[9]
+ J. Li, D. Hu
+ et al.
+, ﬁBlip-2: Bootstrapping language-image pre-training
+with frozen image encoders and large language models,ﬂ
+ arXiv preprint
+arXiv:2301.12597
+, 2023.
+[10]
+ F. Zeng, W. Gan, Y. Wang, N. Liu, and P. S. Yu, ﬁLarge
+language models for robotics: A survey,ﬂ 2023. [Online]. Available:
+https://arxiv.org/abs/2311.07226
+
+13
+Fig. 5:
+ The effectiveness of the visual feedback correction loop. The initial, open-loop pose (Image 1) is clearly misaligned.
+After ve corrective steps guided by the VLM, the gripper achieves the correct alignment (Image 6) and successfully picks up
+the battery.
+[11]
+ J. Spencer, S. Choudhury
+ et al.
+, ﬁFeedback in imitation learning: The
+three regimes of covariate shift,ﬂ
+ arXiv preprint arXiv:2102.02872
+, 2021.
+[12]
+ C. Tang, B. Abbatematteo, J. Hu, R. Chandra, R. Mart
+´
+n-Mart
+´
+n, and
+P. Stone, ﬁDeep reinforcement learning for robotics: A survey of
+real-world successes,ﬂ 2024. [Online]. Available: https://arxiv.org/abs/
+2408.03539
+[13]
+ A. T. for IEEE Spectrum, ﬁWill scaling solve robotics?ﬂ
+ IEEE Spec-
+trum
+, 2024, explains the impracticality of collecting large-scale real-
+world robot data compared to text or image data :contentRefer-
+ence[oaicite:1]index=1.
+[14]
+ T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, ﬁLearning ne-
+grained bimanual manipulation with low-cost hardware,ﬂ
+ arXiv preprint
+arXiv:2304.13705
+, 2023.
+[15]
+ C. Chi, Z. Xu, S. Feng, E. Cousineau, Y. Du, B. Burchel, R. Tedrake,
+and S. Song, ﬁDiffusion policy: Visuomotor policy learning via ac-
+tion diffusion,ﬂ
+ The International Journal of Robotics Research
+, p.
+02783649241273668, 2023.
+[16]
+ K. Black, N. Brown, D. Driess, A. Esmail, M. Equi, C. Finn, N. Fusai,
+L. Groom, K. Hausman, B. Ichter, S. Jakubczak, T. Jones, L. Ke,
+S. Levine, A. Li-Bell, M. Mothukuri, S. Nair, K. Pertsch, L. X. Shi,
+J. Tanner, Q. Vuong, A. Walling, H. Wang, and U. Zhilinsky, ﬁ
+ˇ
+0
+:
+A vision-language-action ow model for general robot control,ﬂ 2024.
+[Online]. Available: https://arxiv.org/abs/2410.24164
+[17]
+ DIIM Lab, ﬁRAG for Vision Language-based robotic manipulation,ﬂ
+Nov. 2025. [Online]. Available: https://www.youtube.com/watch?v=
+hW
+jFCe8yow
+[18]
+ A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, J. Dabis, C. Finn,
+K. Gopalakrishnan, K. Hausman, A. Herzog, J. Hsu
+ et al.
+, ﬁRt-1:
+Robotics transformer for real-world control at scale,ﬂ
+ arXiv preprint
+arXiv:2212.06817
+, 2022.
+[19]
+ A. Brohan, N. Brown, J. Carbajal, Y. Chebotar, X. Chen, K. Choroman-
+ski, T. Ding, D. Driess, A. Dubey, C. Finn
+ et al.
+, ﬁRt-2: Vision-language-
+action models transfer web knowledge to robotic control,ﬂ
+ arXiv preprint
+arXiv:2307.15818
+, 2023.
+[20]
+ M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair,
+R. Rafailov, E. Foster, G. Lam, P. Sanketi
+ et al.
+, ﬁOpenvla: An open-
+source vision-language-action model,ﬂ
+ arXiv preprint arXiv:2406.09246
+,
+2024.
+[21]
+ S. Liu, L. Wu, B. Li, H. Tan, H. Chen, Z. Wang, K. Xu, H. Su, and
+J. Zhu, ﬁRdt-1b: a diffusion foundation model for bimanual manipula-
+tion,ﬂ
+ arXiv preprint arXiv:2410.07864
+, 2024.
+[22]
+ OpenAI, ﬁChatgpt: Optimizing language models for dialogue,ﬂ https:
+//openai.com/blog/chatgpt/, 2022.
+[23]
+ Y. Zhang, M. Li, D. Long
+ et al.
+, ﬁQwen3 embedding: Advancing text
+embedding and reranking through foundation models,ﬂ
+ arXiv preprint
+arXiv:2506.05176
+, 2025.
+[24]
+ Google DeepMind, ﬁGemini 2.5 pro: Our most intelligent
+ai model,ﬂ https://blog.google/technology/google- deepmind/
+gemini- model- thinking- updates- march- 2025/, 2025.
+[25]
+ P. Lewis, E. Perez
+ et al.
+, ﬁRetrieval-augmented generation for
+knowledge-intensive nlp tasks,ﬂ
+ Advances in Neural Information Pro-
+cessing Systems (NeurIPS)
+, 2020.
+[26]
+ G. Izacard and E. Grave, ﬁLeveraging passage retrieval with gener-
+ative models for open domain question answering,ﬂ
+ arXiv preprint
+arXiv:2007.01282
+, 2020.
+[27]
+ S. Borgeaud, A. Mensch
+ et al.
+, ﬁImproving language models by retriev-
+ing from trillions of tokens,ﬂ
+ Nature
+, vol. 610, pp. 607Œ613, 2022.
+[28]
+ W. Chen, H. Hu, X. Chen, P. Verga, and W. W. Cohen,
+ﬁMurag: Multimodal retrieval-augmented generator for open question
+answering over images and text,ﬂ 2022. [Online]. Available: https:
+//arxiv.org/abs/2210.02928
+[29]
+ X. Zhou, N. Sch
+¨
+arli, L. Hou
+ et al.
+, ﬁAutomatic chain of thought
+prompting in large language models,ﬂ
+ arXiv preprint arXiv:2210.03493
+,
+2022.
+[30]
+ X. Wang, J. Wei
+ et al.
+, ﬁSelf-consistency improves chain of thought
+reasoning in language models,ﬂ
+ arXiv preprint arXiv:2203.11171
+, 2022.
+[31]
+ W. Yin, C. Zhang, H. Chen, Z. Cai, G. Yu, K. Wang, X. Chen,
+and C. Shen, ﬁMetric3d: Towards zero-shot metric 3d prediction from
+a single image,ﬂ 2023. [Online]. Available: https://arxiv.org/abs/2307.
+10984
+[32]
+ M. Hu, W. Yin, C. Zhang, Z. Cai, X. Long, H. Chen, K. Wang, G. Yu,
+C. Shen, and S. Shen, ﬁMetric3d v2: A versatile monocular geometric
+foundation model for zero-shot metric depth and surface normal
+
+14
+estimation,ﬂ
+ IEEE Transactions on Pattern Analysis and Machine
+Intelligence
+, vol. 46, no. 12, p. 10579Œ10596, Dec. 2024. [Online].
+Available: http://dx.doi.org/10.1109/TPAMI.2024.3444912
+[33]
+ L. Yang, B. Kang, Z. Huang, X. Xu, J. Feng, and H. Zhao, ﬁDepth
+anything: Unleashing the power of large-scale unlabeled data,ﬂ 2024.
+[Online]. Available: https://arxiv.org/abs/2401.10891
+[34]
+ J. Wang, M. Chen, N. Karaev, A. Vedaldi, C. Rupprecht, and
+D. Novotny, ﬁVggt: Visual geometry grounded transformer,ﬂ 2025.
+[Online]. Available: https://arxiv.org/abs/2503.11651
+[35]
+ M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec,
+V. Khalidov, P. Fernandez, D. Haziza, F. Massa, A. El-Nouby,
+M. Assran, N. Ballas, W. Galuba, R. Howes, P.-Y. Huang, S.-W. Li,
+I. Misra, M. Rabbat, V. Sharma, G. Synnaeve, H. Xu, H. Jegou,
+J. Mairal, P. Labatut, A. Joulin, and P. Bojanowski, ﬁDinov2: Learning
+robust visual features without supervision,ﬂ 2024. [Online]. Available:
+https://arxiv.org/abs/2304.07193
+[36]
+ A. Kirillov, E. Mintun, N. Ravi, H. Mao, C. Rolland, L. Gustafson,
+T. Xiao, S. Whitehead, A. C. Berg, W.-Y. Lo, P. Doll
+´
+ar, and
+R. Girshick, ﬁSegment anything,ﬂ 2023. [Online]. Available: https:
+//arxiv.org/abs/2304.02643
+[37]
+ M. Douze, A. Guzhva, C. Deng, J. Johnson, G. Szilvasy, P.-E. Mazar
+´
+e,
+M. Lomeli, L. Hosseini, and H. J
+´
+egou, ﬁThe faiss library,ﬂ 2024.

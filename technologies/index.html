@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
+    <title>Technologies | MIS Lab | University of Guelph</title>
+    <meta name="description" content="Explore digital twins, robotics, and additive manufacturing technologies developed by the Manufacturing and Intelligent Systems Lab." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIS Lab | University of Guelph" />
+    <meta property="og:title" content="Technologies | MIS Lab | University of Guelph" />
+    <meta property="og:description" content="Explore digital twins, robotics, and additive manufacturing technologies developed by the Manufacturing and Intelligent Systems Lab." />
+    <meta property="og:url" content="https://mislab.ca/technologies/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Technologies | MIS Lab | University of Guelph" />
+    <meta name="twitter:description" content="Explore digital twins, robotics, and additive manufacturing technologies developed by the Manufacturing and Intelligent Systems Lab." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-surface: #f8fafc;
+        --color-surface-2: #f1f5f9;
+        --color-border: rgba(0,0,0,0.08);
+        --color-text: #0f172a;
+        --color-muted: #334155;
+        --color-accent: #2563eb;
+        --color-accent-2: #0891b2;
+        --color-gold: #d97706;
+        --radius: 14px;
+        --radius-sm: 8px;
+        --font: 'Plus Jakarta Sans', sans-serif;
+        --transition: 0.25s ease;
+        --nav-h: 84px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: var(--font); background: var(--color-bg); color: var(--color-text); line-height: 1.6; overflow-x: hidden; }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      /* ─── NAV ─────────────────────────────────────────────────── */
+      .nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        height: var(--nav-h);
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .nav__container {
+        max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        height: 100%; display: flex; align-items: center; justify-content: space-between;
+      }
+      .nav__logo {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--color-text); line-height: 1;
+      }
+      .nav__logo span { line-height: 1; align-self: center; }
+      .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
+      .nav__logo:hover .nav__logo-text { color: #0e7490; }
+      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
+      .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
+      .nav__link {
+        padding: 7px 14px; border-radius: var(--radius-sm);
+        font-size: 0.875rem; font-weight: 500; color: var(--color-muted);
+        transition: color var(--transition), background var(--transition);
+      }
+      .nav__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
+      .nav__link--active { color: var(--color-text); font-weight: 600; }
+      .nav__link--cta { background: var(--color-accent); color: #fff; padding: 7px 16px; }
+      .nav__link--cta:hover { background: #1d4ed8; color: #fff; }
+
+      /* ─── PAGE HEADER ─────────────────────────────────────────── */
+      .page-header {
+        padding-top: calc(var(--nav-h) + 60px);
+        padding-bottom: 60px;
+        padding-left: 24px; padding-right: 24px;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        text-align: center;
+      }
+      .page-header__title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
+      }
+      .page-header__desc { font-size: 1rem; color: var(--color-muted); max-width: 600px; margin: 0 auto; }
+
+      /* ─── SECTIONS ────────────────────────────────────────────── */
+      .research-section { padding: 72px 24px; }
+      .research-section + .research-section { padding-top: 72px; }
+      .research-section--alt { background: var(--color-surface); }
+      .section-inner { max-width: 1000px; margin: 0 auto; }
+
+      .section-divider {
+        display: flex; align-items: center; gap: 16px;
+        margin-bottom: 40px;
+      }
+      .section-divider__title {
+        font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em;
+        white-space: nowrap; color: var(--color-text);
+      }
+      .section-divider__line { flex: 1; height: 1px; background: var(--color-border); }
+
+      /* ─── OVERVIEW ────────────────────────────────────────────── */
+      .overview__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .overview__img {
+        width: min(100%, 820px);
+        margin: 0 auto;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #fff;
+      }
+      .overview__img img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+      .overview__text { width: min(100%, 820px); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+      .overview__text p {
+        font-size: 1rem; color: var(--color-muted); line-height: 1.8;
+      }
+      .overview__text p strong { color: var(--color-text); }
+
+      /* ─── RESEARCH PILLARS ────────────────────────────────────── */
+      .pillars-note { margin: -20px 0 24px; color: var(--color-muted); font-size: 0.875rem; }
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .pillar-card {
+        background: #ffffff;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: 0 28px 28px; overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        transition: box-shadow var(--transition), border-color var(--transition);
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .pillar-card__image { width: calc(100% + 56px); max-width: none; margin: 0 -28px 12px; aspect-ratio: 16 / 9; object-fit: cover; }
+      .pillar-card:hover { box-shadow: 0 8px 32px rgba(37,99,235,0.09); border-color: rgba(37,99,235,0.2); }
+
+      .pillar-card__icon {
+        width: 44px; height: 44px; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+      }
+      .pillar-card__icon svg { width: 24px; height: 24px; }
+      .pillar-card__icon--blue { background: rgba(37,99,235,0.10); color: var(--color-accent); }
+      .pillar-card__icon--teal { background: rgba(8,145,178,0.10); color: var(--color-accent-2); }
+      .pillar-card__icon--gold { background: rgba(217,119,6,0.10); color: var(--color-gold); }
+      .pillar-card__icon--green { background: rgba(22,163,74,0.10); color: #16a34a; }
+
+      .pillar-card__title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+      .pillar-card__desc { font-size: 1rem; color: var(--color-muted); line-height: 1.75; }
+      .pillar-card__projects {
+        list-style: none; padding: 0; margin-top: 4px;
+        display: flex; flex-direction: column; gap: 5px;
+      }
+      .pillar-card__projects li {
+        font-size: 0.8rem; color: var(--color-muted);
+        display: flex; align-items: flex-start; gap: 7px;
+        line-height: 1.5;
+      }
+      .pillar-card__projects li::before {
+        content: '→'; color: var(--color-accent); font-weight: 700;
+        flex-shrink: 0; margin-top: 0px;
+      }
+      .pillar-card__link {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 0.9rem; font-weight: 600; color: var(--color-accent);
+        margin-top: auto; padding-top: 10px; transition: gap var(--transition);
+      }
+      .pillar-card__link:hover { gap: 8px; }
+      .pillar-card__link svg { width: 12px; height: 12px; }
+      a.pillar-card { text-decoration: none; cursor: pointer; }
+
+      /* ─── LAB FACILITY ────────────────────────────────────────── */
+      .facility-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .facility-group + .facility-group { margin-top: 32px; }
+      .facility-group__title { font-size: 1.05rem; margin-bottom: 14px; }
+      .facility-card {
+        background: #ffffff;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+      }
+      .facility-card:hover {
+        box-shadow: 0 8px 28px rgba(37,99,235,0.09);
+        border-color: rgba(37,99,235,0.2);
+        transform: translateY(-2px);
+      }
+      .facility-card img {
+        width: 100%; height: 160px; object-fit: contain; object-position: center; padding: 8px;
+        display: block; background: #fff;
+      }
+      .facility-card__caption {
+        padding: 12px 14px;
+        font-size: 0.875rem; font-weight: 600; color: var(--color-text);
+      }
+      .facility-card__sub {
+        font-size: 0.875rem; color: var(--color-muted); margin-top: 3px; font-weight: 400;
+      }
+      @media (max-width: 768px) {
+        .facility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .facility-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      /* ─── SPONSORS ────────────────────────────────────────────── */
+      .sponsors-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .sponsor-tag {
+        display: flex; align-items: center; justify-content: center;
+        background: #ffffff;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: 12px;
+        min-width: 0;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+        transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+        text-decoration: none;
+        min-height: 120px;
+      }
+      .sponsor-tag:hover {
+        border-color: rgba(37,99,235,0.3);
+        box-shadow: 0 4px 16px rgba(37,99,235,0.08);
+        transform: translateY(-2px);
+      }
+      .sponsor-tag img {
+        height: 100px;
+        width: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        display: block;
+        filter: grayscale(20%);
+        transition: filter var(--transition);
+      }
+      .sponsor-tag:hover img { filter: grayscale(0%); }
+      .sponsor-tag--text {
+        font-size: 0.875rem; font-weight: 600; color: var(--color-text);
+        padding: 14px 22px;
+      }
+      .sponsor-tag--text:hover { color: var(--color-accent); }
+      @media (max-width: 900px) { .sponsors-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .sponsors-grid { gap: 12px; } .sponsor-tag { min-width: 0; min-height: 96px; padding: 14px; } .sponsor-tag img { height: 80px; } }
+
+      /* ─── FOOTER ─────────────────────────────────────────────── */
+      .footer {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        padding: 40px 24px;
+      }
+      .footer__content {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      }
+      .footer__logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: var(--color-text); }
+      .footer__links { display: flex; gap: 6px; flex-wrap: wrap; }
+      .footer__link {
+        font-size: 0.8rem; color: var(--color-muted); padding: 5px 10px;
+        border-radius: 6px; transition: all var(--transition);
+      }
+      .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
+      .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
+
+      /* ─── FADE IN ─────────────────────────────────────────────── */
+      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+      .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+      /* ─── HAMBURGER ─────────────────────────────────────────── */
+      .nav__toggle {
+        display: none; flex-direction: column; justify-content: center; gap: 5px;
+        background: none; border: none; cursor: pointer;
+        padding: 8px; border-radius: var(--radius-sm);
+        transition: background var(--transition);
+      }
+      .nav__toggle:hover { background: rgba(0,0,0,0.05); }
+      .nav__toggle span {
+        display: block; width: 22px; height: 2px;
+        background: var(--color-text); border-radius: 2px;
+        transition: all 0.3s ease; transform-origin: center;
+      }
+      .nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav__toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      @media (max-width: 768px) {
+        .research-section, .research-section + .research-section { padding: 48px 20px; }
+        .section-divider { margin-bottom: 28px; }
+        .pillars-note { margin-top: -12px; }
+        .overview__grid { grid-template-columns: 1fr; gap: 24px; }
+        .pillars-grid { grid-template-columns: 1fr; }
+        .footer__content { flex-direction: column; align-items: flex-start; }
+        .nav__toggle { display: flex; }
+        .nav__links {
+          display: none; flex-direction: column; gap: 2px;
+          position: absolute; top: var(--nav-h); left: 0; right: 0;
+          background: rgba(255,255,255,0.97);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--color-border);
+          padding: 12px 16px 16px;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .nav__links.open { display: flex; }
+        .nav__link { padding: 11px 16px; font-size: 0.95rem; width: 100%; }
+        .nav__link--cta { background: none; color: var(--color-accent); font-weight: 700; padding: 11px 16px; }
+      }
+    </style>
+  <style>
+.technology-section{padding:72px 24px 88px;background:#fff}.technology-inner{max-width:1200px;margin:0 auto}.technology-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:30px}.technology-kicker{font-size:.72rem;letter-spacing:.13em;font-weight:700;color:#1f6b94;margin-bottom:8px}.technology-heading h2,.technology-applications h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.025em}.technology-heading>p{max-width:400px;color:#526277}.technology-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.technology-card{display:flex;flex-direction:column;min-width:0;border:1px solid #dfe6ed;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 5px 20px rgba(15,23,42,.05)}.technology-card>img{width:100%;height:190px;object-fit:cover;background:#eef3f7}.technology-card:last-child>img{object-fit:contain;padding:12px}.technology-card__body{display:flex;flex:1;flex-direction:column;gap:12px;padding:24px}.technology-card h3{font-size:1.25rem;line-height:1.3;color:#0f172a}.technology-card p{color:#526277;font-size:.95rem;line-height:1.7}.technology-card__link,.technology-card__note{margin-top:auto;padding-top:14px;font-size:.9rem;font-weight:700;color:#1f6b94}.technology-card__note{color:#718096}.technology-card__link:hover,.technology-applications a:hover{text-decoration:underline;text-underline-offset:4px}.technology-card__link:focus-visible,.technology-applications a:focus-visible{outline:3px solid #38bdf8;outline-offset:4px}.technology-applications{margin-top:56px;padding:28px 30px;border-radius:16px;background:#f4f7fa}.technology-applications p{color:#526277;margin:10px 0 16px}.technology-applications a{color:#1f6b94;font-weight:700}.research-menu__item[aria-disabled="true"]{color:#7b8795;cursor:default}.research-menu__item[aria-disabled="true"]:hover{background:transparent;color:#7b8795}@media(max-width:768px){.technology-section{padding:48px 20px 64px}.technology-heading{display:block}.technology-heading>p{margin-top:12px}.technology-grid{grid-template-columns:1fr}.technology-card>img{height:180px}.technology-card__body{padding:20px}.technology-applications{margin-top:36px;padding:24px}}
+</style>
+<link rel="stylesheet" href="../css/research-menu.css" />
+    <script defer src="../js/research-menu.js"></script>
+  </head>
+
+  <body>
+
+    <!-- ── NAV ────────────────────────────────────────────────────── -->
+    <nav class="nav">
+      <div class="nav__container">
+        <a href="../" class="nav__logo">
+          <img src="../images/MISL_Logo_header_outlined.svg" class="nav__logo-img" alt="MIS Lab logo" />
+          <span class="nav__logo-text">Prof. Sheng Yang's Group</span>
+        </a>
+        <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__links">
+          <li><a href="../" class="nav__link">Home</a></li>
+          <li class="research-menu"><a href="../research/" class="nav__link">Research</a><button class="research-menu__toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="research-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="../research/smart-manufacturing/">Smart Manufacturing</a></li><li><a class="research-menu__item" href="../research/personalized-design/">Personalized Design</a></li><li><a class="research-menu__item" href="../research/precision-agriculture/">Precision Agriculture</a></li><li><a class="research-menu__item" href="../research/green-energy/">Green Energy</a></li></ul></li>
+          <li class="research-menu"><a href="../technologies/" class="nav__link nav__link--active">Technologies</a><button class="research-menu__toggle" type="button" aria-label="Technology areas" aria-expanded="false" aria-controls="technologies-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="technologies-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="https://research.mislab.ca/digital-twin/">Digital Twins</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/robotics/">Robotics</a></li><li><span class="research-menu__item" aria-disabled="true">Additive Manufacturing</span></li></ul></li>
+          <li><a href="../team/" class="nav__link">Team</a></li>
+
+          <li><a href="../opening/" class="nav__link">Openings</a></li>
+          <li><a href="../teaching/" class="nav__link">Teaching</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <div class="page-header"><h1 class="page-header__title">Research Technologies</h1><p class="page-header__desc">Explore the technologies we develop to connect people, physical systems, and intelligent engineering across the lab’s applications.</p></div>
+      <section class="technology-section" aria-labelledby="technology-title"><div class="technology-inner"><div class="technology-heading"><div><p class="technology-kicker">OUR TECHNOLOGIES</p><h2 id="technology-title">Explore by technology</h2></div><p>Discover our research projects, methods, and applications across three connected technology areas.</p></div><div class="technology-grid">
+        <article class="technology-card"><img src="../images/technology-digital-twin.jpg" alt="Conceptual illustration of a human and a digital twin" /><div class="technology-card__body"><h3>Digital Twins</h3><p>Connecting physical and virtual systems to understand people, processes, and products.</p><a href="https://research.mislab.ca/digital-twin/" class="technology-card__link">Explore Digital Twins <span aria-hidden="true">→</span></a></div></article>
+        <article class="technology-card"><img src="../images/technology-robotics.jpg" alt="Conceptual illustration of a person working alongside a robotic arm" /><div class="technology-card__body"><h3>Robotics</h3><p>Building intelligent robotic systems that perceive, collaborate, and act across real-world environments.</p><a href="https://research.mislab.ca/robotics/" class="technology-card__link">Explore Robotics <span aria-hidden="true">→</span></a></div></article>
+        <article class="technology-card"><img src="../images/facility/custom-catalyst-printer-clean.png" alt="Additive manufacturing equipment in the lab" /><div class="technology-card__body"><h3>Additive Manufacturing</h3><p>Advancing materials, processes, and data-driven methods for manufacturing customized products.</p><span class="technology-card__note">Technology hub in development</span></div></article>
+      </div><div class="technology-applications"><h2>Explore by application</h2><p>See how these technologies support smart manufacturing, personalized design, agriculture, and energy.</p><a href="../research/">Explore research applications <span aria-hidden="true">→</span></a></div></div></section>
+    </main>
+    <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="footer__content">
+        <a href="../" class="footer__logo">
+          <img src="../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          MIS Lab
+        </a>
+        <div class="footer__links">
+          <a href="../research/" class="footer__link">Research</a>
+          <a href="../team/" class="footer__link">Team</a>
+
+          <a href="../opening/" class="footer__link">Openings</a>
+          <a href="../teaching/" class="footer__link">Teaching</a>
+          <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
+        </div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
+      </div>
+    </footer>
+
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((el, i) => {
+          if (el.isIntersecting) {
+            setTimeout(() => el.target.classList.add('visible'), i * 60);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      const toggle = document.querySelector('.nav__toggle');
+      const navLinks = document.querySelector('.nav__links');
+      toggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+      });
+      navLinks.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav')) {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    </script>
+
+  </body>
+</html>

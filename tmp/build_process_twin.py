@@ -1,0 +1,36 @@
+from pathlib import Path
+import shutil, re, html
+root=Path(r'D:/Guelph/OneDrive - University of Guelph/Github/MISLResearch-sites')
+source=root/'projects/screw-detection-localization'
+dest=root/'projects/cloud-process-twin'
+if dest.exists(): raise SystemExit('Destination exists; no files changed')
+page=(source/'index.html').read_text(encoding='utf-8')
+page=page.replace('Screw Detection and Localization | MIS Lab','Cloud-Based Process Digital Twin | MIS Lab').replace('Vision-based screw detection and localization for robotic disassembly.','Cloud-based digital twins for robotic assembly, synchronization evaluation, and immersive manufacturing education.')
+authors=['Md Tahmid Bin Touhid','Mrunal Marne','Theodore Oskroba','Sayed Amirhossein Mirahmadi','Enshen Zhu','Alireza Mehrabian','Fantahun Defersha','Mohammad Vahid Ehteshamfara','Bhavesh Solanki','Sheng Yang']
+cards=''.join('<div class="author-card"><div class="author-card__avatar">'+''.join(x[0] for x in n.split()[-2:])+'</div><div><p class="author-card__name">'+html.escape(n)+'</p></div></div>' for n in authors)
+pubs=[('10.1007/s00170-023-12611-7','Building a cloud-based digital twin for remote monitoring and control of a robotic assembly system','Md Tahmid Bin Touhid, Mrunal Marne, Theodore Oskroba, Sayed Amirhossein Mirahmadi, Enshen Zhu, Alireza Mehrabian, Fantahun Defersha and Sheng Yang · 2023'),('10.1007/s00170-024-14182-7','Evaluation of digital twin synchronization in robotic assembly using YOLOv8','Md Tamid Bin Touhid, Enshen Zhu, Mohammad Vahid Ehteshamfara and Sheng Yang · 2024'),('10.1007/s00170-025-15078-w','Live digital twin with virtual reality for accessible and immersive manufacturing education','Sheng Yang, Sayed Amirhossein Mirahmadi, Enshen Zhu and Bhavesh Solanki · 2025')]
+papers=''.join('<a href="https://doi.org/'+doi+'" class="project-publication" target="_blank" rel="noopener noreferrer"><div class="project-publication__icon" aria-hidden="true">▤</div><div class="project-publication__content"><h4>'+html.escape(title)+'</h4><p>'+html.escape(by)+' · The International Journal of Advanced Manufacturing Technology</p></div><span aria-hidden="true">↗</span></a>' for doi,title,by in pubs)
+body='''<section class="project-hero"><div class="project-hero__container"><h1 class="project-hero__title">Cloud-Based Process Digital Twin</h1><p class="project-hero__author">Connecting a robotic assembly system with cloud-based visualization, synchronization evaluation, and immersive learning.</p><p class="project-hero__author">Three connected studies from the Manufacturing and Intelligent Systems Lab.</p></div></section>
+<main id="main-content" class="project-content"><div class="project-content__container">
+<figure class="project-content__image"><img src="images/cloud-twin.png" alt="Live view of the robotic assembly system alongside its virtual digital twin" /></figure>
+<nav class="article-nav" aria-label="On this page"><span class="article-nav__label">On this page</span><div class="article-nav__links"><a href="#problem">Overview</a><a href="#methods">Methods</a><a href="#outcomes">Outcomes</a><a href="#gallery">Gallery</a><a href="#authors">Authors</a><a href="#publication">Publications</a></div></nav>
+<div class="project-prose"><h2 id="problem">The Problem</h2><p>Manufacturing systems are complex, and physical equipment is not always accessible to operators, researchers, or students. A digital twin can bring a process into a virtual environment, but the representation must stay aligned with the physical system and be useful to people working or learning remotely.</p>
+<h2 id="methods">Our Approach</h2><p>We developed a cloud-based digital twin prototype for a robotic assembly system, combining system data, a virtual model, web visualization, and remote monitoring and control. The interface presents assembly job status alongside a live view and an animated representation of the system.</p><p>A second study uses YOLOv8 object detection to identify assembly events and evaluate delays between the physical system and its digital twin. A third study extends the research to manufacturing education through an accessible and immersive education framework and a partially implemented interactive digital twin and virtual reality lab.</p>
+<h2 id="outcomes">Key Outcomes</h2><ul><li><p><strong>Remote access:</strong> A prototype demonstrated browser-based visualization, job monitoring, and feedback control for a legacy robotic assembly system.</p></li><li><p><strong>Synchronization evaluation:</strong> A vision-based method characterized the timing of assembly events and compared normal operation with deliberately delayed scenarios.</p></li><li><p><strong>Immersive learning:</strong> A user study compared in-person, asynchronous, and live interactive digital twin labs. The reported findings support the potential of the live interactive lab for learning about manufacturing processes and troubleshooting.</p></li></ul>
+<section class="project-section" id="gallery"><h2>Gallery</h2><div class="project-gallery"><figure class="gallery-diagram"><img loading="lazy" src="images/assembly-events.png" alt="Computer vision detections at four stages of a robotic assembly task" /><figcaption>Synchronization study: object detections at different stages of the assembly task.</figcaption></figure><figure class="gallery-diagram"><img loading="lazy" src="images/live-learning.png" alt="Physical robotic assembly system and the virtual view used in the live interactive digital twin lab" /><figcaption>Manufacturing education study: live physical system and virtual view in the interactive digital twin lab.</figcaption></figure></div></section>
+<section class="project-section" id="authors"><h2>About the Authors</h2><p>These studies bring together researchers and collaborators in robotic assembly, digital twins, and manufacturing education. Author lists vary by paper.</p><div class="project-authors">'''+cards+'''</div><p>Contact: <a href="mailto:syang19@uoguelph.ca">syang19@uoguelph.ca</a></p></section>
+<section class="project-section" id="publication"><h2>Read the Papers</h2><p>Explore the methods and results of each study:</p><div class="project-publications">'''+papers+'''</div></section></div></div></main>'''
+page,n=re.subn(r'<section class="project-hero">.*?</main>',lambda m:body,page,flags=re.S)
+if n!=1: raise SystemExit('Unexpected source structure')
+hub=root/'digital-twin/index.html'; hubtext=hub.read_text(encoding='utf-8')
+old='href="https://mislab.ca/research/smart-manufacturing/">View MIS Lab research'
+new='href="../projects/cloud-process-twin/">Explore process twin project'
+if hubtext.count(old)!=1: raise SystemExit('Unexpected hub structure')
+dest.mkdir()
+for dirname in ['css','js']: shutil.copytree(source/dirname,dest/dirname)
+(dest/'images').mkdir()
+for name in ['MISL_Logo_outlined.svg','guelph_horizontal.svg']: shutil.copy2(source/'images'/name,dest/'images'/name)
+for oldname,newname in [('1-image6.png','cloud-twin.png'),('2-image4.png','assembly-events.png'),('3-image6.png','live-learning.png')]: shutil.copy2(Path('tmp/process-twin-figures')/oldname,dest/'images'/newname)
+(dest/'index.html').write_text(page,encoding='utf-8')
+hub.write_text(hubtext.replace(old,new),encoding='utf-8')
+print('Created',dest,'and updated',hub)
