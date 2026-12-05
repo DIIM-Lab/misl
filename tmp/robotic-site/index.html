@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robotic Disassembly | MIS Lab</title>
+  <meta name="description" content="Vision-based perception and robotic disassembly research at the Manufacturing and Intelligent Systems Lab, University of Guelph." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .hero--dark { background: #0f172a; }
+    .research-intro { max-width: 900px; margin: 0 auto; color: var(--text-secondary); }
+    .paper-card { padding: clamp(1.5rem, 4vw, 2.5rem); }
+    .paper-card h3 { font-size: clamp(1.25rem, 3vw, 1.6rem); line-height: 1.35; margin: .6rem 0 1rem; }
+    .paper-card p { color: var(--text-secondary); margin-bottom: 1rem; }
+    .paper-card .paper-label { color: var(--primary-dark); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .paper-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .site-footer { text-align: center; background: var(--bg-dark); color: #cbd5e1; padding: 2rem; }
+    .site-footer a { color: white; }
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="nav__container">
+    <a href="index.html" class="nav__logo"><img src="images/MISL_Logo_outlined.svg" alt="MISL" class="nav__logo-img" /><span class="lab-name">Manufacturing and Intelligent Systems Lab</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links" id="primary-navigation"><li><a href="#research" class="nav__link">Research</a></li><li><a href="#publications" class="nav__link">Publications</a></li><li><a href="#contact" class="nav__link">Contact</a></li><li><a href="https://mislab.ca/" class="nav__link">MIS Lab</a></li></ul>
+  </div></nav>
+  <section class="hero hero--dark">
+    <div class="hero__bg"></div><div class="hero__mesh"></div>
+    <div class="hero__content"><h1 class="hero__title">Vision-Guided <span class="gradient-text">Robotic Disassembly</span></h1>
+      <p class="hero__description">Developing AI-enabled perception methods for locating fasteners and supporting robotic disassembly of electric vehicle batteries.</p>
+      <div class="hero__cta"><a href="#research" class="btn btn--primary">Explore the research</a><a href="#publications" class="btn btn--secondary">View publications</a></div>
+    </div>
+  </section>
+  <section id="research"><div class="section-header fade-in"><h2 class="section-title">Research overview</h2><p class="section-desc">From detecting fasteners to precise localization for robotic tool positioning.</p></div>
+    <div class="research-intro"><p>Our work investigates computer vision for screw detection under changing visual conditions and coarse-to-fine localization for precise robotic disassembly. The research combines object detection, segmentation, and learned position refinement to support automated disassembly of electric vehicle battery packs.</p></div>
+  </section>
+  <section class="projects" id="publications"><div class="section-header fade-in"><h2 class="section-title">Research and publications</h2><p class="section-desc">Explore the methods and papers behind the project.</p></div><div class="projects__grid">
+    <article class="project-card"><div class="paper-card"><div class="paper-label">Screw localization · 2026</div><h3>Coarse-to-fine screw localization for robotic disassembly using residual refinement</h3><p>Alireza Naseri and Sheng Yang · The International Journal of Advanced Manufacturing Technology</p><p>A coarse-to-fine framework combines object detection, segmentation, and a residual refinement network to improve screw localization for robotic tool positioning.</p><div class="paper-links"><a class="btn btn--link" href="https://doi.org/10.1007/s00170-026-19671-5" target="_blank" rel="noopener noreferrer">Read the paper</a><a class="btn btn--link" href="https://youtu.be/bYtTCJcJUSs" target="_blank" rel="noopener noreferrer">Watch demonstration</a></div></div></article>
+    <article class="project-card"><div class="paper-card"><div class="paper-label">Screw detection · 2026</div><h3>Comparative analysis of YOLO and faster R-CNN models for EV battery screw detection</h3><p>Naseri et al. · The International Journal of Advanced Manufacturing Technology</p><p>A comparative study of object detection approaches for identifying screws in electric vehicle battery disassembly environments.</p><div class="paper-links"><a class="btn btn--link" href="https://doi.org/10.1007/s00170-026-17984-z" target="_blank" rel="noopener noreferrer">Read the paper</a></div></div></article>
+    <article class="project-card"><div class="paper-card"><div class="paper-label">Assembly perception · 2026</div><h3>Ensemble learning-based multi-object detection in assembly production</h3><p>Syad Khwajazada, Alireza Naseri, and Sheng Yang · CSME-CFDSC-CSR 2026</p><p>An ensemble of object detectors combines predictions to identify components and human features in dynamic assembly environments.</p></div></article>
+  </div></section>
+  <section class="contact" id="contact"><div class="section-header fade-in"><h2 class="section-title">Contact</h2><p class="section-desc">Interested in collaboration or learning more about the research?</p></div><div class="contact__grid"><div class="contact-card"><h3 class="contact-card__title">Dr. Sheng Yang</h3><p class="contact-card__text">University of Guelph<br /><a href="mailto:syang19@uoguelph.ca">syang19@uoguelph.ca</a></p></div></div></section>
+  <footer class="site-footer"><p>Manufacturing and Intelligent Systems Lab · University of Guelph</p><a href="https://mislab.ca/">Visit MIS Lab</a></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
