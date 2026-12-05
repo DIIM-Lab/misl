@@ -579,7 +579,7 @@
 
         <div class="lab-gallery fade-in">
           <figure class="lab-gallery__stage">
-            <img id="lab-gallery-image" src="" alt="" />
+            <img id="lab-gallery-image" alt="" loading="lazy" decoding="async" />
             <button class="lab-gallery__nav lab-gallery__nav--prev" type="button" aria-label="Previous lab-life image" onclick="changeLabImage(-1)">‹</button>
             <button class="lab-gallery__nav lab-gallery__nav--next" type="button" aria-label="Next lab-life image" onclick="changeLabImage(1)">›</button>
             <figcaption class="lab-gallery__caption">
@@ -605,19 +605,19 @@
         <div class="life-grid">
           <figure class="life-card fade-in">
             <div class="life-card__image">
-              <img src="../images/opening/campus-johnston.jpg" alt="Johnston Hall at the University of Guelph" loading="lazy" />
+              <img src="../images/opening/optimized/campus-johnston.webp" alt="Johnston Hall at the University of Guelph" loading="lazy" />
             </div>
             <figcaption class="life-card__caption">A welcoming research campus</figcaption>
           </figure>
           <figure class="life-card fade-in">
             <div class="life-card__image">
-              <img src="../images/opening/guelph-arboretum.jpg" alt="The Arboretum at the University of Guelph" loading="lazy" />
+              <img src="../images/opening/optimized/guelph-arboretum.webp" alt="The Arboretum at the University of Guelph" loading="lazy" />
             </div>
             <figcaption class="life-card__caption">Green space at the University Arboretum</figcaption>
           </figure>
           <figure class="life-card fade-in">
             <div class="life-card__image">
-              <img src="../images/opening/guelph-community.jpg" alt="Downtown Guelph and its surrounding community" loading="lazy" />
+              <img src="../images/opening/optimized/guelph-community.webp" alt="Downtown Guelph and its surrounding community" loading="lazy" />
             </div>
             <figcaption class="life-card__caption">A vibrant and connected community</figcaption>
           </figure>
@@ -689,7 +689,7 @@
         labGalleryIndex = (index + LAB_GALLERY.length) % LAB_GALLERY.length;
         const item = LAB_GALLERY[labGalleryIndex];
         const image = document.getElementById('lab-gallery-image');
-        image.src = `../images/opening/lab-life/${item.file}`;
+        image.src = `../images/opening/optimized/${item.file.replace(/\.[^.]+$/, ".webp")}`;
         image.alt = item.alt;
         image.classList.toggle('is-contained', item.fit === 'contain');
         document.getElementById('lab-gallery-caption').textContent = item.caption;
@@ -699,7 +699,7 @@
         if (!thumbs.children.length) {
           thumbs.innerHTML = LAB_GALLERY.map((galleryItem, galleryIndex) => `
             <button class="lab-gallery__thumb" type="button" role="tab" aria-label="${esc(galleryItem.caption)}" onclick="selectLabImage(${galleryIndex})">
-              <img src="../images/opening/lab-life/${galleryItem.file}" alt="" loading="lazy" />
+              <img src="../images/opening/optimized/thumbs/${galleryItem.file.replace(/\.[^.]+$/, ".webp")}" alt="" loading="lazy" decoding="async" />
             </button>`).join('');
         }
 
