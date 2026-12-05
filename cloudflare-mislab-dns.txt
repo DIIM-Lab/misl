@@ -7,3 +7,5 @@ $TTL 3600
 www IN CNAME diim-lab.github.io.
 humandt IN CNAME diim-lab.github.io.
 robotics IN CNAME diim-lab.github.io.
+agriculture IN CNAME diim-lab.github.io.
+energy IN CNAME diim-lab.github.io.
