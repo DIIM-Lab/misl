@@ -1,0 +1,11 @@
+const fs=require('fs'), path=require('path');
+const root='tmp/mislresearch-redirect';
+const membership={};
+for(const [hub,label] of [['digital-twin','Digital Twin hub'],['robotics','Robotics hub']]){
+ const source=fs.readFileSync(`${root}/${hub}/index.html`,'utf8');
+ for(const m of source.matchAll(/href="\.\.\/projects\/([^/]+)\//g)) (membership[m[1]]??=new Map()).set(hub,label);
+}
+const css=`<style>.project-hub-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; } .project-hub-links a { color: #08769c; font-weight: 700; text-decoration: none; } .project-hub-links a:hover { text-decoration: underline; } .project-hub-links a:focus-visible { outline: 3px solid #08769c; outline-offset: 4px; } .project-hero__container > .project-hub-links { margin-bottom: 1.5rem; } .project-hub-links--bottom { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; } @media (max-width: 768px) { .project-hub-links--bottom { padding: 1rem 1.5rem; } }</style>`;
+function update(file,links){let s=fs.readFileSync(file,'utf8');if(s.includes('class="project-hub-links"')) throw Error('Already updated '+file); if(!s.includes('</head>')||!s.includes('<div class="project-hero__container">')||!s.includes('<footer'))throw Error('Missing page structure '+file); const items=links.length?links.map(([hub,label])=>`<a href="https://research.mislab.ca/${hub}/">← ${label}</a>`).join(''):'<a href="https://mislab.ca/">← MIS Lab home</a>'; const nav=`<nav class="project-hub-links" aria-label="Project navigation">${items}</nav>`; const bottom=`<nav class="project-hub-links project-hub-links--bottom" aria-label="Project navigation">${items}</nav>`;s=s.replace('</head>',css+'\n</head>').replace('<div class="project-hero__container">','<div class="project-hero__container">'+nav).replace(/(\s*)(<footer\b)/,`\n${bottom}$1$2`);fs.writeFileSync(file,s);}
+for(const item of fs.readdirSync(`${root}/projects`,{withFileTypes:true})){if(!item.isDirectory())continue;let file=path.join(root,'projects',item.name,'index.html');if(!fs.existsSync(file))continue;let links=[...(membership[item.name]||new Map())];console.log(item.name,links.map(x=>x[0]).join(',')||'home');update(file,links)}
+update(`${root}/templates/project/index.html`,[]);

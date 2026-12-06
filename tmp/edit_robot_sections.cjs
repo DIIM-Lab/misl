@@ -1,0 +1,14 @@
+const fs = require('fs');
+const file = 'tmp/mislresearch-redirect/robotics/index.html';
+let html = fs.readFileSync(file, 'utf8');
+for (const [id, name, count] of [['human-robot-projects', 'Human–Robot Collaboration and Manipulation', 2], ['assembly-disassembly-projects', 'Intelligent Robotic Assembly and Disassembly', 3]]) {
+  const pattern = new RegExp(`(<section class="hub-research" id="${id}">[\\s\\S]*?<div class="hub-wrap">)<div class="hub-section-heading">[\\s\\S]*?</div><div class="hub-grid">([\\s\\S]*?)</div></div></section>`);
+  const match = html.match(pattern);
+  if (!match || (match[2].match(/<article class="hub-card">/g) || []).length !== count) throw Error(`Unexpected section: ${id}`);
+  html = html.replace(pattern, `$1<details class="project-accordion"><summary><span>${name} <small>${count} projects</small></span><span class="project-accordion__icon" aria-hidden="true"></span></summary><div class="hub-grid">$2</div></details></div></section>`);
+}
+const css = `.project-accordion { border: 1px solid #d8e2ea; border-radius: 16px; background: #fff; overflow: hidden; } .project-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; padding: 22px 26px; color: #102038; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 700; list-style: none; } .project-accordion summary::-webkit-details-marker { display: none; } .project-accordion summary:focus-visible { outline: 3px solid #008eb5; outline-offset: -4px; } .project-accordion small { display: block; margin-top: 4px; color: #526579; font-size: .9rem; font-weight: 500; } .project-accordion__icon::before { content: '+'; font-size: 1.8rem; color: #008eb5; } .project-accordion[open] .project-accordion__icon::before { content: '−'; } .project-accordion .hub-grid { padding: 0 24px 24px; } #human-robot-projects, #assembly-disassembly-projects { padding-top: 16px; padding-bottom: 0; scroll-margin-top: 90px; } #assembly-disassembly-projects { padding-bottom: 64px; } @media (max-width: 768px) { .project-accordion summary { padding: 20px; } .project-accordion .hub-grid { padding: 0 16px 16px; } #assembly-disassembly-projects { padding-bottom: 48px; } }`;
+html = html.replace('</style>', `${css}\n</style>`);
+const script = `<script>function openProjectSection(hash) { const target = document.getElementById(hash.slice(1)); const section = target && target.closest('section'); const details = section && section.querySelector('.project-accordion'); if (details) details.open = true; } document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => openProjectSection(link.hash))); window.addEventListener('hashchange', () => openProjectSection(location.hash)); openProjectSection(location.hash);</script>`;
+html = html.replace('</body>', `${script}\n</body>`);
+fs.writeFileSync(file, html);

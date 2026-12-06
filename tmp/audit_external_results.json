@@ -1,0 +1,346 @@
+[
+  {
+    "url": "https://aleo-solutions.com/",
+    "status": 200,
+    "final": "https://aleo-solutions.com/"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.addma.2021.101946",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S2214860421001111"
+  },
+  {
+    "url": "https://doi.org/10.1002/9781394168439",
+    "status": 403,
+    "final": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781394168439"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.aei.2023.102149",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S147403462300277X"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.aei.2023.102321",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S1474034623004494"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.compind.2026.104520",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0166361526000874"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-023-12611-7",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-023-12611-7"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-025-15078-w",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-025-15078-w"
+  },
+  {
+    "url": "https://doi.org/10.1007/s10845-020-01545-6",
+    "status": 200,
+    "final": "https://link.springer.com/10.1007/s10845-020-01545-6"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-024-14182-7",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-024-14182-7"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-025-16429-3",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-025-16429-3"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.enconman.2026.121849",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0196890426008186"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.jcat.2022.12.013",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0021951722005152"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.jii.2025.100975",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S2452414X25001980"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-026-17984-z",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-026-17984-z"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.jmsy.2024.03.007",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0278612524000566"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.jii.2025.100988",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S2452414X25002110"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.rcim.2024.102815",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0736584524001029"
+  },
+  {
+    "url": "https://doi.org/10.1016/j.jmsy.2025.04.009",
+    "status": 200,
+    "final": "https://linkinghub.elsevier.com/retrieve/pii/S0278612525000986"
+  },
+  {
+    "url": "https://doi.org/10.1080/09544828.2023.2301232",
+    "status": 403,
+    "final": "https://www.tandfonline.com/doi/full/10.1080/09544828.2023.2301232"
+  },
+  {
+    "url": "https://fonts.googleapis.com",
+    "status": 404,
+    "final": "https://fonts.googleapis.com/"
+  },
+  {
+    "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+    "status": 200,
+    "final": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+  },
+  {
+    "url": "https://doi.org/10.1080/27525783.2026.2613469",
+    "status": 403,
+    "final": "https://www.tandfonline.com/doi/full/10.1080/27525783.2026.2613469"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00163-018-0298-3",
+    "status": 200,
+    "final": "https://link.springer.com/10.1007/s00163-018-0298-3"
+  },
+  {
+    "url": "https://fonts.gstatic.com",
+    "status": 404,
+    "final": "https://fonts.gstatic.com/"
+  },
+  {
+    "url": "https://ez26ai.github.io/smplx-viewer/",
+    "status": 200,
+    "final": "https://ez26ai.github.io/smplx-viewer/"
+  },
+  {
+    "url": "https://doi.org/10.31399/asm.hb.v24A.a0006949",
+    "status": 403,
+    "final": "https://dl.asminternational.org/handbooks/book/187/chapter/3741751/Part-Consolidation-and-Assemblies"
+  },
+  {
+    "url": "https://maps.google.com/maps?q=50+Stone+Road+East+Guelph+Ontario+Canada+N1G+2W1&output=embed",
+    "status": 404,
+    "final": "https://maps.google.com/maps?q=50+Stone+Road+East+Guelph+Ontario+Canada+N1G+2W1&output=embed"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/quest2.jpg",
+    "status": 200,
+    "final": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/quest2.jpg"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/fms.jpg",
+    "status": 200,
+    "final": "https://raw.githubusercontent.com/SY1990/diim-lab/master/themes/img/research/fms.jpg"
+  },
+  {
+    "url": "https://research.mislab.ca/digital-twin/",
+    "status": 200,
+    "final": "https://research.mislab.ca/digital-twin/"
+  },
+  {
+    "url": "https://research.mislab.ca/digital-twin/#human-projects",
+    "status": 200,
+    "final": "https://research.mislab.ca/digital-twin/"
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s00170-024-14182-7",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-024-14182-7"
+  },
+  {
+    "url": "https://research.mislab.ca/projects/ai-assembly-instruction/",
+    "status": 200,
+    "final": "https://research.mislab.ca/projects/ai-assembly-instruction/"
+  },
+  {
+    "url": "https://research.mislab.ca/projects/screw-detection-localization/",
+    "status": 200,
+    "final": "https://research.mislab.ca/projects/screw-detection-localization/"
+  },
+  {
+    "url": "https://research.mislab.ca/robotics/",
+    "status": 200,
+    "final": "https://research.mislab.ca/robotics/"
+  },
+  {
+    "url": "https://www.d2l.com/",
+    "status": 200,
+    "final": "https://www.d2l.com/"
+  },
+  {
+    "url": "https://link.springer.com/article/10.1007/s10845-020-01545-6",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s10845-020-01545-6"
+  },
+  {
+    "url": "https://www.innovativenorth.ca/",
+    "error": "ENOTFOUND"
+  },
+  {
+    "url": "https://www.flowerscanadagrowers.com/",
+    "status": 200,
+    "final": "https://www.flowerscanadagrowers.com/"
+  },
+  {
+    "url": "https://www.acu.ac.uk/",
+    "status": 403,
+    "final": "https://www.acu.ac.uk/"
+  },
+  {
+    "url": "https://doi.org/10.3390/machines14101165",
+    "status": 200,
+    "final": "https://www.mdpi.com/2075-1702/14/10/1165"
+  },
+  {
+    "url": "https://scholar.google.ca/citations?hl=en&user=gJwNDIYAAAAJ",
+    "status": 200,
+    "final": "https://scholar.google.ca/citations?hl=en&user=gJwNDIYAAAAJ"
+  },
+  {
+    "url": "https://www.mitacs.ca/",
+    "status": 200,
+    "final": "https://www.mitacs.ca/"
+  },
+  {
+    "url": "https://www.ogvg.com/",
+    "status": 200,
+    "final": "https://www.ogvg.com/"
+  },
+  {
+    "url": "https://www.linamar.com/",
+    "status": 200,
+    "final": "https://www.linamar.com/"
+  },
+  {
+    "url": "https://www.oc-innovation.ca/",
+    "status": 200,
+    "final": "https://www.oc-innovation.ca/"
+  },
+  {
+    "url": "https://www.nuclearsafety.gc.ca/eng/index.html",
+    "status": 200,
+    "final": "https://www.nuclearsafety.gc.ca/eng/index.html"
+  },
+  {
+    "url": "https://www.linkedin.com/company/mislab/",
+    "status": 200,
+    "final": "https://www.linkedin.com/company/mislab/"
+  },
+  {
+    "url": "https://www.nserc-crsng.gc.ca/",
+    "status": 200,
+    "final": "https://nserc-crsng.canada.ca/"
+  },
+  {
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0278612523002091",
+    "status": 403,
+    "final": "https://www.sciencedirect.com/science/article/abs/pii/S0278612523002091"
+  },
+  {
+    "url": "https://www.uoguelph.ca/",
+    "status": 200,
+    "final": "https://www.uoguelph.ca/"
+  },
+  {
+    "url": "https://www.tandfonline.com/doi/full/10.1080/27525783.2026.2613469",
+    "status": 403,
+    "final": "https://www.tandfonline.com/doi/full/10.1080/27525783.2026.2613469"
+  },
+  {
+    "url": "https://www.ontario.ca/page/ministry-agriculture-food-rural-affairs",
+    "status": 404,
+    "final": "https://www.ontario.ca/page/ministry-agriculture-food-rural-affairs"
+  },
+  {
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352550923001963",
+    "status": 403,
+    "final": "https://www.sciencedirect.com/science/article/abs/pii/S2352550923001963"
+  },
+  {
+    "url": "https://www.sshrc-crsh.gc.ca/funding-financement/programs-programmes/nfrf-fnfr-eng.aspx",
+    "status": 404,
+    "final": "https://sshrc-crsh.canada.ca/funding-financement/programs-programmes/nfrf-fnfr-eng.aspx"
+  },
+  {
+    "url": "https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg",
+    "status": 200,
+    "final": "https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg"
+  },
+  {
+    "url": "https://www.canada.ca/en/department-national-defence.html",
+    "status": 200,
+    "final": "https://www.canada.ca/en/department-national-defence.html"
+  },
+  {
+    "url": "https://youtu.be/fVhgT_Aw3Yw",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=fVhgT_Aw3Yw&feature=youtu.be"
+  },
+  {
+    "url": "https://youtu.be/1eW_UWikfWk",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=1eW_UWikfWk&feature=youtu.be"
+  },
+  {
+    "url": "https://youtu.be/E_SfK_zN75Q",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=E_SfK_zN75Q&feature=youtu.be"
+  },
+  {
+    "url": "https://youtu.be/xYziBUV7LiM",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=xYziBUV7LiM&feature=youtu.be"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-026-19671-5",
+    "status": 200,
+    "final": "https://link.springer.com/article/10.1007/s00170-026-19671-5?error=cookies_not_supported&code=a5fe5830-7078-45b9-abe3-7538b92f69bd"
+  },
+  {
+    "url": "https://youtu.be/5Jcq_aT3mew",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=5Jcq_aT3mew&feature=youtu.be"
+  },
+  {
+    "url": "https://youtu.be/bYtTCJcJUSs",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=bYtTCJcJUSs&feature=youtu.be"
+  },
+  {
+    "url": "https://youtu.be/hW_jFCe8yow",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=hW_jFCe8yow&feature=youtu.be"
+  },
+  {
+    "url": "https://doi.org/10.1007/s00170-024-13876-2",
+    "status": 200,
+    "final": "https://idp.springer.com/transit?redirect_uri=https%3A%2F%2Flink.springer.com%2Farticle%2F10.1007%2Fs00170-024-13876-2&code=91e7a633-a8b5-4eac-bd8e-6adb7ad649df"
+  },
+  {
+    "url": "https://youtu.be/eWXjugChoDc",
+    "status": 200,
+    "final": "https://www.youtube.com/watch?v=eWXjugChoDc&feature=youtu.be"
+  },
+  {
+    "url": "https://www.uoguelph.ca/engineering/",
+    "status": 200,
+    "final": "https://www.uoguelph.ca/engineering"
+  }
+]
