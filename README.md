@@ -8,6 +8,7 @@ The site presents the lab's research, people, publications, teaching activities,
 
 - **Home** — lab overview, statistics, news, events, research highlights, and contact information
 - **Research** — overview and pages for smart manufacturing, personalized design, precision agriculture, and green energy
+- **Technologies** — overview of digital twins, robotics, and additive manufacturing; links to the separate research hubs
 - **Team** — principal investigator, current members, collaborators, and alumni
 - **Publications** — selected journal and conference publications
 - **Openings** — available positions and application guidance
@@ -20,6 +21,7 @@ The site presents the lab's research, people, publications, teaching activities,
 MISL/
 ├── index.html                         # Home page
 ├── team/index.html                    # Team directory
+├── technologies/index.html            # Technologies overview
 ├── research/
 │   ├── index.html                     # Research overview
 │   ├── smart-manufacturing/
@@ -28,6 +30,7 @@ MISL/
 │   └── green-energy/
 ├── publications/index.html
 ├── opening/index.html
+├── sitemap.xml, robots.txt            # Search-engine discovery
 ├── teaching/index.html
 ├── admin/index.html                   # Browser-based content editor
 ├── data/
@@ -39,7 +42,7 @@ MISL/
 │   └── variables.css                  # Shared design tokens
 └── images/
     ├── MISL_Logo.svg                  # Site logo and favicon
-    ├── Banner.jpg                     # Home-page banner image
+    ├── banner-optimized.jpg           # Home-page banner image
     ├── research-overview-v2.png       # Research overview diagram
     ├── opening/                       # Openings-page campus and community photos
     │   └── lab-life/                  # Lab gatherings, conferences, and graduations
@@ -85,6 +88,8 @@ Stop the server with `Ctrl+C`.
 
 Keep the existing JSON structure and validate the files before committing.
 
+The Digital Twin and Robotics hubs and their project pages are maintained separately in the [MISLResearch-sites repository](https://github.com/DIIM-Lab/MISLResearch-sites) at `research.mislab.ca`. Update those pages in that repository; changes do not sync between repositories. The research subdomain root redirects visitors to the Technologies page.
+
 ### Use the admin editor
 
 1. Start the local preview server.
@@ -113,6 +118,8 @@ The repository can be hosted directly with GitHub Pages:
 3. Select **Deploy from a branch**.
 4. Choose the default branch and the repository root (`/`).
 5. Save and wait for the deployment to complete.
+
+Keep `sitemap.xml` current when public pages are added or removed. `robots.txt` points crawlers to the sitemap.
 
 The repository includes a `CNAME` file configuring the custom domain:
 

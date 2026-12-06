@@ -244,7 +244,7 @@
         text-decoration: none;
         min-height: 120px;
       }
-      .sponsor-tag:hover {
+      a.sponsor-tag:hover {
         border-color: rgba(37,99,235,0.3);
         box-shadow: 0 4px 16px rgba(37,99,235,0.08);
         transform: translateY(-2px);
@@ -258,7 +258,7 @@
         filter: grayscale(20%);
         transition: filter var(--transition);
       }
-      .sponsor-tag:hover img { filter: grayscale(0%); }
+      a.sponsor-tag:hover img { filter: grayscale(0%); }
       .sponsor-tag--text {
         font-size: 0.875rem; font-weight: 600; color: var(--color-text);
         padding: 14px 22px;
@@ -348,7 +348,7 @@
         <ul class="nav__links">
           <li><a href="../" class="nav__link">Home</a></li>
           <li class="research-menu"><a href="../research/" class="nav__link nav__link--active">Research</a><button class="research-menu__toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="research-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="../research/smart-manufacturing/">Smart Manufacturing</a></li><li><a class="research-menu__item" href="../research/personalized-design/">Personalized Design</a></li><li><a class="research-menu__item" href="../research/precision-agriculture/">Precision Agriculture</a></li><li><a class="research-menu__item" href="../research/green-energy/">Green Energy</a></li></ul></li>
-          <li class="research-menu"><a href="../technologies/" class="nav__link">Technologies</a><button class="research-menu__toggle" type="button" aria-label="Technology areas" aria-expanded="false" aria-controls="technologies-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="technologies-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="https://research.mislab.ca/digital-twin/">Digital Twins</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/robotics/">Robotics</a></li><li><span class="research-menu__item" aria-disabled="true">Additive Manufacturing</span></li></ul></li>
+          <li class="research-menu"><a href="../technologies/" class="nav__link">Technologies</a><button class="research-menu__toggle" type="button" aria-label="Technology areas" aria-expanded="false" aria-controls="technologies-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="technologies-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="https://research.mislab.ca/digital-twin/">Digital Twins</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/robotics/">Robotics</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/additive-manufacturing/">Additive Manufacturing</a></li></ul></li>
           <li><a href="../team/" class="nav__link">Team</a></li>
 
           <li><a href="../opening/" class="nav__link">Openings</a></li>
@@ -525,9 +525,9 @@
             <img src="../images/sponsors/aleo-canada.png" alt="Aléo Canada" />
           </a>
 
-          <a href="https://www.innovativenorth.ca/" target="_blank" class="sponsor-tag" title="Innovative North">
+          <div class="sponsor-tag" title="Innovative North">
             <img src="../images/sponsors/InnovativeNorth.png" alt="Innovative North" />
-          </a>
+          </div>
         </div>
       </div>
     </section>
