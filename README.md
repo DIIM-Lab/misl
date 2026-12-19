@@ -9,6 +9,7 @@ The site presents the lab's research, people, publications, teaching activities,
 - **Home** — lab overview, statistics, news, events, research highlights, and contact information
 - **Research** — overview and pages for smart manufacturing, personalized design, precision agriculture, and green energy
 - **Technologies** — overview of digital twins, robotics, and additive manufacturing; links to the separate research hubs
+- **Tools** — interactive research tools, starting with Product Lens for product customization
 - **Team** — principal investigator, current members, collaborators, and alumni
 - **Publications** — selected journal and conference publications
 - **Openings** — available positions and application guidance
@@ -22,6 +23,8 @@ MISL/
 ├── index.html                         # Home page
 ├── team/index.html                    # Team directory
 ├── technologies/index.html            # Technologies overview
+├── tools/index.html                   # Research tools directory
+├── tools/product-lens/index.html      # Automatically published app
 ├── research/
 │   ├── index.html                     # Research overview
 │   ├── smart-manufacturing/
@@ -77,6 +80,10 @@ http://127.0.0.1:8000/
 Stop the server with `Ctrl+C`.
 
 ## Updating content
+
+### Research tools
+
+Edit [the Tools page](tools/index.html) and its preview image in this repository. The Product Lens publisher updates only `tools/product-lens/index.html` after the app passes its tests. Make app changes in the private source repository. A later deployment will replace manual edits to the generated file.
 
 ### Edit JSON directly
 

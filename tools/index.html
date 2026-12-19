@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
+    <title>Research Tools | MIS Lab | University of Guelph</title>
+    <meta name="description" content="Try Product Lens, a research tool from MIS Lab that estimates consumer interest in customization and compares two product designs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIS Lab | University of Guelph" />
+    <meta property="og:title" content="Research Tools | MIS Lab | University of Guelph" />
+    <meta property="og:description" content="Try Product Lens, a research tool from MIS Lab that estimates consumer interest in customization and compares two product designs." />
+    <meta property="og:url" content="https://mislab.ca/tools/" />
+    <link rel="canonical" href="https://mislab.ca/tools/" />
+    <meta property="og:image" content="https://mislab.ca/tools/product-lens-preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Research Tools | MIS Lab | University of Guelph" />
+    <meta name="twitter:description" content="Try Product Lens, a research tool from MIS Lab that estimates consumer interest in customization and compares two product designs." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <style>
+      :root {
+        --color-bg: #ffffff;
+        --color-surface: #f8fafc;
+        --color-border: rgba(0,0,0,0.08);
+        --color-text: #0f172a;
+        --color-muted: #334155;
+        --color-accent: #2563eb;
+        --radius: 14px;
+        --radius-sm: 8px;
+        --font: 'Plus Jakarta Sans', sans-serif;
+        --transition: 0.25s ease;
+        --nav-h: 84px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: var(--font); min-height: 100vh; display: flex; flex-direction: column; background: var(--color-bg); color: var(--color-text); line-height: 1.6; overflow-x: hidden; }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      /* ─── NAV ─────────────────────────────────────────────────── */
+      .nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        height: var(--nav-h);
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--color-border);
+      }
+      .nav__container {
+        max-width: 1200px; margin: 0 auto; padding: 0 24px;
+        height: 100%; display: flex; align-items: center; justify-content: space-between;
+      }
+      .nav__logo {
+        display: flex; align-items: center; gap: 10px;
+        font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--color-text); line-height: 1;
+      }
+      .nav__logo span { line-height: 1; align-self: center; }
+      .nav__logo-text { color: #1f5f8b; transition: color var(--transition); }
+      .nav__logo:hover .nav__logo-text { color: #0e7490; }
+      .nav__logo-img { height: 36px; width: auto; object-fit: contain; flex-shrink: 0; align-self: center; display: block; position: relative; top: -4px; }
+      .nav__links { display: flex; align-items: center; gap: 4px; list-style: none; }
+      .nav__link {
+        padding: 7px 14px; border-radius: var(--radius-sm);
+        font-size: 0.875rem; font-weight: 500; color: var(--color-muted);
+        transition: color var(--transition), background var(--transition);
+      }
+      .nav__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
+      .nav__link--active { color: #1f5f8b; background: #eef6fb; font-weight: 600; }
+
+      /* ─── PAGE HEADER ─────────────────────────────────────────── */
+      .page-header {
+        padding-top: calc(var(--nav-h) + 44px);
+        padding-bottom: 44px;
+        padding-left: 24px; padding-right: 24px;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        text-align: center;
+      }
+      .page-header__title {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
+      }
+      .page-header__desc { font-size: 1rem; color: var(--color-muted); max-width: 600px; margin: 0 auto; }
+      main { flex: 1; }
+      .page-header__title { line-height: 1.2; }
+      .tools { max-width: 1200px; margin: auto; padding: clamp(32px, 5vw, 68px) 24px; }
+      .tool {
+        display: grid; grid-template-columns: 45% 55%; overflow: hidden;
+        border: 1px solid #dce4ef; border-radius: 18px; box-shadow: 0 6px 28px #172b4d0c;
+      }
+      .tool__content { align-self: center; padding: clamp(28px, 3.3vw, 48px); }
+      .tool__title {
+        display: flex; align-items: center; gap: 12px; font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+        line-height: 1.2; letter-spacing: -.035em;
+      }
+      .tool__copy { margin: 20px 0 26px; color: #41536a; line-height: 1.75; }
+      .tool__launch {
+        display: inline-flex; align-items: center; gap: 14px; padding: 13px 21px;
+        color: #fff; background: #1f5f8b; border-radius: 9px; font-size: .95rem; font-weight: 700;
+        transition: background var(--transition);
+      }
+      .tool__launch:hover { background: #14486e; }
+      .tool__reference { margin-top: 24px; display: flex; gap: 9px; align-items: flex-start; color: #50637b; font-size: .85rem; }
+      .tool__reference svg { flex: none; margin-top: 2px; }
+      .tool__reference a { color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+      .tool__reference a:hover { color: #0e7490; }
+      .tool__preview {
+        display: grid; place-items: center; padding: clamp(22px, 3vw, 48px);
+        background: linear-gradient(125deg, #e7effd, #f1f4ff 52%, #e2e7fc);
+      }
+      .tool__preview img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 35px #2138731c; }
+      :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+      @media (max-width: 900px) {
+        .tools { max-width: 700px; }
+        .tool { grid-template-columns: 1fr; }
+        .tool__content { padding: 32px; }
+        .tool__preview { padding: 30px; }
+      }
+      @media (max-width: 540px) {
+        .page-header { padding: calc(var(--nav-h) + 30px) 18px 30px; }
+        .tools { padding: 28px 16px; }
+        .tool__title img { width: 32px; height: 32px; }
+        .tool__content { padding: 26px 20px; }
+        .tool__copy { font-size: .95rem; margin: 16px 0 20px; }
+        .tool__preview { padding: 16px; }
+        .tool__launch { width: 100%; justify-content: center; }
+        .tool__reference { margin-top: 18px; }
+      }
+
+      /* ─── FOOTER ─────────────────────────────────────────────── */
+      .footer {
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        padding: 40px 24px;
+      }
+      .footer__content {
+        max-width: 1200px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+      }
+      .footer__logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: var(--color-text); }
+      .footer__links { display: flex; gap: 6px; flex-wrap: wrap; }
+      .footer__link {
+        font-size: 0.8rem; color: var(--color-muted); padding: 5px 10px;
+        border-radius: 6px; transition: all var(--transition);
+      }
+      .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
+      .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
+
+      /* ─── HAMBURGER ─────────────────────────────────────────── */
+      .nav__toggle {
+        display: none; flex-direction: column; justify-content: center; gap: 5px;
+        background: none; border: none; cursor: pointer;
+        padding: 8px; border-radius: var(--radius-sm);
+        transition: background var(--transition);
+      }
+      .nav__toggle:hover { background: rgba(0,0,0,0.05); }
+      .nav__toggle span {
+        display: block; width: 22px; height: 2px;
+        background: var(--color-text); border-radius: 2px;
+        transition: all 0.3s ease; transform-origin: center;
+      }
+      .nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .nav__toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+      @media (max-width: 768px) {
+        .footer__content { flex-direction: column; align-items: flex-start; }
+        .nav__toggle { display: flex; }
+        .nav__links {
+          display: none; flex-direction: column; gap: 2px;
+          position: absolute; top: var(--nav-h); left: 0; right: 0;
+          background: rgba(255,255,255,0.97);
+          backdrop-filter: blur(16px);
+          border-bottom: 1px solid var(--color-border);
+          padding: 12px 16px 16px;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+        .nav__links.open { display: flex; }
+        .nav__link { display: block; text-align: center; padding: 11px 16px; font-size: 0.95rem; width: 100%; }
+      }
+    </style>
+    <link rel="stylesheet" href="../css/research-menu.css" />
+    <script defer src="../js/research-menu.js"></script>
+  </head>
+
+  <body>
+
+    <!-- ── NAV ────────────────────────────────────────────────────── -->
+    <nav class="nav">
+      <div class="nav__container">
+        <a href="../" class="nav__logo">
+          <img src="../images/MISL_Logo_header_outlined.svg" class="nav__logo-img" alt="MIS Lab logo" />
+          <span class="nav__logo-text">Prof. Sheng Yang's Group</span>
+        </a>
+        <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav__links">
+          <li><a href="../" class="nav__link">Home</a></li>
+          <li class="research-menu"><a href="../research/" class="nav__link">Research</a><button class="research-menu__toggle" type="button" aria-label="Research areas" aria-expanded="false" aria-controls="research-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="research-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="../research/smart-manufacturing/">Smart Manufacturing</a></li><li><a class="research-menu__item" href="../research/personalized-design/">Personalized Design</a></li><li><a class="research-menu__item" href="../research/precision-agriculture/">Precision Agriculture</a></li><li><a class="research-menu__item" href="../research/green-energy/">Green Energy</a></li></ul></li>
+          <li class="research-menu"><a href="../technologies/" class="nav__link">Technologies</a><button class="research-menu__toggle" type="button" aria-label="Technology areas" aria-expanded="false" aria-controls="technologies-menu-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul id="technologies-menu-list" class="research-menu__list" hidden><li><a class="research-menu__item" href="https://research.mislab.ca/industry-ai/">Industry AI</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/digital-twin/">Digital Twins</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/robotics/">Robotics</a></li><li><a class="research-menu__item" href="https://research.mislab.ca/additive-manufacturing/">Additive Manufacturing</a></li></ul></li>
+          <li><a href="./" class="nav__link nav__link--active" aria-current="page">Tools</a></li>
+          <li><a href="../team/" class="nav__link">Team</a></li>
+
+          <li><a href="../opening/" class="nav__link">Openings</a></li>
+          <li><a href="../teaching/" class="nav__link">Teaching</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <header class="page-header">
+        <h1 class="page-header__title">Research Tools</h1>
+        <p class="page-header__desc">Explore product design decisions with interactive tools from MIS Lab.</p>
+      </header>
+      <div class="tools">
+        <article class="tool" aria-labelledby="product-lens">
+          <div class="tool__content">
+            <h2 id="product-lens" class="tool__title">
+              <img src="product-lens.svg" width="40" height="40" alt="" />Product Lens
+            </h2>
+            <p class="tool__copy">Would customers pay more or wait longer for a customized product? Enter nine product attributes to estimate consumer interest, compare two designs side by side and download a PDF report.</p>
+            <a class="tool__launch" href="product-lens/">Launch Product Lens
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <p class="tool__reference">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>
+              <a href="https://doi.org/10.1016/j.aei.2023.102321" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Powell et al. (2024) in a new tab">Read the paper by Powell et al. (2024)&nbsp;<span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+          <div class="tool__preview">
+            <img src="product-lens-preview.png" width="1120" height="627" alt="Product Lens example for a digital camera. An estimated 70.7% find customization appealing, 46.9% would pay more and 51.2% would wait longer." />
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="footer__content">
+        <a href="../" class="footer__logo">
+          <img src="../images/sponsors/guelph_horizontal.svg" class="nav__logo-img" alt="University of Guelph logo" style="height:40px;" />
+          MIS Lab
+        </a>
+        <div class="footer__links">
+          <a href="../research/" class="footer__link">Research</a>
+          <a href="../team/" class="footer__link">Team</a>
+
+          <a href="../opening/" class="footer__link">Openings</a>
+          <a href="../teaching/" class="footer__link">Teaching</a>
+          <a href="https://www.uoguelph.ca/engineering/" target="_blank" class="footer__link">College of Engineering</a>
+        </div>
+        <div class="footer__copy">© 2026 MIS Lab · University of Guelph</div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector('.nav__toggle');
+      const navLinks = document.querySelector('.nav__links');
+      toggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open);
+      });
+      navLinks.querySelectorAll('.nav__link').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav')) {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    </script>
+
+  </body>
+</html>
