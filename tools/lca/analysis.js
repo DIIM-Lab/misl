@@ -70,6 +70,7 @@ window.addEventListener("afterprint",()=>{if(!el("optimization").hidden) setHead
 
 function switchTab(id){
   setHeading(id);
+  if(id!=="about") el("serviceStatus").hidden=true;
   el("uploadNotice").hidden=id==="about" || !cfg?.hosted;
   el("buildActions").hidden=id==="about";
   for(const tab of document.querySelectorAll(".workflow [role=tab]")){

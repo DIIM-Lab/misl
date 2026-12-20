@@ -31,6 +31,7 @@ function lock(on){
   for(const id of ["open","samples"]) el(id).disabled = on || !cfg || dirty;
   for(const b of document.querySelectorAll(".workflow button,.switch button,.zoom button,#search input,#search select,#clearLimits,#ranks button,#editBuild"))
     b.disabled=on || !result || (dirty && !!b.closest("#material,#region,#ranks"));
+  if(!el("serviceStatus").hidden) el("tab-about").disabled=false;
   el("busy").hidden=!on;
   el("options").hidden=true;
   el("export").setAttribute("aria-expanded","false");
@@ -107,7 +108,9 @@ async function request(path,options={}){
     "AI4LCA is unavailable. Check your connection and try again.");}
   if (!response.ok){
     const body=await response.json().catch(()=>({}));
-    throw Error(body.error || "AI4LCA could not process this request.");
+    const error=Error(body.error || "AI4LCA could not process this request.");
+    error.status=response.status;
+    throw error;
   }
   return response;
 }
@@ -161,7 +164,8 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
       if(file) viewer.load(file.data,result.pose);
       throw error;
     }
-    if(next!==file) switchTab("assessment");
+    // Leave readers on About when the first example finishes in the background.
+    if(next!==file && (!initial || el("about").hidden)) switchTab("assessment");
     file=next;
     result=report;
     selected=row;
@@ -190,7 +194,8 @@ function recordAction(event){
 function setupPrivacy(){
   if(cfg.hosted){
     const notice=el("uploadNotice").textContent;
-    el("uploadNotice").hidden=el("dropNotice").hidden=false;
+    el("uploadNotice").hidden=!el("about").hidden;
+    el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","uploadNotice");
     set("dropNotice",notice);
     set("processingNote",notice+" Your browser uses the original filename for reports you choose to save. Only upload files you have permission to share.");
@@ -293,23 +298,51 @@ document.addEventListener("drop",e=>{
   if(files.length===1) loadPart(files[0]); else showError("Drop one STL at a time.");
 });
 
-function showPublicAbout(){
-  cfg=undefined;
-  lock(false);
+function showPublicAbout(connecting=false){
+  if(connecting && !el("serviceStatus").hidden) return;
+  if(!connecting){
+    cfg=undefined;
+    lock(false);
+    el("error").hidden=el("usageNotice").hidden=true;
+  }
   switchTab("about");
   el("tab-about").disabled=false;
-  el("error").hidden=el("usageNotice").hidden=true;
   el("aboutVersion").hidden=!el("aboutVersion").textContent;
-  set("processingNote","File uploads are disabled while the prediction service is unavailable.");
+  if(!cfg) set("processingNote","You can upload an STL once the prediction service is available.");
+  set("serviceMessage",connecting
+    ? "Connecting to the prediction service. It can take about a minute to start after a period of inactivity. We’ll keep trying automatically."
+    : "Online assessment and optimization are unavailable. You can still explore the method and research below.");
   el("retryConnection").onclick=()=>location.reload();
   el("serviceStatus").hidden=false;
 }
 
+async function configuration(){
+  if(!publicPage) return (await request("config")).json();
+  // A sleeping host can return a network error, a gateway error or an HTML
+  // wake-up page. Only retry this read, never an estimate, upload or usage event.
+  const deadline=Date.now()+90000;
+  for(let delay=2000; Date.now()<deadline; delay=Math.min(delay*2,10000)){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),Math.min(30000,deadline-Date.now()));
+    try{
+      const response=await request("config",{signal:controller.signal,cache:"no-store"});
+      return await response.json();
+    }catch(error){
+      if(error.status<500 || !navigator.onLine || Date.now()+delay>=deadline) throw error;
+      showPublicAbout(true);
+    }finally{
+      clearTimeout(timer);
+    }
+    await new Promise(resolve=>setTimeout(resolve,delay));
+  }
+  throw Error("The prediction service did not respond.");
+}
+
 async function start(){
   lock(true);
+  const showAbout=publicPage ? setTimeout(()=>showPublicAbout(true),2000) : undefined;
   try{
-    const signal=publicPage ? AbortSignal.timeout?.(10000) : undefined;
-    cfg=await (await request("config",{signal})).json();
+    cfg=await configuration();
     cfg.hosted ||= publicPage;
     if(cfg.hosted) recordAction("page_views");
     setupPrivacy();
@@ -322,16 +355,27 @@ async function start(){
     el("recipe").value=recipe;
     setupControls();
     set("aboutVersion","Version "+cfg.version);
+    el("aboutVersion").hidden=false;
     set("model-id","Pathway A  ·  v"+cfg.version+"  ·  Model "+cfg.model_sha256.slice(0,16));
     el("assumptions").append(textNode("p","PLA and PETG use 2021 virgin Prusament spool factors. ABS uses a resin proxy with 98% filament yield, Ontario conversion and lightweight packaging. PETG power is assumed. Open Calculation inputs for current factors."));
     lock(false);
     await loadPart(cfg.samples[0],"as_is",{initial:true});
     if(publicPage && !result) showPublicAbout();
+    else if(!el("serviceStatus").hidden){
+      set("serviceMessage","Assessment and optimization are ready. You can start with the example or load your own STL.");
+      set("retryConnection","Open assessment");
+      el("retryConnection").onclick=()=>{
+        switchTab("assessment");
+        el("tab-assessment").focus();
+      };
+    }
   }catch(e){
     if(publicPage) return showPublicAbout();
     lock(false);
     showError(e.message);
     set("filename","Unable to start");
+  }finally{
+    clearTimeout(showAbout);
   }
 }
 start();

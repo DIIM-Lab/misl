@@ -61,8 +61,8 @@
     </div>
   </div>
   <p id="uploadNotice" hidden>AI4LCA sends your STL to the server over HTTPS and removes the temporary file after processing.</p>
-  <div id="serviceStatus" role="status" hidden>
-    <span>Online assessment and optimization are unavailable. You can still explore the method and research below.</span>
+  <div id="serviceStatus" role="status" aria-atomic="true" hidden>
+    <span id="serviceMessage"></span>
     <button id="retryConnection" type="button">Try again</button>
   </div>
   <div role="alert" id="error" hidden></div>
