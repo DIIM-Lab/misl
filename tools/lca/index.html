@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI4LCA · Impact assessment</title>
+  <link rel="canonical" href="https://mislab.ca/tools/lca/">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://lca-api.mislab.ca; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+  <script defer src="analysis.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5M3 7l9 5v10M8 4.3l9 5.1"/></symbol>
+  <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M3 12c0-5 18-5 18 0s-18 5-18 0M12 3c5 0 5 18 0 18S7 3 12 3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="spool" viewBox="0 0 24 24"><circle cx="11" cy="12" r="9"/><circle cx="11" cy="12" r="3"/><path d="M11 21h11M5 12a6 6 0 0 1 10-4.5M17 12a6 6 0 0 1-10 4.5"/></symbol>
+  <symbol id="support" viewBox="0 0 24 24"><path d="M2 20h20M4 4h16v4H4zM6 20V8m12 12V8M6 14l6-6m6 6-6-6m0 0v12"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
+  <symbol id="printer" viewBox="0 0 24 24"><path d="M3 21V3h18v18M3 8h6m6 0h6M9 6h6v5l-3 3-3-3zM7 18h10M2 21h20"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img width="46" height="46" src="favicon.svg" alt="">AI4LCA</div>
+    <div class="workflow" role="tablist" aria-label="Print analysis">
+      <button role="tab" id="tab-assessment" aria-selected="true" aria-controls="assessment"><svg aria-hidden="true"><use href="#chart"/></svg>Assessment</button>
+      <button role="tab" id="tab-optimization" aria-selected="false" aria-controls="optimization" tabindex="-1"><svg aria-hidden="true"><use href="#tune"/></svg>Optimization</button>
+      <button role="tab" id="tab-about" aria-selected="false" aria-controls="about" tabindex="-1"><svg aria-hidden="true"><use href="#info"/></svg>About</button>
+    </div>
+    <a class="labLink" href="https://mislab.ca/" target="_blank" rel="noopener noreferrer">MIS Lab <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 id="pageHeading">Impact assessment</h1>
+    <div class="actions" id="buildActions">
+      <button id="open" title="Open or drop one closed STL in mm, up to 12 MiB" class="primary"><svg><use href="#upload"/></svg>Load STL</button>
+      <input type="file" id="file" hidden accept=".stl,model/stl">
+      <div class="export">
+        <button id="export" aria-controls="options" aria-expanded="false" disabled><svg><use href="#download"/></svg>Export<svg class="small"><use href="#chev"/></svg></button>
+        <div id="options" hidden>
+          <button id="csv">Current estimate · CSV</button>
+          <button id="json">Detailed report · JSON</button>
+          <button id="lciaCsv">Impact categories · CSV</button>
+          <button id="print">Print or save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="uploadNotice" hidden>AI4LCA sends your STL to the server over HTTPS and removes the temporary file after processing.</p>
+  <div id="serviceStatus" role="status" hidden>
+    <span>Online assessment and optimization are unavailable. You can still explore the method and research below.</span>
+    <button id="retryConnection" type="button">Try again</button>
+  </div>
+  <div role="alert" id="error" hidden></div>
+  <div role="tabpanel" id="assessment" aria-labelledby="tab-assessment">
+  <div class="workspace">
+    <div class="inputs">
+      <section class="panel part" aria-label="3D part preview">
+        <div class="filebar">
+          <svg><use href="#cube"/></svg><strong id="filename">Loading model…</strong>
+          <span id="sample-tag" class="tag" hidden>Example</span>
+          <div class="spacer"></div>
+          <label class="chooser">Examples<svg class="small"><use href="#chev"/></svg><select id="samples" aria-label="Load an example part"></select></label>
+        </div>
+        <div class="stage">
+          <canvas id="view" aria-label="Part preview. Drag or use arrow keys to orbit. Scroll to zoom." tabindex="0"></canvas>
+          <div class="hint"><svg><use href="#spin"/></svg>Drag to orbit</div>
+          <div class="zoom">
+            <button data-zoom="1.22" aria-label="Zoom in" title="Zoom in">+</button>
+            <button data-zoom="0.82" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="reset" aria-label="Reset camera" title="Reset camera"><svg><use href="#icon-reset"/></svg></button>
+          </div>
+          <div id="busy" role="status">Starting…</div>
+        </div>
+        <dl class="dimensions">
+          <div><dt>Size · X × Y × Z</dt><dd id="size">—</dd></div>
+          <div><dt>Solid volume</dt><dd id="volume">—</dd></div>
+          <div><dt>Surface area</dt><dd id="area">—</dd></div>
+        </dl>
+      </section>
+      <section class="panel settings">
+        <div class="sectionTitle"><h2>Print settings</h2><span id="autosave">Edit any value below</span></div>
+        <div class="choices">
+          <fieldset><legend>Material</legend>
+            <div class="switch" id="material">
+              <button value="PLA" aria-pressed="true">PLA</button><button value="ABS" aria-pressed="false">ABS</button><button value="PETG" aria-pressed="false">PETG</button>
+            </div>
+          </fieldset>
+          <label>Orientation<select id="pose"><option value="as_is">As supplied</option><option value="side">Side · +90° X</option><option value="tilt">Tilt · +45° Y</option></select></label>
+        </div>
+        <form id="editRecipe">
+          <label class="recipeLabel">Print recipe<select id="recipe" disabled></select></label>
+          <fieldset class="params" id="params" disabled>
+            <label>Layer height <span>mm</span><input type="number" id="layer_mm" required step="any" inputmode="decimal"><small></small></label>
+            <label>Infill <span>%</span><input type="number" id="infill_pct" required step="any" inputmode="decimal"><small></small></label>
+            <label>Speed <span>mm/s</span><input type="number" id="speed_mm_s" required step="any" inputmode="decimal"><small></small></label>
+            <label>Walls <span>count</span><input type="number" id="wall_count" required step="1" inputmode="numeric"><small></small></label>
+          </fieldset>
+          <div id="pending" hidden>
+            <span>Results still show the applied recipe.</span>
+            <button type="button" id="undo" class="quiet">Cancel</button>
+            <button type="submit" id="apply" class="primary">Update estimate</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel" id="printerConfig" aria-labelledby="printerHeading">
+        <div class="sectionTitle">
+          <h2 id="printerHeading"><svg aria-hidden="true"><use href="#printer"/></svg>Printer configuration</h2>
+          <span class="tag">Read-only</span>
+        </div>
+        <dl>
+          <div><dt>Manufacturing technology</dt><dd>FFF / FDM</dd></div>
+          <div><dt>Printer</dt><dd>Prusa i3 MK3</dd></div>
+          <div><dt>Nozzle diameter</dt><dd>0.4 mm</dd></div>
+          <div><dt>Filament diameter</dt><dd>1.75 mm</dd></div>
+          <div><dt>Parts per build</dt><dd>1</dd></div>
+          <div><dt>Functional unit</dt><dd>One successfully printed part</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="outputs">
+      <section class="result">
+        <div class="sectionTitle"><h2>Climate change</h2>
+          <div class="switch" id="region" role="group" aria-label="Printing location"><button value="ON" aria-pressed="true">Ontario</button><button value="QC" aria-pressed="false">Québec</button></div>
+        </div>
+        <div class="total" aria-live="polite"><strong id="total">—</strong> <span>g CO₂e</span></div>
+        <div id="summary"></div>
+        <div class="bar"><div id="share"></div></div>
+        <div class="component"><i></i><span>Filament</span><small id="materialPct"></small><b id="materialCo2"></b></div>
+        <div class="component"><i></i><span>Printing electricity</span><small id="electricPct"></small><b id="electricCo2"></b></div>
+        <div class="second"><span id="secondLabel"></span><strong id="secondValue"></strong></div>
+      </section>
+      <aside id="warning" hidden><svg><use href="#info"/></svg><div><strong>Review before printing</strong><p id="warningText"></p></div></aside>
+      <div class="switch" id="views" role="group" aria-label="Analysis view">
+        <button value="inventory" aria-pressed="true" aria-controls="inventory">Inventory</button>
+        <button value="impacts" aria-pressed="false" aria-controls="impacts">LCIA <span>categories</span></button>
+      </div>
+      <section class="panel inventory" id="inventory">
+        <div class="sectionTitle"><h2>Estimated inventory</h2><span class="tag">Per print</span></div>
+        <dl class="metrics">
+          <div><dt><svg><use href="#cube"/></svg>Part mass</dt><dd id="partMass">—</dd></div>
+          <div><dt><svg><use href="#support"/></svg>Support mass</dt><dd id="supportMass">—</dd></div>
+          <div><dt><svg><use href="#clock"/></svg>Print time</dt><dd id="time">—</dd></div>
+          <div><dt><svg><use href="#bolt"/></svg>Electricity</dt><dd id="power">—</dd></div>
+        </dl>
+        <div class="filament"><svg><use href="#spool"/></svg>Total filament<strong id="totalMass">—</strong></div>
+      </section>
+      <section class="panel analysis" id="impacts" hidden>
+        <div class="sectionTitle"><h2>Impact categories</h2><span class="tag">TRACI 2.2</span></div>
+        <p id="coverage"></p>
+        <div class="tableWrap">
+          <table class="impactTable" aria-label="TRACI results per print">
+            <thead><tr><th>Category and unit</th><th>Resin</th><th>Printing</th><th>Sum</th></tr></thead>
+            <tbody id="categories"></tbody>
+          </table>
+        </div>
+        <p id="lciaSource"></p>
+        <p>Pathway A above covers spooled filament and print motion. These nine indicators use a separate boundary. Do not add categories or compare their magnitudes.</p>
+        <button id="impactExport">Export LCIA <svg><use href="#download"/></svg></button>
+      </section>
+      <details class="panel factors" id="factors">
+        <summary>Calculation inputs<svg><use href="#chev"/></svg></summary>
+        <dl id="factorValues"></dl>
+      </details>
+    </div>
+  </div>
+  </div>
+  <div role="tabpanel" id="optimization" aria-labelledby="tab-optimization" hidden>
+    <div class="searchLayout">
+      <div class="baseline">
+        <section class="panel" id="currentBuild" aria-labelledby="currentTitle">
+          <div class="sectionTitle">
+            <h2 id="currentTitle">Current build</h2>
+            <button id="editBuild">Edit settings</button>
+          </div>
+          <div class="buildName"><svg aria-hidden="true"><use href="#cube"/></svg><strong id="baselineFile"></strong></div>
+          <p id="baselineContext"></p>
+          <dl class="baselineParams">
+            <div><dt>Layer height</dt><dd id="baselineLayer"></dd></div>
+            <div><dt>Infill</dt><dd id="baselineFill"></dd></div>
+            <div><dt>Speed</dt><dd id="baselineSpeed"></dd></div>
+            <div><dt>Walls</dt><dd id="baselineWalls"></dd></div>
+          </dl>
+          <dl class="baselineMetrics">
+            <div><dt>Climate change</dt><dd id="baselineClimate"></dd></div>
+            <div><dt>Print time</dt><dd id="baselineTime"></dd></div>
+            <div><dt>Filament</dt><dd id="baselineMass"></dd></div>
+          </dl>
+        </section>
+        <aside id="baselineWarning" hidden><svg aria-hidden="true"><use href="#info"/></svg><p id="baselineNote"></p></aside>
+      </div>
+      <section class="panel analysis" id="optimize">
+        <div class="sectionTitle"><h2>Search settings</h2><span class="tag" id="fixed"></span></div>
+        <p>Compare recipes for the same part, material, orientation and printing location.</p>
+        <form id="search">
+          <label>Objective<select id="objective">
+            <option value="carbon">Lowest climate impact</option>
+            <option value="time">Shortest print time</option>
+            <option value="filament">Least filament</option>
+            <option value="balanced">Balance climate, time, mass and layer height</option>
+            <optgroup id="otherGoals" label="Minimize a TRACI 2.2 impact"></optgroup>
+          </select></label>
+          <p class="subtle" id="goalHelp"></p>
+          <details id="constraints">
+            <summary>Recipe limits <span id="limitCount"></span></summary>
+            <div id="ranges"></div>
+            <div class="caps">
+              <label>Max. time (min)<input id="max_time_min" type="number" min="0.000001" step="any" placeholder="No limit"></label>
+              <label>Max. filament (g)<input id="max_filament_g" type="number" min="0.000001" step="any" placeholder="No limit"></label>
+            </div>
+            <button class="quiet" id="clearLimits" type="button">Reset limits</button>
+          </details>
+          <button type="submit" class="primary" id="runSearch"><svg><use href="#tune"/></svg>Find recipes</button>
+          <p role="status" id="searchStatus"></p>
+        </form>
+        <p>Set minimum infill and wall count for your application. The model cannot verify strength, surface finish or printability.</p>
+      </section>
+    </div>
+  <section id="shortlist" class="panel analysis" hidden aria-label="Optimization results">
+    <div class="sectionTitle">
+      <h2 id="bestTitle" tabindex="-1">Recipe comparison</h2>
+      <div class="actions"><button id="saveSearch">Save search · JSON</button><button id="saveRanks">Compare · CSV</button></div>
+    </div>
+    <p id="comparison"></p>
+    <div class="tableWrap">
+      <table id="rankTable">
+        <thead id="rankHead"></thead>
+        <tbody id="ranks"></tbody>
+      </table>
+    </div>
+    <p id="rankNote"></p>
+  </section>
+  </div>
+  <section role="tabpanel" id="about" aria-labelledby="tab-about" hidden>
+    <div class="aboutColumn">
+      <section class="panel aboutIntro">
+        <div class="sectionTitle">
+          <a class="labName" href="https://mislab.ca/" target="_blank" rel="noopener noreferrer">MIS Lab @ University of Guelph <svg class="small" aria-hidden="true"><use href="#external"/></svg></a>
+          <span class="tag" id="aboutVersion"></span>
+        </div>
+        <h2>Life cycle assessment for plastic 3D printing</h2>
+        <p>AI4LCA uses an STL file and a print recipe to estimate filament use, print time, electricity and environmental impacts. Compare recipes before slicing a part.</p>
+        <dl class="pilotStats" aria-label="Cura pilot dataset">
+          <div><dt>Simulated builds</dt><dd>2,160</dd></div>
+          <div><dt>Part designs</dt><dd>24</dd></div>
+          <div><dt>Print recipes</dt><dd>10</dd></div>
+        </dl>
+      </section>
+      <details class="panel" id="method">
+        <summary><svg aria-hidden="true"><use href="#book"/></svg>Method<svg aria-hidden="true"><use href="#chev"/></svg></summary>
+        <div id="methodBody">
+          <h3>Part and orientation</h3>
+          <p>Load one closed STL in millimetres, up to 12 MiB. Each orientation rotates the original part. Choose <b>As supplied</b> for an already oriented mesh. Moving the camera only changes the view.</p>
+          <h3>From geometry to carbon</h3>
+          <p>The neural network adjusts geometric estimates of part volume, support volume and motion time. It learned from CuraEngine 4.8 simulations of a Prusa i3 MK3 with 1.75 mm filament. Ten recipes vary layer height, infill, speed and wall count.</p>
+          <p>Pathway A multiplies the total mass, including supports, by the spooled filament factor. Printing emissions equal motion time multiplied by average power and the regional grid intensity.</p>
+          <div id="assumptions"></div>
+          <p>The 2024 ECCC Fuel LCA Model grid factors are 94.887 g CO₂e/kWh for Ontario and 18.882 for Québec. Both locations use the same filament supply.</p>
+          <h3>Life cycle impact assessment</h3>
+          <p>For each TRACI 2.2 category, the app combines two openLCA results from the Federal LCA Commons. It multiplies resin impact per kg by the mass of the part and supports, then adds generation impact per kWh multiplied by print electricity. Missing PETG resin results stay blank in CSV exports.</p>
+          <p id="methodLimits"></p>
+          <h3>Optimization and uncertainty</h3>
+          <p>The default search checks 1,701 recipes in steps of 0.02 mm for layers, 10 percentage points for infill, 2.5 mm/s for speed and one wall. It includes the limits you enter and the current recipe when it falls within those limits. Only the ten presets appeared in training.</p>
+          <p>Each shortlisted recipe is Pareto efficient. Among feasible recipes, improving one criterion would worsen another. The criteria are carbon, time, filament and layer height, plus the selected TRACI indicator when applicable. The balanced option scales each of the first four criteria to its feasible range and minimizes the distance to their best values. Layer height serves as a proxy for resolution.</p>
+          <p>Estimates exclude printer manufacture, delivery, preheating, purge, standby, reprints, finishing and disposal. Check printability, small supports and energy use independently.</p>
+          <p id="model-id"></p>
+        </div>
+      </details>
+      <section class="panel">
+        <h2>Using the estimates</h2>
+        <p>The model covers PLA, ABS and PETG on a Prusa i3 MK3. Each result represents one successful print, including supports. Check custom recipes in Cura and verify part strength before printing.</p>
+        <p>Climate estimates cover all three materials. The nine additional TRACI indicators cover resin and printing electricity for PLA and ABS. For PETG, only the electricity contribution is available.</p>
+      </section>
+      <section class="panel">
+        <h2 id="processingTitle">File processing and privacy</h2>
+        <p id="processingNote"></p>
+        <p id="usageNotice" hidden></p>
+      </section>
+    </div>
+    <section class="panel credits">
+      <h2>Research and citations</h2>
+      <p>Please cite the relevant research when using AI4LCA.</p>
+      <ol class="references">
+        <li>
+          <cite><a href="https://doi.org/10.1007/s00170-026-17493-z" target="_blank" rel="noopener noreferrer">A hybrid machine learning–genetic algorithm approach to multi-criteria sustainable optimization of additive manufacturing</a></cite>
+          <div>A. Z. Naser, F. Defersha, X. Xu &amp; S. Yang (2026).</div>
+          <div><em>The International Journal of Advanced Manufacturing Technology</em>, 143, 1389–1408.</div>
+        </li>
+        <li>
+          <cite><a href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer">Automating life cycle assessment for additive manufacturing with machine learning: Framework design, dataset buildup, and a case study</a></cite>
+          <div>A. Z. Naser, F. Defersha, X. Xu &amp; S. Yang (2023).</div>
+          <div><em>Journal of Manufacturing Systems</em>, 71, 504–526.</div>
+        </li>
+        <li>
+          <cite><a href="https://hdl.handle.net/10214/28021" target="_blank" rel="noopener noreferrer">Data-Driven Sustainability Assessment and Optimization for Additive Manufacturing</a></cite>
+          <div>A. Naser (2023). PhD dissertation, University of Guelph.</div>
+        </li>
+      </ol>
+      <h3>Software and data</h3>
+      <ul>
+        <li><strong>CuraEngine 4.8</strong> simulated the pilot builds. The model estimates material use and time from these simulations.</li>
+        <li><strong>Pathway A</strong> uses Prusament filament benchmarks, an ABS proxy and grid factors from the <a href="https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model.html" target="_blank" rel="noopener noreferrer">ECCC Fuel LCA Model</a>.</li>
+        <li><strong>openLCA 2.7.1</strong> supplied precomputed <a href="https://www.epa.gov/chemical-research/tool-reduction-and-assessment-chemicals-and-other-environmental-impacts-traci" target="_blank" rel="noopener noreferrer">TRACI 2.2</a> results using Federal LCA Commons data, including USLCI and NETL ElectricityLCI.</li>
+      </ul>
+      <p class="dataCredit">Data credits include DOE/NREL/Alliance and the original providers. The package includes the USLCI notice. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada/" target="_blank" rel="noopener noreferrer">Open Government Licence – Canada</a>.</p>
+      <p class="contact">Questions or feedback? <a href="https://mislab.ca/#contact" target="_blank" rel="noopener noreferrer">Contact MIS Lab <svg class="small" aria-hidden="true"><use href="#external"/></svg></a></p>
+    </section>
+  </section>
+  <footer>
+    <span id="copyright">© 2026 <a href="https://mislab.ca/" target="_blank" rel="noopener noreferrer">MIS Lab</a> · University of Guelph</span>
+  </footer>
+  <p id="printnote"></p>
+  <section id="printImpacts"></section>
+</main>
+<div id="drop" hidden>Drop one STL to assess it<span id="dropNotice" hidden></span></div>
+</body>
+</html>
