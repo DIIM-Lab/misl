@@ -103,7 +103,7 @@ function render(){
 }
 async function request(path,options={}){
   let response;
-  const route = publicPage && path!=="usage" ? "lca/"+path : path;
+  const route = publicPage ? "lca/"+path : path;
   try { response = await fetch(apiRoot+route,{...options,redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"}); }
   catch {throw Error(cfg?.hosted===false ? "The local service is unavailable. Relaunch AI4LCA and reopen its local address." :
     "AI4LCA is unavailable. Check your connection and try again.");}
@@ -117,10 +117,9 @@ async function request(path,options={}){
 }
 
 // Keep the original filename out of hosted URLs and add it back to browser reports.
-async function requestReport(endpoint,part,settings,source){
+async function requestReport(endpoint,part,settings){
   const query=new URLSearchParams({...settings,filename:cfg.hosted?"part.stl":part.name});
   const headers={"Content-Type":"application/octet-stream"};
-  if(source) headers["X-AI4LCA-Source"]=source;
   const resp=await request(endpoint+"?"+query,{method:"POST",headers,body:part.data});
   const report=await resp.json();
   if(cfg.hosted){
@@ -149,8 +148,7 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
       next={name:source.filename, data:await res.arrayBuffer(), example:true};
     }
     const custom=id==="custom" ? (settings ?? valuesOf(selected)) : null;
-    const origin=initial ? "initial" : source instanceof File ? "upload" : null;
-    const report=await requestReport("predict",next,{pose,material,recipe:id,...custom},origin);
+    const report=await requestReport("predict",next,{pose,material,recipe:id,...custom});
     if(report.model_sha256!==cfg.model_sha256 || report.version!==cfg.version)
       throw Error("Model changed. Refresh the page.");
     const row=report.rows?.[0];
@@ -187,12 +185,6 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
 function nextMessage(source,pose){
   return source===file && result?.pose===pose ? "Updating estimate…" : "Evaluating geometry…";
 }
-function recordAction(event){
-  if(!cfg.usage_enabled) return;
-  // Reporting a click is optional. It must never interrupt the report itself.
-  const headers=publicPage ? {"X-MISL-Tool":"ai4lca","X-MISL-Event":event} : {"X-AI4LCA-Event":event};
-  request("usage",{method:"POST",headers,keepalive:true}).catch(()=>{});
-}
 function setupPrivacy(){
   if(cfg.hosted){
     const notice=el("uploadNotice").textContent;
@@ -201,13 +193,12 @@ function setupPrivacy(){
     el("open").setAttribute("aria-describedby","uploadNotice");
     set("dropNotice",notice);
     set("processingNote",notice+" Your browser uses the original filename for reports you choose to save. Only upload files you have permission to share.");
-    set("usageNotice","MIS Lab records anonymous daily counts for each tool. These counts exclude filenames, print settings and visitor identifiers.");
+    set("usageNotice","Downloads require registration and acceptance of the research terms. MIS Lab records the requested formats. Follow-up is optional.");
   }else{
     set("processingTitle","Local processing");
     set("processingNote","Your STL stays on this computer. AI4LCA removes temporary mesh files after processing.");
-    set("usageNotice","AI4LCA saves daily usage counts here without filenames, print settings or visitor identifiers.");
   }
-  el("usageNotice").hidden=!cfg.usage_enabled;
+  el("usageNotice").hidden=!publicPage;
 }
 function download(name,mime,data){
     const a=document.createElement("a");
@@ -217,12 +208,19 @@ function download(name,mime,data){
     a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-function exportFile(kind){
+async function exportFile(kind){
   if(loading || dirty || !selected) return;
+  if(publicPage){
+    const format=kind==="print" ? "pdf" : ["json","saveSearch"].includes(kind) ? "json" : "csv";
+    if(!window.MISLDownloads){
+      showError("Download registration is unavailable. Reload the page to try again.");
+      return;
+    }
+    if(!await window.MISLDownloads.request("ai4lca",format)) return;
+  }
   const stem = file.name.slice(0,-4).replace(/[^a-z0-9._-]+/gi,"_");
   const filename = stem+"_"+result.pose+"_"+polymer+"_"+recipe;
-  if(kind==="print"){ recordAction("prints"); window.print(); return; }
-  recordAction("exports");
+  if(kind==="print"){ window.print(); return; }
   if(kind==="json"){
     const report={...result,display_region:region};
     download(filename+".json","application/json",JSON.stringify(report,null,2));
@@ -321,7 +319,7 @@ function showPublicAbout(connecting=false){
 async function configuration(){
   if(!publicPage) return (await request("config")).json();
   // A sleeping host can return a network error, a gateway error or an HTML
-  // wake-up page. Only retry this read, never an estimate, upload or usage event.
+  // wake-up page. Only retry this read, never an estimate or upload.
   const deadline=Date.now()+90000;
   for(let delay=2000; Date.now()<deadline; delay=Math.min(delay*2,10000)){
     const controller=new AbortController();
@@ -346,7 +344,6 @@ async function start(){
   try{
     cfg=await configuration();
     cfg.hosted ||= publicPage;
-    if(cfg.hosted) recordAction("page_views");
     setupPrivacy();
     el("samples").add(new Option("Choose an example","",true,true));
     el("samples").options[0].disabled=true;
