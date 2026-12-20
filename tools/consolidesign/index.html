@@ -3,93 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ConsoliDesign demo | MIS Lab | University of Guelph</title>
-  <meta name="description" content="See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.">
-  <meta property="og:image" content="https://mislab.ca/tools/consolidesign/preview.png?v=film1">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://mislab.ca/tools/consolidesign/">
-  <link rel="stylesheet" href="../demo.css?v=film1">
-  <script defer src="../demo.js?v=film1"></script>
+  <title>AMDesign Studio | MIS Lab</title>
+  <link rel="canonical" href="https://mislab.ca/tools/amdesign-studio/">
+  <script>location.replace('../amdesign-studio/' + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0;url=../amdesign-studio/">
 </head>
-<body class="roller">
-  <header>
-    <div class="wrap mast">
-      <span class="brand"><img width="42" height="42" alt="" src="icon.svg">ConsoliDesign</span>
-      <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
-      <a class="request" href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>Request access
-      </a>
-    </div>
-  </header>
-  <main class="wrap">
-    <h1>A conveyor roller in five parts</h1>
-    <p class="intro">See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.</p>
-    <div class="workspace">
-      <figure>
-        <div class="player">
-          <video controls playsinline muted preload="metadata" width="1440" height="900"
-                 poster="preview.png?v=film1" aria-label="ConsoliDesign software demonstration" aria-describedby="demoNote">
-            <source src="walkthrough.mp4" type="video/mp4">
-            <track kind="captions" src="captions.vtt" srclang="en" label="English">
-            <a href="walkthrough.mp4">Open the video</a>
-          </video>
-          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:23</span></button>
-        </div>
-        <figcaption>
-          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 23 s</span>
-          <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
-          <a href="preview.png?v=film1" class="fallback">Full-size example</a>
-        </figcaption>
-        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
-      </figure>
-      <div class="guide">
-        <nav aria-label="Video chapters">
-          <h2>Chapters</h2>
-          <ol>
-            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
-              <span class="time">0:00</span>
-              <span><strong>Inspect nine parts</strong><span class="explain">Rotate the original roller to see the frame, tube, hubs, bearings and shaft.</span></span>
-            </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=5" data-start="5">
-              <span class="time">0:05</span>
-              <span><strong>Find connections</strong><span class="explain">The interaction graph maps ten connections and identifies two groups that could be combined.</span></span>
-            </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=10" data-start="10">
-              <span class="time">0:10</span>
-              <span><strong>Separate the proposed parts</strong><span class="explain">The base and supports form one frame. The hubs and tube form one roller. Three parts stay separate.</span></span>
-            </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=18" data-start="18">
-              <span class="time">0:18</span>
-              <span><strong>Look inside</strong><span class="explain">Move the section plane through the roller to see how the shaft passes through the two bearings.</span></span>
-            </a></li>
-          </ol>
-        </nav>
-        <p id="demoNote">Recorded in AMDesign Studio, the current development interface for ConsoliDesign. This teaching example still needs an assembly access review.</p>
-      </div>
-    </div>
-    <aside>
-      <div>
-        <h2>Interested in ConsoliDesign?</h2>
-        <p>Describe your assembly and the redesign question you want to explore. Please leave out confidential CAD files.</p>
-      </div>
-      <a href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> syang19@uoguelph.ca</a>
-    </aside>
-  </main>
-  <dialog aria-labelledby="frameTitle">
-    <div class="dialog-head">
-      <h2 id="frameTitle">Inspect frame</h2>
-      <button class="zoom" type="button" aria-pressed="false">Actual size</button>
-      <button class="close" type="button" aria-label="Close frame" autofocus><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-    </div>
-    <div class="frame" tabindex="0" aria-label="Captured software view">
-      <canvas width="1440" height="900" role="img" aria-label="ConsoliDesign video frame"></canvas>
-    </div>
-  </dialog>
-  <footer>
-    <div class="wrap">
-      <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>
-      <a href="../">Research tools <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
-    </div>
-  </footer>
+<body>
+  <a href="../amdesign-studio/">Open AMDesign Studio</a>
 </body>
 </html>
