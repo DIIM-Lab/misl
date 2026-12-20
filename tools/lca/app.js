@@ -189,7 +189,7 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
       throw error;
     }
     // Leave readers on About when the first example finishes in the background.
-    if(next!==file && (!initial || el("about").hidden)) switchTab("assessment");
+    if(next!==file && !initial) switchTab("assessment");
     file=next;
     result=report;
     selected=row;
@@ -215,8 +215,7 @@ function setupRequestForm(){
   const email=el("requestEmail"), recipient=el("requestRecipient"), subject="AI4LCA Professional request";
   const fullName=el("requestName"), role=el("requestRole"), purpose=el("requestPurpose");
   const demo=el("requestDemo"), batch=el("requestBatch");
-  const send=el("sendRequest"), copy=el("copyRequest");
-  const result=el("requestResult"), manual=el("requestText");
+  const send=el("sendRequest"), result=el("requestResult");
   function status(text,showAddress=false,error=false){
     set("requestStatus",text);
     recipient.hidden=!showAddress;
@@ -235,8 +234,7 @@ function setupRequestForm(){
   }
   validate();
   form.oninput=()=>{
-    result.hidden=manual.hidden=true;
-    manual.value="";
+    result.hidden=true;
     validate();
   };
   form.onsubmit=async event=>{
@@ -251,31 +249,13 @@ function setupRequestForm(){
     if(role.value) details.role=role.value;
     if(batch.checked) details.parts=String(parts.valueAsNumber);
     if(goal.value.trim()) details.goal=goal.value.trim();
-    manual.hidden=true;
-    if(event.submitter===copy){
-      const labels={requestType:"Request",name:"Full name",email:"Email",organization:"Organization",
-        role:"Role",purpose:"Purpose",parts:"Approximate number of parts",goal:"Project details"};
-      const message=["Subject: "+subject,"","Hello MIS Lab,","",
-        ...Object.entries(details).map(([key,value])=>labels[key]+": "+value.replace(/\r?\n/g,"\r\n"))].join("\r\n");
-      try{
-        await navigator.clipboard.writeText(message);
-        status("Request copied. Paste it into an email to",true);
-      }catch{
-        status("Copy the text below and email it to",true);
-        manual.value=message;
-        manual.hidden=false;
-        manual.focus();
-        manual.select();
-      }
-      return;
-    }
     if(el("requestWebsite").value){
-      status("Request not sent. Copy the request and email it to",true,true);
+      status("Request not sent. Please contact",true,true);
       return;
     }
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),20000);
-    const controls=[demo,batch,fullName,email,org,role,purpose,parts,goal,send,copy];
+    const controls=[demo,batch,fullName,email,org,role,purpose,parts,goal,send];
     for(const control of controls) control.disabled=true;
     set("sendLabel","Submitting…");
     status("Submitting your request…");
@@ -291,44 +271,36 @@ function setupRequestForm(){
       form.reset();
       status("Request submitted. MIS Lab will use your email address to follow up.");
     }catch{
-      status("We couldn’t confirm submission. Try again or copy the request and email it to",true,true);
+      status("We couldn’t confirm submission. Try again or contact",true,true);
     }finally{
       clearTimeout(timer);
       for(const control of controls) control.disabled=false;
       validate();
       set("sendLabel","Submit request");
-      if(!el("about").hidden) result.scrollIntoView({block:"nearest"});
+      if(!el("professional").hidden) result.scrollIntoView({block:"nearest"});
     }
   };
 }
-function setupProfessional(){
-  const card=el("professional");
-  card.hidden=false;
-  setupRequestForm();
-  let previousTab="assessment";
-  function followLink(event){
-    if(location.hash==="#professional"){
-      previousTab=el("optimization").hidden ? "assessment" : "optimization";
-      switchTab("about");
-      card.focus({preventScroll:true});
-      card.scrollIntoView({block:"start"});
-    }else if(event && new URL(event.oldURL).hash==="#professional"){
-      switchTab(previousTab);
-    }
-  }
-  window.addEventListener("hashchange",followLink);
-  followLink();
-}
 function setupPrivacy(){
   if(publicPage){
-    setupProfessional();
+    el("tab-professional").hidden=false;
+    setupRequestForm();
     const notice=el("localNote").textContent;
-    el("uploadNotice").hidden=!el("about").hidden;
+    el("uploadNotice").hidden=false;
+    el("localNote").hidden=false;
+    const toggle=el("printerToggle"), specs=el("printerSpecs");
+    toggle.hidden=false;
+    specs.hidden=true;
+    toggle.onclick=()=>{
+      specs.hidden=!specs.hidden;
+      toggle.setAttribute("aria-expanded",String(!specs.hidden));
+    };
     el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","localNote");
     set("dropNotice",notice);
     set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required. If you submit a Professional request, FormSubmit forwards your contact and project details to MIS Lab and retains the submission for 30 days.");
   }else{
+    el("tab-professional").remove();
     set("methodEstimate","The research edition uses advanced AI models to refine estimates of part volume, support volume and motion time.");
     el("communityValidation").hidden=true;
     el("dataLicence").hidden=true;
@@ -422,15 +394,15 @@ for(const b of el("region").children) b.onclick=()=>{region=b.value;render();};
 for(const b of document.querySelectorAll("[data-zoom]")) b.onclick=()=>viewer.zoom(+b.dataset.zoom);
 el("reset").onclick=()=>viewer.reset();
 document.addEventListener("dragover",e=>{
-  if(!el("about").hidden && !e.dataTransfer.types.includes("Files")) return;
+  if(el("buildActions").hidden && !e.dataTransfer.types.includes("Files")) return;
   e.preventDefault();
-  if(el("about").hidden && cfg && !loading && !dirty && e.dataTransfer.types.includes("Files")) el("drop").hidden=false;
+  if(!el("buildActions").hidden && cfg && !loading && !dirty && e.dataTransfer.types.includes("Files")) el("drop").hidden=false;
 });
 document.addEventListener("dragleave",e=>{if(!e.relatedTarget) el("drop").hidden=true;});
 document.addEventListener("drop",e=>{
-  if(!el("about").hidden && !e.dataTransfer.types.includes("Files")) return;
+  if(el("buildActions").hidden && !e.dataTransfer.types.includes("Files")) return;
   e.preventDefault();el("drop").hidden=true;
-  if(!el("about").hidden || !cfg || loading || dirty) return;
+  if(el("buildActions").hidden || !cfg || loading || dirty) return;
   const files=e.dataTransfer.files;
   if(files.length===1) loadPart(files[0]); else showError("Drop one STL at a time.");
 });
@@ -450,6 +422,7 @@ async function configuration(){
 async function start(){
   lock(true);
   setupPrivacy();
+  setupTabs();
   try{
     cfg=await configuration();
     el("samples").add(new Option("Choose an example","",true,true));
@@ -469,8 +442,9 @@ async function start(){
   }catch(e){
     lock(false);
     if(publicPage){
-      switchTab("about");
+      if(el("professional").hidden) switchTab("about");
       el("tab-about").disabled=false;
+      el("tab-professional").disabled=false;
       el("aboutVersion").hidden=true;
       el("serviceStatus").hidden=false;
       set("serviceMessage",e.message+" Reload to try again.");

@@ -23,19 +23,6 @@ function setupControls(){
     if(!c.screen_only) el("otherGoals").append(new Option(c.label,c.key));
   }
   set("methodLimits",cfg.lcia.limitations);
-  const tabs=Array.from(document.querySelectorAll(".workflow [role=tab]"));
-  tabs.forEach((tab,i)=>{
-    tab.onclick=()=>switchTab(tab.getAttribute("aria-controls"));
-    tab.onkeydown=e=>{
-      const moves={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,
-                   Home:0,End:tabs.length-1};
-      const next=tabs[moves[e.key]];
-      if(!next) return;
-      e.preventDefault();
-      next.focus();
-      next.click();
-    };
-  });
   el("editBuild").onclick=()=>{
     switchTab("assessment");
     const target=dirty ? el("layer_mm") : el("recipe");
@@ -59,22 +46,57 @@ function setupControls(){
   for(const id of ["saveRanks","saveSearch"]) el(id).onclick=()=>exportFile(id);
 }
 
+function setupTabs(){
+  const tabs=Array.from(document.querySelectorAll(".workflow [role=tab]"));
+  let previousTab="assessment";
+  function showProfessional(){
+    if(!el("professional").hidden) return;
+    previousTab=tabs.find(tab=>tab.getAttribute("aria-selected")==="true").getAttribute("aria-controls");
+    switchTab("professional");
+    window.scrollTo(0,0);
+  }
+  if(publicPage){
+    if(location.hash==="#professional") showProfessional();
+    window.addEventListener("hashchange",()=>{
+      if(location.hash==="#professional") showProfessional();
+      else if(!el("professional").hidden) switchTab(previousTab);
+    });
+  }
+  tabs.forEach((tab,i)=>{
+    tab.onclick=()=>{
+      const id=tab.getAttribute("aria-controls");
+      if(id!=="professional") return switchTab(id);
+      // Keep focus on the tab instead of letting fragment navigation move it to the panel.
+      if(location.hash!=="#professional") history.pushState(null,"","#professional");
+      showProfessional();
+    };
+    tab.onkeydown=e=>{
+      const moves={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,
+                   Home:0,End:tabs.length-1};
+      const next=tabs[moves[e.key]];
+      if(!next) return;
+      e.preventDefault();
+      next.focus();
+      next.click();
+    };
+  });
+}
 function setHeading(id){
-  const title={assessment:"Impact assessment",optimization:"Recipe optimization",about:"About AI4LCA"}[id];
+  const title={assessment:"Impact assessment",optimization:"Recipe optimization",professional:"AI4LCA Professional",about:"About AI4LCA"}[id];
   set("pageHeading",title);
-  document.title=id==="about"?title:"AI4LCA · "+title;
+  document.title=id==="about" || id==="professional"?title:"AI4LCA · "+title;
 }
 // Optimization exports the applied assessment. About prints its own credits.
 window.addEventListener("beforeprint",()=>{if(!el("optimization").hidden) setHeading("assessment");});
 window.addEventListener("afterprint",()=>{if(!el("optimization").hidden) setHeading("optimization");});
 
 function switchTab(id){
-  if(id!=="about" && publicPage && location.hash==="#professional")
+  if(id!=="professional" && publicPage && location.hash==="#professional")
     history.replaceState(history.state,"",location.pathname+location.search);
   setHeading(id);
-  if(id!=="about") el("serviceStatus").hidden=true;
-  el("uploadNotice").hidden=id==="about" || !publicPage;
-  el("buildActions").hidden=id==="about";
+  const calculator=id==="assessment" || id==="optimization";
+  el("uploadNotice").hidden=!calculator || !publicPage;
+  el("buildActions").hidden=!calculator;
   for(const tab of document.querySelectorAll(".workflow [role=tab]")){
     const panel=el(tab.getAttribute("aria-controls"));
     const visible=panel.id===id;

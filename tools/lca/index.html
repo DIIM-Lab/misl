@@ -8,11 +8,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=community6">
+  <link rel="stylesheet" href="style.css?v=community7">
   <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
-  <script defer src="analysis.js?v=community2"></script>
-  <script defer src="app.js?v=community6"></script>
+  <script defer src="analysis.js?v=community7"></script>
+  <script defer src="app.js?v=community7"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,6 +31,8 @@
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></symbol>
   <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></symbol>
   <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
+  <symbol id="briefcase" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="14" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a28 28 0 0 0 18 0m-9 0v3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
   <symbol id="printer" viewBox="0 0 24 24"><path d="M3 21V3h18v18M3 8h6m6 0h6M9 6h6v5l-3 3-3-3zM7 18h10M2 21h20"/></symbol>
 </svg>
 <header>
@@ -39,6 +41,7 @@
     <div class="workflow" role="tablist" aria-label="Print analysis">
       <button role="tab" id="tab-assessment" aria-selected="true" aria-controls="assessment"><svg aria-hidden="true"><use href="#chart"/></svg>Assessment</button>
       <button role="tab" id="tab-optimization" aria-selected="false" aria-controls="optimization" tabindex="-1"><svg aria-hidden="true"><use href="#tune"/></svg>Optimization</button>
+      <button role="tab" id="tab-professional" aria-selected="false" aria-controls="professional" tabindex="-1" hidden><svg aria-hidden="true"><use href="#briefcase"/></svg>Professional</button>
       <button role="tab" id="tab-about" aria-selected="false" aria-controls="about" tabindex="-1"><svg aria-hidden="true"><use href="#info"/></svg>About</button>
     </div>
     <a class="labLink" href="https://mislab.ca/" target="_blank" rel="noopener noreferrer">MIS Lab <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -46,8 +49,12 @@
 </header>
 <main class="wrap">
   <div class="heading">
-    <h1 id="pageHeading">Impact assessment</h1>
+    <div class="headingTitle">
+      <h1 id="pageHeading">Impact assessment</h1>
+      <span id="uploadNotice" class="tag" hidden>Community<span> Edition</span></span>
+    </div>
     <div class="actions" id="buildActions">
+      <span id="localNote" hidden><svg aria-hidden="true"><use href="#lock"/></svg>Your STL stays in your browser.</span>
       <button id="open" title="Open or drop one closed STL in mm, up to 12 MiB" class="primary"><svg><use href="#upload"/></svg>Load STL</button>
       <input type="file" id="file" hidden accept=".stl,model/stl">
       <div class="export">
@@ -60,10 +67,6 @@
         </div>
       </div>
     </div>
-  </div>
-  <div id="uploadNotice" hidden>
-    <span id="localNote"><strong>Community Edition</strong> · Your STL and calculations stay in your browser.</span>
-    <a href="#professional">Professional access <span aria-hidden="true">→</span></a>
   </div>
   <div id="serviceStatus" role="status" aria-atomic="true" hidden>
     <span id="serviceMessage"></span>
@@ -123,10 +126,11 @@
       </section>
       <section class="panel" id="printerConfig" aria-labelledby="printerHeading">
         <div class="sectionTitle">
-          <h2 id="printerHeading"><svg aria-hidden="true"><use href="#printer"/></svg>Printer configuration</h2>
+          <h2 id="printerHeading"><svg aria-hidden="true"><use href="#printer"/></svg><span>Printer<span class="printerDetail"> configuration</span></span></h2>
           <span class="tag">Read-only</span>
+          <button type="button" id="printerToggle" aria-controls="printerSpecs" aria-expanded="false" aria-labelledby="printerHeading printerToggle" hidden>Prusa i3 MK3 · 0.4 mm<svg class="small" aria-hidden="true"><use href="#chev"/></svg></button>
         </div>
-        <dl>
+        <dl id="printerSpecs">
           <div><dt>Manufacturing technology</dt><dd>FFF / FDM</dd></div>
           <div><dt>Printer</dt><dd>Prusa i3 MK3</dd></div>
           <div><dt>Nozzle diameter</dt><dd>0.4 mm</dd></div>
@@ -249,6 +253,75 @@
     <p id="rankNote"></p>
   </section>
   </div>
+  <section role="tabpanel" id="professional" aria-labelledby="tab-professional" hidden>
+    <div class="panel proIntro">
+      <h2>Work with MIS Lab</h2>
+      <p>MIS Lab offers demos and batch assessments using advanced AI models.</p>
+      <div class="proOptions">
+        <h3><svg aria-hidden="true"><use href="#cube"/></svg>Demo</h3>
+        <p>See how material and print settings affect the estimated footprint of a part.</p>
+        <h3><svg aria-hidden="true"><use href="#chart"/></svg>Batch assessment</h3>
+        <p>For approved projects, get a combined report with environmental impact estimates for each part.</p>
+      </div>
+      <p class="proFollowUp">MIS Lab will follow up by email. Your STL and results stay on your device.</p>
+    </div>
+    <form id="proRequest" class="panel" aria-labelledby="requestTitle" aria-describedby="requestPrivacy">
+      <fieldset>
+        <legend id="requestTitle">Request type</legend>
+        <div class="requestTypes">
+          <label><input id="requestDemo" type="radio" name="requestType" value="Demo" checked>Demo</label>
+          <label><input id="requestBatch" type="radio" name="requestType" value="Batch assessment">Batch assessment</label>
+        </div>
+      </fieldset>
+      <input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <div class="requestFields">
+        <label>Full name
+          <input id="requestName" type="text" autocomplete="name" required maxlength="100">
+        </label>
+        <label>Email
+          <input id="requestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org">
+        </label>
+        <label>Organization
+          <input id="requestOrg" type="text" autocomplete="organization" required maxlength="100">
+        </label>
+        <label>Role <span>(optional)</span>
+          <select id="requestRole">
+            <option value="">Select a role</option>
+            <option>Student</option>
+            <option>Educator</option>
+            <option>Researcher</option>
+            <option>Designer or engineer</option>
+            <option>Maker</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="requestUse">Purpose
+          <select id="requestPurpose" required>
+            <option value="">Select a purpose</option>
+            <option>Research</option>
+            <option>Teaching or learning</option>
+            <option>Exploring a design</option>
+            <option>3D printing a prototype</option>
+            <option>Evaluating the software</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label id="requestPartsField" hidden>Approx. part count
+          <input id="requestParts" type="number" inputmode="numeric" disabled min="1" step="1" placeholder="e.g. 12">
+        </label>
+      </div>
+      <label>Project details <span id="requestOptional">(optional)</span>
+        <textarea id="requestGoal" rows="2" maxlength="400" aria-describedby="requestHelp" placeholder="What would you like to learn or compare?"></textarea>
+      </label>
+      <div class="requestActions">
+        <p id="requestPrivacy"><span id="requestHelp">Leave out confidential details.</span> <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your request to MIS Lab and keeps it for 30 days.</p>
+        <button id="sendRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg><span id="sendLabel">Submit request</span></button>
+      </div>
+      <div id="requestResult" role="status" aria-live="polite" hidden>
+        <span id="requestStatus"></span> <strong id="requestRecipient" hidden>mislab.yang@gmail.com</strong>
+      </div>
+    </form>
+  </section>
   <section role="tabpanel" id="about" aria-labelledby="tab-about" hidden>
     <div class="aboutColumn">
       <section class="panel aboutIntro">
@@ -263,72 +336,6 @@
           <div><dt>Part designs</dt><dd>24</dd></div>
           <div><dt>Print recipes</dt><dd>10</dd></div>
         </dl>
-      </section>
-      <section class="panel" id="professional" aria-labelledby="professionalTitle" tabindex="-1" hidden>
-        <div class="sectionTitle">
-          <h2 id="professionalTitle">AI4LCA Professional</h2>
-          <span class="tag">By request</span>
-        </div>
-        <p>For approved projects, MIS Lab uses advanced AI models to estimate environmental impacts and provides a combined report with results for each part.</p>
-        <form id="proRequest" aria-labelledby="requestTitle" aria-describedby="requestHelp requestPrivacy">
-          <fieldset>
-            <legend id="requestTitle">What would you like to request?</legend>
-            <div class="requestTypes">
-              <label><input id="requestDemo" type="radio" name="requestType" value="Demo" checked>Demo</label>
-              <label><input id="requestBatch" type="radio" name="requestType" value="Batch assessment">Batch assessment</label>
-            </div>
-          </fieldset>
-          <input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <div class="requestFields">
-            <label>Full name
-              <input id="requestName" type="text" autocomplete="name" required maxlength="100">
-            </label>
-            <label>Email
-              <input id="requestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org">
-            </label>
-            <label>Organization
-              <input id="requestOrg" type="text" autocomplete="organization" required maxlength="100">
-            </label>
-            <label>Role <span>(optional)</span>
-              <select id="requestRole">
-                <option value="">Select a role</option>
-                <option>Student</option>
-                <option>Educator</option>
-                <option>Researcher</option>
-                <option>Designer or engineer</option>
-                <option>Maker</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label class="requestUse">Purpose
-              <select id="requestPurpose" required>
-                <option value="">Select a purpose</option>
-                <option>Research</option>
-                <option>Teaching or learning</option>
-                <option>Exploring a design</option>
-                <option>3D printing a prototype</option>
-                <option>Evaluating the software</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label id="requestPartsField" hidden>Approx. number of parts
-              <input id="requestParts" type="number" inputmode="numeric" disabled min="1" step="1" placeholder="e.g. 12">
-            </label>
-          </div>
-          <label>Project details <span id="requestOptional">(optional)</span>
-            <textarea id="requestGoal" rows="2" maxlength="400" aria-describedby="requestHelp" placeholder="What would you like to learn or compare?"></textarea>
-          </label>
-          <p id="requestHelp">Please leave out confidential details. Your STL and results stay on your device.</p>
-          <p id="requestPrivacy"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your request to MIS Lab and keeps it for 30 days.</p>
-          <div class="requestActions">
-            <button id="sendRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg><span id="sendLabel">Submit request</span></button>
-            <button id="copyRequest" type="submit">Copy request</button>
-          </div>
-          <div id="requestResult" role="status" aria-live="polite" hidden>
-            <span id="requestStatus"></span> <strong id="requestRecipient" hidden>mislab.yang@gmail.com</strong>
-          </div>
-          <textarea id="requestText" aria-label="Request to copy into your email" rows="6" readonly hidden></textarea>
-        </form>
       </section>
       <details class="panel" id="method">
         <summary><svg aria-hidden="true"><use href="#book"/></svg>Method<svg aria-hidden="true"><use href="#chev"/></svg></summary>

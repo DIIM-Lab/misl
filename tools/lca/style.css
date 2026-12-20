@@ -22,7 +22,8 @@ header{border-bottom:1px solid var(--edge)}
 .quiet{border:none;background:transparent;padding:0 5px;min-height:34px;font-size:13px}
 .quiet:hover{color:var(--teal);background:white}
 .heading,.sectionTitle,.second,.factors summary{justify-content:space-between}
-.heading{gap:18px;margin:32px 0 25px}
+.heading{gap:18px;margin:22px 0 18px}
+.headingTitle{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 h1{font-size:clamp(28px,3.25vw,40px);letter-spacing:-.04em;line-height:1.18;font-weight:680;color:#152938}
 .heading .actions{flex-shrink:0}
 .workflow{display:flex;align-self:stretch;gap:16px;margin-left:24px}
@@ -40,16 +41,16 @@ h1{font-size:clamp(28px,3.25vw,40px);letter-spacing:-.04em;line-height:1.18;font
 #options button:hover{background:#e9f7f4;color:var(--teal)}
 .workspace,.searchLayout{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:start}
 .searchLayout{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}
-.inputs,.outputs{display:grid;gap:18px;min-width:0}
+.inputs,.outputs{display:grid;gap:14px;min-width:0}
 .panel,.result,aside{border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:var(--radius);min-width:0}
 .part{overflow:hidden}
-.filebar{height:52px;gap:10px;padding:0 21px;min-width:0}
+.filebar{height:46px;gap:10px;padding:0 21px;min-width:0}
 .filebar>svg,.metrics svg,.filament svg{color:var(--teal)}
 #filename{font-weight:600;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0}
 .chooser{position:relative;font-size:13px;gap:5px;color:var(--teal);cursor:pointer}
 .chooser select{position:absolute;inset:0;height:100%;margin:0;opacity:0}
 .tag{font-size:11px;font-weight:600;white-space:nowrap;line-height:1.25;color:#466168;background:#edf3f4;border-radius:5px;padding:4px 8px}
-.stage{position:relative;background:#f3f7f7;border-block:1px solid #e5ecee;height:clamp(258px,34vh,380px)}
+.stage{position:relative;background:#f3f7f7;border-block:1px solid #e5ecee;height:clamp(226px,29vh,320px)}
 canvas{display:block;width:100%;height:100%}
 .zoom{position:absolute;bottom:16px;right:16px;display:grid;background:#fff;border:1px solid #d5dfe0;border-radius:9px;overflow:hidden;box-shadow:0 3px 10px #1026270a}
 .zoom button{border:0;border-radius:0;font-size:19px;font-weight:400;width:34px;min-height:33px;padding:0}
@@ -62,13 +63,10 @@ canvas{display:block;width:100%;height:100%}
 #busy::before{content:"";width:25px;height:25px;border-radius:50%;border:3px solid #b2d6ce;border-top-color:var(--teal);animation:rotate .8s linear infinite}
 @keyframes rotate{to{transform:rotate(360deg)}}
 #drop{position:fixed;font-size:22px;z-index:12;border:3px dashed var(--teal);pointer-events:none}
-#uploadNotice,#dropNotice{font-size:13px;line-height:1.5;color:var(--muted)}
-#uploadNotice{margin:-8px 0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;text-wrap:pretty}
-#localNote strong,#professional .tag{color:var(--teal)}
-#uploadNotice a{display:inline-flex;gap:7px;align-items:center;color:var(--teal);font-weight:650;text-decoration:none}
-#uploadNotice a{min-height:26px}
-#uploadNotice a:hover{text-decoration:underline;text-underline-offset:4px}
-#uploadNotice a span{font-size:17px}
+#localNote,#dropNotice{font-size:13px;line-height:1.5;color:var(--muted)}
+#localNote{display:flex;align-items:center;gap:5px;margin-right:5px}
+#localNote svg{width:16px;height:16px;color:var(--teal)}
+#uploadNotice{font-size:12px;color:var(--teal);background:#dff2ed;padding:5px 9px}
 #serviceStatus{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;margin-bottom:18px;border:1px solid #badbd5;border-radius:12px;background:#ebf7f4;line-height:1.5}
 #serviceStatus span{flex:1 1 32em}
 #serviceStatus button{color:var(--teal);border-color:#a5c7c1}
@@ -84,6 +82,10 @@ dd{font-size:14px;font-weight:600;margin-top:4px}
 #printerHeading svg{color:var(--teal);width:20px;height:20px}
 #printerConfig dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:17px}
 #printerConfig dd{font-weight:550}
+#printerToggle{border:0;min-height:38px;padding:0 5px;color:var(--teal);font-size:13px}
+#printerToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#printerConfig:has(#printerToggle:not([hidden])){padding-block:12px}
+#printerConfig:has(#printerToggle:not([hidden])) .tag{display:none}
 .baseline{min-width:0;display:grid;gap:14px}
 #currentBuild{color:white;background:#10383c;border-color:transparent}
 #editBuild{background:transparent;border-color:#5b7b7d;color:#d6f8ef;font-size:13px;min-height:34px;padding:0 12px}
@@ -152,23 +154,27 @@ aside svg{margin-top:2px}
 #about p,#about li{color:#455f67;line-height:1.6;text-wrap:pretty}
 #about p{margin-top:10px}
 #about .aboutIntro{background:#10383c;color:white;border-color:#10383c}
-.aboutIntro .sectionTitle,#professional .sectionTitle{flex-wrap:wrap}
-#professional{scroll-margin-top:18px}
-#professional:focus-visible{outline:3px solid #42c8b1;outline-offset:3px}
-#professional .tag{background:#e3f5ef}
-#proRequest{margin-top:18px;padding-top:18px;border-top:1px solid var(--edge)}
+.aboutIntro .sectionTitle{flex-wrap:wrap}
+#professional{display:grid;grid-template-columns:1fr 1.8fr;gap:22px;scroll-margin-top:220px}
+.proIntro{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,34px);background:#10383c;border-color:#10383c;color:white}
+.proIntro h2{font-size:24px;letter-spacing:-.6px}
+.proIntro p{margin-top:8px;line-height:1.55;color:#d6e8e8;font-size:15px;text-wrap:pretty}
+.proIntro h3{display:flex;align-items:center;gap:9px;font-size:17px;margin-top:24px}
+.proIntro h3 svg{color:#69ddc5;width:21px;height:21px}
+.proOptions{padding-bottom:24px}
+.proIntro .proFollowUp{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff30;font-size:14px}
+#proRequest{padding:var(--pad)}
 #proRequest label{display:block;min-width:0}
 #proRequest label span{font-weight:400;color:var(--muted)}
 #requestTitle{font-size:15px;font-weight:650}
-.requestTypes{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-top:10px}
+.requestTypes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 #proRequest .requestTypes label{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px;border:1px solid #cad7da;border-radius:8px;cursor:pointer}
 .requestTypes input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--teal);cursor:pointer}
 #proRequest .requestTypes label:has(:checked){background:#edf7f4;border-color:var(--teal);color:var(--teal)}
-#about #requestHelp,#about #requestPrivacy{font-size:13px;color:var(--muted)}
-#about #requestHelp{margin-top:6px}
-#about #requestPrivacy{margin-top:3px}
+#requestPrivacy{font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+#requestHelp{display:block}
 #requestPrivacy a{color:var(--teal);text-underline-offset:3px}
-.requestFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 14px}
+.requestFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px;margin:14px 0 11px}
 .requestFields:has(#requestPartsField[hidden]) .requestUse{grid-column:1/-1}
 #proRequest .requestFields input,#proRequest textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:white;border:1px solid #cad7da;border-radius:8px;padding:9px 11px;margin-top:6px}
 #proRequest .requestFields :is(input,select){height:42px;margin-top:6px}
@@ -177,7 +183,8 @@ aside svg{margin-top:2px}
 #proRequest textarea{line-height:1.45;resize:vertical}
 #proRequest textarea:focus-visible{outline:3px solid #42c8b1;outline-offset:2px}
 #proRequest .requestFields :user-invalid,#proRequest textarea:user-invalid{background:#fff7f0;border-color:#c26a2f}
-.requestActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.requestActions{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:16px}
+#sendRequest{flex:none}
 #requestResult{margin-top:12px;padding:12px;border-radius:8px;background:#edf7f4;line-height:1.55;overflow-wrap:anywhere}
 #requestResult[data-error]{background:#fff2ee;color:#803517}
 #requestRecipient{color:var(--teal);user-select:all}
@@ -223,7 +230,8 @@ footer{color:var(--muted);font-size:clamp(14px,1.3vw,16px);line-height:1.5}
   main.wrap{flex:1;display:flex;flex-direction:column;margin:0 auto}
   main>[role=tabpanel]{margin-bottom:24px}
   footer{margin-top:auto;border-top:1px solid var(--edge);padding:17px 0 22px}
-  main:has(#about:not([hidden])) #error{display:none}
+  main:has(:is(#about,#professional):not([hidden])) #error,
+  main:has(#professional:not([hidden])) #serviceStatus{display:none}
 }
 input[type=number]{display:block;width:100%;min-width:0;padding:0 10px;color:var(--ink);background:#fff;font:inherit;font-size:14px;font-weight:500;height:38px;margin-top:7px;border:1px solid #cad7da;border-radius:8px}
 input:focus-visible{outline:3px solid #42c8b1;outline-offset:2px}
@@ -276,12 +284,13 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   h1{font-size:34px}
   .total{margin-top:9px}.bar{margin:15px 0 12px}.second{padding-top:12px;margin-top:14px}
   .metrics{margin-top:15px;row-gap:12px}.filament{margin-top:16px;padding-top:11px}
-  .dimensions{padding:13px 19px}.choices{margin:12px 0}.outputs,.inputs{gap:14px}.stage{height:clamp(216px,32vh,265px)}
+  .dimensions{padding:13px 19px}.choices{margin:12px 0}.outputs,.inputs{gap:14px}.stage{height:clamp(212px,29vh,240px)}
   footer{padding:14px 0}.factors summary{padding-block:14px}
 }
 @media(max-width:1020px){
   .wrap{width:95%}:root{--pad:18px}.workspace,.searchLayout{gap:16px}.result{padding:18px}
   .heading .actions button{padding-inline:11px}
+  #localNote{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #currentBuild .baselineMetrics dd{font-size:17px}
   .choices{gap:10px}.switch button{padding:0 6px}.result .sectionTitle{flex-wrap:wrap}
   .params{gap:8px}.params label{font-size:12px}.impactTable td,.impactTable th{padding-inline:4px}
@@ -289,6 +298,13 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
 @media(max-width:900px){
   .wrap{width:min(94%,660px)}.workspace,.searchLayout,#about{grid-template-columns:minmax(0,1fr)}.stage{height:290px}
   #about,.aboutColumn{gap:15px}
+  #professional{grid-template-columns:minmax(0,1fr);gap:14px}
+  .proIntro{padding:14px 18px}
+  .proIntro h2,.proOptions,.proIntro .proFollowUp{display:none}
+  .proIntro p{margin:0;font-size:14px}
+  .headingTitle h1{font-size:clamp(26px,4.5vw,29px)}
+  .headingTitle{gap:8px}
+  #uploadNotice{font-size:11px;padding:4px 6px}
   .actions button{padding:0 10px}
   .heading{margin:22px 0 18px;flex-wrap:wrap}.inputs,.outputs{gap:15px}.result{padding:22px}
   #rankTable,#ranks{display:block}
@@ -306,6 +322,14 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
 @media screen and (min-width:601px) and (max-width:1020px){
   .wrap.top{width:calc(100% - 32px)}
 }
+@media screen and (min-width:601px) and (max-width:960px){
+  .top:has(#tab-professional){font-size:15px}
+  .top:has(#tab-professional) .brand{font-size:23px;gap:8px}
+  .top:has(#tab-professional) .brand img{width:36px}
+  .workflow:has(#tab-professional){gap:10px;margin-left:14px}
+  .workflow:has(#tab-professional) button{gap:5px;padding-inline:2px}
+  .workflow:has(#tab-professional) button svg{width:18px;height:18px}
+}
 @media screen and (max-width:759px){
   .top{height:66px;font-size:15px}
   .brand{font-size:22px;gap:8px}.brand img{width:36px}
@@ -319,15 +343,35 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .workflow button{flex:1;padding:0 4px;gap:6px;min-height:48px}
   #tab-about{flex:.73}
 }
+@media screen and (min-width:601px) and (max-width:739px){
+  .top:has(#tab-professional){font-size:clamp(13px,2.1vw,15px)}
+  .workflow:has(#tab-professional) button svg{display:none}
+}
+@media screen and (max-width:600px){
+  .workflow:has(#tab-professional) button{flex:1 0 auto;padding-inline:1px;font-size:clamp(12px,3.45vw,15px)}
+  .workflow:has(#tab-professional) #tab-about{flex-grow:.6}
+  .heading .actions{width:100%}
+  .heading .actions>*{flex:1}
+  .heading #export{width:100%}
+}
 @media(max-width:550px){
-  .requestFields{grid-template-columns:minmax(0,1fr)}
+  .workflow:has(#tab-professional) button svg{display:none}
+  #proRequest{padding:15px}
+  .requestFields,.requestTypes{gap:10px}
+  .requestTypes{grid-template-columns:2fr 3fr}
+  .requestFields label:has(#requestName,#requestEmail){grid-column:1/-1}
+  .requestActions{flex-direction:column;align-items:stretch;gap:10px;margin-top:10px}
+  #requestPrivacy{font-size:12px}
+  #requestHelp{display:inline}
+  #uploadNotice span{display:none}
+  .headingTitle h1{font-size:clamp(22px,6.5vw,28px)}
   #proRequest .requestFields :is(input,select),#proRequest textarea{font-size:16px}
-  .requestActions button{flex:auto;font-size:13px;padding:0 10px}
-  .wrap{width:92%}.actions{width:100%}.actions>*{flex:1}.actions #export{width:100%}
+  .wrap{width:92%}.actions{width:100%}.actions>*{flex:1}
   .aboutIntro .labName{font-size:13px}.aboutIntro .tag{font-size:11px}
   .hint,#sample-tag,#autosave{display:none}.filebar{padding:0 14px;gap:7px}
   .pilotStats{gap:9px}.pilotStats dt{font-size:12px}.pilotStats dd{font-size:22px}
   #printerConfig{padding:15px}#printerHeading{font-size:16px;gap:6px}
+  #printerConfig:has(#printerToggle:not([hidden])) .printerDetail{display:none}
   #printerConfig .sectionTitle{flex-wrap:wrap}#printerConfig dl{gap:12px}
   #printerConfig dd{font-size:13px}
   #currentBuild .sectionTitle{flex-wrap:wrap}
@@ -336,7 +380,7 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   #currentBuild dt{font-size:11px}
   .baselineParams{grid-template-columns:repeat(2,1fr)}
   .buildName{margin-top:14px;font-size:15px}
-  .stage{height:240px}.dimensions{grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px}
+  .stage{height:216px}.dimensions{grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px}
   .dimensions div:first-child{grid-column:1/-1}.dimensions div:nth-child(2){padding:0;border:0}
   .choices{grid-template-columns:1fr;gap:12px;margin:12px 0}.result{padding:18px}
   #recipe{font-size:clamp(11px,3.2vw,14px);padding-inline:5px}
@@ -358,7 +402,9 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .workflow button svg{display:none}
 }
 @media print{
-  #uploadNotice,#serviceStatus,#professional{display:none}
+  #uploadNotice,#serviceStatus,#printerToggle,#proRequest{display:none!important}
+  #professional{grid-template-columns:1fr}
+  #printerSpecs[hidden]{display:grid!important}
   @page{size:landscape;margin:10mm}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   :root{--pad:12px;background:white;font-size:12px}.wrap{width:100%}
@@ -373,7 +419,7 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .component{font-size:12px;line-height:16px}.brand{font-size:26px;gap:13px}.brand img{width:25px}h1{font-size:22px}
   .workflow,#optimization,#views,#impacts{display:none!important}
   #assessment[hidden],#inventory[hidden]{display:block!important}
-  main:has(#about:not([hidden])) :is(#assessment,#printnote,#printImpacts,#error){display:none!important}
+  main:has(:is(#about,#professional):not([hidden])) :is(#assessment,#printnote,#printImpacts,#error){display:none!important}
   #about .panel{padding:14px}
   #about #method{--inset:14px}
   #method summary{padding-block:10px}
