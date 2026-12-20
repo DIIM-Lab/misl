@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
     <title>Research Tools | MIS Lab | University of Guelph</title>
-    <meta name="description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and AMDesign Studio." />
+    <meta name="description" content="Watch demos of all four MIS Lab design tools or launch Product Lens and AI4LCA directly in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MIS Lab | University of Guelph" />
     <meta property="og:title" content="Research Tools | MIS Lab | University of Guelph" />
-    <meta property="og:description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and AMDesign Studio." />
+    <meta property="og:description" content="Watch demos of all four MIS Lab design tools or launch Product Lens and AI4LCA directly in your browser." />
     <meta property="og:url" content="https://mislab.ca/tools/" />
     <link rel="canonical" href="https://mislab.ca/tools/" />
     <meta property="og:image" content="https://mislab.ca/tools/product-lens-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Research Tools | MIS Lab | University of Guelph" />
-    <meta name="twitter:description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and AMDesign Studio." />
+    <meta name="twitter:description" content="Watch demos of all four MIS Lab design tools or launch Product Lens and AI4LCA directly in your browser." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,6 +128,8 @@
         background:#0e273cde; border-radius:6px; padding:2px 7px; gap:5px; font-variant-numeric:tabular-nums;
       }
       .tool__duration svg { width:15px; height:15px; }
+      .tool__preview--play .tool__duration { padding:5px 9px; background:#10293def; }
+      .tool__preview--play:is(:hover, :focus-visible) .tool__duration { background:var(--tone); }
       .tool__copy { color:var(--color-muted); font-size:clamp(.875rem,1.06vw,.94rem); line-height:1.52; text-wrap:pretty; }
       .tool__copy strong { display:block; color:var(--color-text); font-size:1.065em; font-weight:700; line-height:1.42; margin-bottom:6px; text-wrap:balance; }
       .tool__actions { gap:6px 10px; margin-top:auto; justify-content:space-between; flex-wrap:wrap; }
@@ -291,8 +293,9 @@
         <div class="tools">
           <article class="tool" id="product-lens" aria-labelledby="product-lens-title">
             <h3 id="product-lens-title" class="tool__title"><img src="product-lens.svg" alt="" width="35" height="35">Product Lens</h3>
-            <a class="tool__preview" href="product-lens/" aria-label="Launch Product Lens" tabindex="-1">
-              <img src="product-lens-preview.png" width="1120" height="627" alt="Digital camera example in Product Lens with predictions for appeal, willingness to pay and waiting time.">
+            <a class="tool__preview tool__preview--play" href="product-lens-demo/#play" aria-label="Watch Product Lens demo, 52 seconds">
+              <img src="product-lens-demo/preview.png" width="1440" height="900" alt="Sunglasses in Product Lens with predictions for appeal, willingness to pay and willingness to wait.">
+              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:52</span>
             </a>
             <p class="tool__copy">
               <strong>What would your customers love to customize?</strong>
@@ -304,8 +307,9 @@
           </article>
           <article class="tool" id="lca" aria-labelledby="lca-title">
             <h3 id="lca-title" class="tool__title"><img src="lca/favicon.svg" alt="" width="35" height="35">AI4LCA</h3>
-            <a class="tool__preview" href="lca/" aria-label="Launch AI4LCA" tabindex="-1">
-              <img src="lca-preview.png" width="1120" height="627" alt="AI4LCA assessment of an impeller with a breakdown of material and electricity impacts.">
+            <a class="tool__preview tool__preview--play" href="lca-demo/#play" aria-label="Watch AI4LCA demo, 56 seconds">
+              <img src="lca-demo/preview.png" width="1440" height="900" alt="AI4LCA assessment of an impeller with a breakdown of filament and electricity impacts.">
+              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:56</span>
             </a>
             <p class="tool__copy">
               <strong>How sustainable is your next 3D print?</strong>

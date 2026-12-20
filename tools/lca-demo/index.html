@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4LCA demo | MIS Lab | University of Guelph</title>
+  <meta name="description" content="Follow one impeller through AI4LCA Community Edition. Compare three plastics, explore environmental impacts and find a lower-impact PLA recipe.">
+  <meta property="og:image" content="https://mislab.ca/tools/lca-demo/preview.png">
+  <link rel="icon" href="../lca/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mislab.ca/tools/lca-demo/">
+  <link rel="stylesheet" href="../demo.css?v=launch1">
+  <script defer src="../demo.js?v=access1"></script>
+</head>
+<body class="community">
+  <header>
+    <div class="wrap mast">
+      <span class="brand"><img width="42" height="42" alt="" src="../lca/favicon.svg">AI4LCA</span>
+      <a class="back" href="../#design-tools"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="request" href="../lca/" aria-label="Launch AI4LCA"><span>Launch<span class="app-label"> AI4LCA</span></span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Can you lower a print’s carbon footprint?</h1>
+    <p class="intro">Follow one impeller through AI4LCA Community Edition. Compare three plastics, explore environmental impacts and find a lower-impact PLA recipe.</p>
+    <div class="workspace">
+      <figure>
+        <div class="player">
+          <video controls playsinline muted preload="metadata" width="1440" height="900"
+                 poster="preview.png" aria-label="AI4LCA software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+            <a href="walkthrough.mp4">Open the video</a>
+          </video>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:56</span></button>
+        </div>
+        <figcaption>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 56 s</span>
+          <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
+          <a href="preview.png" class="fallback">Full-size example</a>
+        </figcaption>
+        <p id="demoNote">These are screening estimates for one print in Ontario. Check custom settings in Cura and verify strength, finish and printability before using a recipe.</p>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+      </figure>
+      <div class="guide">
+        <nav aria-label="Video chapters">
+          <h2>Chapters</h2>
+          <ol>
+            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+              <span class="time">0:00</span>
+              <span><strong>Inspect the impeller</strong><span class="explain">Rotate the example and check its dimensions.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=4" data-start="4">
+              <span class="time">0:04</span>
+              <span><strong>Compare three plastics</strong><span class="explain">Keep the part, recipe and location the same.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=14" data-start="14">
+              <span class="time">0:14</span>
+              <span><strong>Look beyond carbon</strong><span class="explain">Explore nine impact categories for PLA in Ontario.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=24" data-start="24">
+              <span class="time">0:24</span>
+              <span><strong>Set a starting recipe</strong><span class="explain">Use 0.16 mm layers, 60% infill and three walls.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=32" data-start="32">
+              <span class="time">0:32</span>
+              <span><strong>Optimize within limits</strong><span class="explain">Choose a climate objective and set recipe limits.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=45" data-start="45">
+              <span class="time">0:45</span>
+              <span><strong>Check the suggested recipe</strong><span class="explain">Compare both estimates and review export options.</span></span>
+            </a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <aside>
+      <div>
+        <h2>How would your part compare?</h2>
+        <p>Choose a sample or load your own STL. Your model and calculations stay in your browser.</p>
+      </div>
+      <a class="launch" href="../lca/">Launch AI4LCA <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </aside>
+  </main>
+  <dialog id="frameViewer" aria-labelledby="frameTitle">
+    <div class="dialog-head">
+      <h2 id="frameTitle">Inspect frame</h2>
+      <button class="zoom" type="button" aria-pressed="false">Actual size</button>
+      <button class="close" type="button" aria-label="Close frame" autofocus><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="frame" tabindex="0" aria-label="Captured software view">
+      <canvas width="1440" height="900" role="img" aria-label="AI4LCA video frame"></canvas>
+    </div>
+  </dialog>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>
+      <a href="../">Research tools <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

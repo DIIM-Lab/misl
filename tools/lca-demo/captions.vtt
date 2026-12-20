@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Start with the sample impeller.
+Drag to rotate the view without changing the build.
+
+00:00:04.000 --> 00:00:08.000
+For recipe R09 in Ontario, the PLA estimate
+includes filament and printing electricity.
+
+00:00:08.000 --> 00:00:11.000
+Switch to ABS with the same recipe and location.
+
+00:00:11.000 --> 00:00:14.000
+PETG has the highest estimate for this example.
+
+00:00:14.000 --> 00:00:17.000
+Return to PLA and select LCIA categories.
+
+00:00:17.000 --> 00:00:19.000
+Scroll through the environmental impacts.
+
+00:00:19.000 --> 00:00:24.000
+These estimates cover PLA resin and print electricity.
+They exclude filament conversion, losses and packaging.
+
+00:00:24.000 --> 00:00:28.000
+Set 0.16 mm layers, 60% infill and three walls.
+Select Update estimate.
+
+00:00:28.000 --> 00:00:32.000
+The custom recipe is the new baseline.
+Open Optimization to search for a lower footprint.
+
+00:00:32.000 --> 00:00:35.000
+Keep the part, PLA and printing location fixed.
+
+00:00:35.000 --> 00:00:40.000
+Limit layers to 0.24 mm.
+Require at least 40% infill and three walls.
+
+00:00:40.000 --> 00:00:43.000
+The search finds seven Pareto-efficient recipes.
+
+00:00:43.000 --> 00:00:45.000
+Compare the seven recipes with the baseline.
+
+00:00:45.000 --> 00:00:50.000
+The lowest estimate is 42.55 g CO₂e, down from 51.37.
+Compare the print time and filament use as well.
+
+00:00:50.000 --> 00:00:53.000
+Apply the recipe and check it in Cura before printing.
+
+00:00:53.000 --> 00:00:56.000
+Choose a CSV, a detailed JSON report or a PDF.

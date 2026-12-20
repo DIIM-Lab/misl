@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Lens demo | MIS Lab | University of Guelph</title>
+  <meta name="description" content="Compare two sunglasses designs to see which features customers want to customize and whether they would pay more or wait longer.">
+  <meta property="og:image" content="https://mislab.ca/tools/product-lens-demo/preview.png">
+  <link rel="icon" href="../product-lens.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://mislab.ca/tools/product-lens-demo/">
+  <link rel="stylesheet" href="../demo.css?v=launch1">
+  <script defer src="../demo.js?v=access1"></script>
+</head>
+<body class="lens">
+  <header>
+    <div class="wrap mast">
+      <span class="brand"><img width="42" height="42" alt="" src="../product-lens.svg">Product Lens</span>
+      <a class="back" href="../#design-tools"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="request" href="../product-lens/" aria-label="Launch Product Lens"><span>Launch<span class="app-label"> Product Lens</span></span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Would customers pay more for custom sunglasses?</h1>
+    <p class="intro">Compare two sunglasses designs to see which features customers want to customize and whether they would pay more or wait longer.</p>
+    <div class="workspace">
+      <figure>
+        <div class="player">
+          <video controls playsinline muted preload="metadata" width="1440" height="900"
+                 poster="preview.png" aria-label="Product Lens software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+            <a href="walkthrough.mp4">Open the video</a>
+          </video>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:52</span></button>
+        </div>
+        <figcaption>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 52 s</span>
+          <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
+          <a href="preview.png" class="fallback">Full-size example</a>
+        </figcaption>
+        <p id="demoNote">Product Lens estimates preferences from survey responses for similar products. It does not predict a specific price premium or delivery time.</p>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+      </figure>
+      <div class="guide">
+        <nav aria-label="Video chapters">
+          <h2>Chapters</h2>
+          <ol>
+            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+              <span class="time">0:00</span>
+              <span><strong>Choose a product</strong><span class="explain">Load sunglasses and review the nine attributes.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=6" data-start="6">
+              <span class="time">0:06</span>
+              <span><strong>Read the prediction</strong><span class="explain">Separate added appeal from willingness to pay or wait.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=14" data-start="14">
+              <span class="time">0:14</span>
+              <span><strong>Explore feature preferences</strong><span class="explain">See which aspects customers want to personalize.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=20" data-start="20">
+              <span class="time">0:20</span>
+              <span><strong>Build a second design</strong><span class="explain">Change style, size and price for a wraparound pair.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=32" data-start="32">
+              <span class="time">0:32</span>
+              <span><strong>Compare customer responses</strong><span class="explain">Check the change in willingness to pay and wait.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=43" data-start="43">
+              <span class="time">0:43</span>
+              <span><strong>Review and share</strong><span class="explain">Review the three changes and export the comparison.</span></span>
+            </a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <aside>
+      <div>
+        <h2>What would your customers customize?</h2>
+        <p>Try another example or describe your own product using nine attributes.</p>
+      </div>
+      <a class="launch" href="../product-lens/">Launch Product Lens <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </aside>
+  </main>
+  <dialog id="frameViewer" aria-labelledby="frameTitle">
+    <div class="dialog-head">
+      <h2 id="frameTitle">Inspect frame</h2>
+      <button class="zoom" type="button" aria-pressed="false">Actual size</button>
+      <button class="close" type="button" aria-label="Close frame" autofocus><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="frame" tabindex="0" aria-label="Captured software view">
+      <canvas width="1440" height="900" role="img" aria-label="Product Lens video frame"></canvas>
+    </div>
+  </dialog>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>
+      <a href="../">Research tools <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

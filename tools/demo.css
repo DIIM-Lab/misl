@@ -9,6 +9,7 @@
   --border:#d5e2e5;
 }
 .roller { --accent:#225995; --pale:#dfedfc; --wash:#f4f9ff; }
+.lens { --accent:#404ec8; --pale:#e2e5ff; --wash:#f4f5ff; }
 * { box-sizing:border-box; }
 body, h1, h2, p, figure, button { margin:0; }
 body { min-height:100vh; display:flex; flex-direction:column; }
@@ -117,7 +118,7 @@ canvas { display:block; width:100%; height:auto; margin:auto; max-width:calc(153
   .brand { font-size:20px; }
   .brand img { width:30px; }
   .request { font-size:.81rem; gap:5px; padding:10px; }
-  .request svg, .recording svg { display:none; }
+  .request svg, .request .app-label, .recording svg { display:none; }
   h1 { font-size:1.8rem; }
   .start { bottom:auto; top:8%; padding:9px 12px; font-size:.87rem; }
   .time { font-size:.8rem; }
