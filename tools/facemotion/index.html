@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FaceMotion demo | MIS Lab | University of Guelph</title>
-  <meta name="description" content="Follow a shell from the first fit check to an estimate of the material needed for printing.">
-  <meta property="og:image" content="https://mislab.ca/tools/facemotion/preview.png?v=film1">
+  <meta name="description" content="Compare four ways to capture a face, then see how changing the mask depth affects the gap at the nose.">
+  <meta property="og:image" content="https://mislab.ca/tools/facemotion/preview.png?v=film2">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mislab.ca/tools/facemotion/">
-  <link rel="stylesheet" href="../demo.css?v=access1">
+  <link rel="stylesheet" href="../demo.css?v=film2">
   <script defer src="../demo.js?v=access1"></script>
   <script defer src="../access-request.js?v=access1"></script>
 </head>
@@ -17,52 +17,64 @@
   <header>
     <div class="wrap mast">
       <span class="brand"><img width="42" height="42" alt="" src="icon.svg">FaceMotion</span>
-      <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="back" href="../#design-tools"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
       <a class="request" href="#request-access" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m10 14 1-4 8-8 3 3-8 8-4 1ZM7 17h9"/></svg>Request access
       </a>
     </div>
   </header>
   <main class="wrap">
-    <h1>Designing a mask on a 3D face</h1>
-    <p class="intro">Follow a shell from the first fit check to an estimate of the material needed for printing.</p>
+    <h1>From facial capture to mask fit</h1>
+    <p class="intro">Compare four ways to capture a face, then see how changing the mask depth affects the gap at the nose.</p>
     <div class="workspace">
       <figure>
         <div class="player">
           <video controls playsinline muted preload="metadata" width="1440" height="900"
-                 poster="preview.png?v=film1" aria-label="FaceMotion software demonstration" aria-describedby="demoNote">
-            <source src="walkthrough.mp4" type="video/mp4">
-            <track kind="captions" src="captions.vtt" srclang="en" label="English">
-            <a href="walkthrough.mp4">Open the video</a>
+                 poster="preview.png?v=film2" aria-label="FaceMotion software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4?v=film2" type="video/mp4">
+            <track kind="captions" src="captions.vtt?v=film2" srclang="en" label="English">
+            <a href="walkthrough.mp4?v=film2">Open the video</a>
           </video>
-          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:19</span></button>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:32</span></button>
         </div>
         <figcaption>
-          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 19 s</span>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 32 s</span>
           <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
-          <a href="preview.png?v=film1" class="fallback">Full-size example</a>
+          <a href="preview.png?v=film2" class="fallback">Full-size example</a>
         </figcaption>
-        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+        <p id="demoNote">The fit example uses a generic face and an assumed scale. FaceMotion is a research prototype. Do not wear printed samples.</p>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4?v=film2">Open the video directly</a> or view the full-size example.</p>
       </figure>
       <div class="guide">
         <nav aria-label="Video chapters">
           <h2>Chapters</h2>
           <ol>
-            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=0" data-start="0" aria-current="step">
               <span class="time">0:00</span>
-              <span><strong>Inspect the shell</strong><span class="explain">Rotate the model and change the shell’s opacity to see where its rim meets the nose, cheeks and chin.</span></span>
+              <span><strong>Single photo</strong><span class="explain">Take a front-facing photo or choose one from your device.</span></span>
             </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=6" data-start="6">
-              <span class="time">0:06</span>
-              <span><strong>Check clearance</strong><span class="explain">Adjust the depth in cross-section. The gap at the nose changes from 20.7 to 24.6 mm in this view.</span></span>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=4" data-start="4">
+              <span class="time">0:04</span>
+              <span><strong>Short video</strong><span class="explain">Record a silent clip of up to 60 seconds.</span></span>
             </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=12" data-start="12">
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=8" data-start="8">
+              <span class="time">0:08</span>
+              <span><strong>Far &amp; near</strong><span class="explain">Compare two views taken at different distances.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=12" data-start="12">
               <span class="time">0:12</span>
-              <span><strong>Prepare the print</strong><span class="explain">Check overhangs and bed contact. The example estimates 363 layers and 49.1 g of PLA before slicing.</span></span>
+              <span><strong>3D face scan</strong><span class="explain">Follow five prompts with a phone camera or webcam.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=17" data-start="17">
+              <span class="time">0:17</span>
+              <span><strong>Inspect the rim</strong><span class="explain">Rotate the example and check the nose, cheeks and chin.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=23" data-start="23">
+              <span class="time">0:23</span>
+              <span><strong>Adjust the depth</strong><span class="explain">Compare the nose clearance in section, then inspect the revised shell in 3D.</span></span>
             </a></li>
           </ol>
         </nav>
-        <p id="demoNote">FaceMotion uses a generic face with an assumed scale in this example. The prototype is for research only. Do not wear printed samples.</p>
       </div>
     </div>
     <aside>

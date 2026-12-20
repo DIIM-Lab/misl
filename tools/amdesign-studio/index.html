@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AMDesign Studio demo | MIS Lab | University of Guelph</title>
-  <meta name="description" content="See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.">
-  <meta property="og:image" content="https://mislab.ca/tools/amdesign-studio/preview.png?v=film1">
+  <meta name="description" content="Screen nine parts, combine six into two groups and explore how to use less material in the frame and roller.">
+  <meta property="og:image" content="https://mislab.ca/tools/amdesign-studio/preview.png?v=film2">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mislab.ca/tools/amdesign-studio/">
-  <link rel="stylesheet" href="../demo.css?v=access1">
+  <link rel="stylesheet" href="../demo.css?v=film2">
   <style>
     .brand b { color:#255add; font-weight:610; }
     @media (max-width:380px) { .brand { font-size:17px; gap:5px; } }
@@ -21,56 +21,64 @@
   <header>
     <div class="wrap mast">
       <span class="brand"><img width="42" height="42" alt="" src="icon.svg"><span>AMDesign <b>Studio</b></span></span>
-      <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="back" href="../#design-tools"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
       <a class="request" href="#request-access" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m10 14 1-4 8-8 3 3-8 8-4 1ZM7 17h9"/></svg>Request access
       </a>
     </div>
   </header>
   <main class="wrap">
-    <h1>A conveyor roller in five parts</h1>
-    <p class="intro">See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.</p>
+    <h1>Redesigning a conveyor roller for 3D printing</h1>
+    <p class="intro">Screen nine parts, combine six into two groups and explore how to use less material in the frame and roller.</p>
     <div class="workspace">
       <figure>
         <div class="player">
           <video controls playsinline muted preload="metadata" width="1440" height="900"
-                 poster="preview.png?v=film1" aria-label="AMDesign Studio software demonstration" aria-describedby="demoNote">
-            <source src="walkthrough.mp4" type="video/mp4">
-            <track kind="captions" src="captions.vtt" srclang="en" label="English">
-            <a href="walkthrough.mp4">Open the video</a>
+                 poster="preview.png?v=film2" aria-label="AMDesign Studio software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4?v=film2" type="video/mp4">
+            <track kind="captions" src="captions.vtt?v=film2" srclang="en" label="English">
+            <a href="walkthrough.mp4?v=film2">Open the video</a>
           </video>
-          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:23</span></button>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:55</span></button>
         </div>
         <figcaption>
-          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 23 s</span>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 55 s</span>
           <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
-          <a href="preview.png?v=film1" class="fallback">Full-size example</a>
+          <a href="preview.png?v=film2" class="fallback">Full-size example</a>
         </figcaption>
-        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+        <p id="demoNote">The topology study reached its iteration limit. The final preview pairs the fused frame with the lattice roller. Strength and assembly access still need verification.</p>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4?v=film2">Open the video directly</a> or view the full-size example.</p>
       </figure>
       <div class="guide">
         <nav aria-label="Video chapters">
           <h2>Chapters</h2>
           <ol>
-            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=0" data-start="0" aria-current="step">
               <span class="time">0:00</span>
-              <span><strong>Inspect nine parts</strong><span class="explain">Rotate the original roller to see the frame, tube, hubs, bearings and shaft.</span></span>
+              <span><strong>Screen nine parts</strong><span class="explain">Find six candidates for redesign. Keep the two bearings and shaft separate.</span></span>
             </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=5" data-start="5">
-              <span class="time">0:05</span>
-              <span><strong>Find connections</strong><span class="explain">The interaction graph maps ten connections and identifies two groups that could be combined.</span></span>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=7" data-start="7">
+              <span class="time">0:07</span>
+              <span><strong>Combine related parts</strong><span class="explain">Use the connection graph to propose a five-part assembly.</span></span>
             </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=10" data-start="10">
-              <span class="time">0:10</span>
-              <span><strong>Separate the proposed parts</strong><span class="explain">The base and supports form one frame. The hubs and tube form one roller. Three parts stay separate.</span></span>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=15" data-start="15">
+              <span class="time">0:15</span>
+              <span><strong>Generate the design space</strong><span class="explain">Protect the mounting holes and shaft seats, then mesh the frame.</span></span>
             </a></li>
-            <li><a class="chapter" href="walkthrough.mp4#t=18" data-start="18">
-              <span class="time">0:18</span>
-              <span><strong>Look inside</strong><span class="explain">Move the section plane through the roller to see how the shaft passes through the two bearings.</span></span>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=25" data-start="25">
+              <span class="time">0:25</span>
+              <span><strong>Optimize the frame</strong><span class="explain">Inspect the density map and the thin support left by the solver.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=41" data-start="41">
+              <span class="time">0:41</span>
+              <span><strong>Design a lattice</strong><span class="explain">Look inside the roller at the graded octet truss.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4?v=film2#t=51" data-start="51">
+              <span class="time">0:51</span>
+              <span><strong>Check the assembly</strong><span class="explain">Review the roller and frame together.</span></span>
             </a></li>
           </ol>
         </nav>
-        <p id="demoNote">This teaching example shows a proposed redesign. An engineer still needs to check that the parts can be assembled and serviced.</p>
       </div>
     </div>
     <aside>

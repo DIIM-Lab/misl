@@ -1,16 +1,61 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.000
-The original assembly contains nine parts. The frame is blue and the roller is green.
+00:00:00.000 --> 00:00:04.000
+The six green parts are candidates
+for additive manufacturing.
 
-00:00:05.000 --> 00:00:10.000
-Ten links connect the parts. The graph highlights two candidates for consolidation.
+00:00:04.000 --> 00:00:07.000
+Keep both bearings and the shaft
+separate for servicing.
 
-00:00:10.000 --> 00:00:14.000
-The proposed design combines the base with its supports and the tube with its hubs.
+00:00:07.000 --> 00:00:10.000
+The graph shows how the nine parts
+connect to each other.
 
-00:00:14.000 --> 00:00:18.000
-The exploded view separates the frame, roller, shaft and two bearings.
+00:00:10.000 --> 00:00:15.000
+The base and supports form one frame.
+The tube and hubs form one roller.
 
-00:00:18.000 --> 00:00:23.000
-The section plane reveals the shaft and bearings inside the roller.
+00:00:15.000 --> 00:00:18.000
+Green marks the mounting face,
+four holes and shaft seats.
+
+00:00:18.000 --> 00:00:22.000
+The blue material between the protected
+regions can change.
+
+00:00:22.000 --> 00:00:25.000
+The mesh divides the frame
+into small elements.
+
+00:00:25.000 --> 00:00:28.000
+Apply 500 N on one side.
+Target 60% of the editable volume.
+
+00:00:28.000 --> 00:00:32.000
+Compliance changes as the solver
+redistributes material in the frame.
+
+00:00:32.000 --> 00:00:37.000
+Red indicates solid material, blue void.
+The solver reached its iteration limit.
+
+00:00:37.000 --> 00:00:41.000
+The right shaft seat has a thin support.
+Review this concept before use.
+
+00:00:41.000 --> 00:00:44.000
+The roller has its own design space
+and solid interfaces.
+
+00:00:44.000 --> 00:00:48.000
+The octet truss has struts
+of varying thickness.
+
+00:00:48.000 --> 00:00:51.000
+The lattice connects to
+the solid regions of the roller.
+
+00:00:51.000 --> 00:00:55.000
+The lattice roller sits on a fused frame.
+Check strength and assembly access.
