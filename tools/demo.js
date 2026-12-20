@@ -6,7 +6,7 @@
   const inspect = document.querySelector('.inspect');
   const fallback = document.querySelector('.fallback');
   const problem = document.getElementById('problem');
-  const dialog = document.querySelector('dialog');
+  const dialog = document.getElementById('frameViewer');
   const frame = dialog.querySelector('.frame');
   const canvas = dialog.querySelector('canvas');
   const zoom = dialog.querySelector('.zoom');

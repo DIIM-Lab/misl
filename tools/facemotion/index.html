@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FaceMotion demo | MIS Lab | University of Guelph</title>
   <meta name="description" content="Follow a shell from the first fit check to an estimate of the material needed for printing.">
   <meta property="og:image" content="https://mislab.ca/tools/facemotion/preview.png?v=film1">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mislab.ca/tools/facemotion/">
-  <link rel="stylesheet" href="../demo.css?v=film1">
-  <script defer src="../demo.js?v=film1"></script>
+  <link rel="stylesheet" href="../demo.css?v=access1">
+  <script defer src="../demo.js?v=access1"></script>
+  <script defer src="../access-request.js?v=access1"></script>
 </head>
 <body class="face">
   <header>
     <div class="wrap mast">
       <span class="brand"><img width="42" height="42" alt="" src="icon.svg">FaceMotion</span>
       <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
-      <a class="request" href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>Request access
+      <a class="request" href="#request-access" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m10 14 1-4 8-8 3 3-8 8-4 1ZM7 17h9"/></svg>Request access
       </a>
     </div>
   </header>
@@ -68,10 +70,10 @@
         <h2>Interested in FaceMotion?</h2>
         <p>Tell us about your design project and what you’d like to test. Please leave out personal images and scans.</p>
       </div>
-      <a href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> syang19@uoguelph.ca</a>
+      <a href="#request-access" aria-haspopup="dialog">Request access <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </aside>
   </main>
-  <dialog aria-labelledby="frameTitle">
+  <dialog id="frameViewer" aria-labelledby="frameTitle">
     <div class="dialog-head">
       <h2 id="frameTitle">Inspect frame</h2>
       <button class="zoom" type="button" aria-pressed="false">Actual size</button>
@@ -81,6 +83,8 @@
       <canvas width="1440" height="900" role="img" aria-label="FaceMotion video frame"></canvas>
     </div>
   </dialog>
+  <dialog id="request-access" aria-labelledby="requestTitle" data-tool="FaceMotion"></dialog>
+  <noscript><p class="wrap">Enable JavaScript to request access or contact mislab.yang@gmail.com.</p></noscript>
   <footer>
     <div class="wrap">
       <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>
