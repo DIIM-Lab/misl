@@ -6,13 +6,13 @@
   <title>AI4LCA · Impact assessment</title>
   <link rel="canonical" href="https://mislab.ca/tools/lca/">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca https://formsubmit.co/ajax/syang19@uoguelph.ca; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=community5">
+  <link rel="stylesheet" href="style.css?v=community6">
   <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="analysis.js?v=community2"></script>
-  <script defer src="app.js?v=community5"></script>
+  <script defer src="app.js?v=community6"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -271,30 +271,61 @@
         </div>
         <p>For approved projects, MIS Lab uses advanced AI models to estimate environmental impacts and provides a combined report with results for each part.</p>
         <form id="proRequest" aria-labelledby="requestTitle" aria-describedby="requestHelp requestPrivacy">
-          <h3 id="requestTitle">Request a demo or batch assessment</h3>
-          <p id="requestHelp">All fields are required. Leave out confidential details.</p>
-          <label class="replyEmail">Reply email
-            <input id="requestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org">
-          </label>
+          <fieldset>
+            <legend id="requestTitle">What would you like to request?</legend>
+            <div class="requestTypes">
+              <label><input id="requestDemo" type="radio" name="requestType" value="Demo" checked>Demo</label>
+              <label><input id="requestBatch" type="radio" name="requestType" value="Batch assessment">Batch assessment</label>
+            </div>
+          </fieldset>
           <input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <div class="requestFields">
+            <label>Full name
+              <input id="requestName" type="text" autocomplete="name" required maxlength="100">
+            </label>
+            <label>Email
+              <input id="requestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org">
+            </label>
             <label>Organization
               <input id="requestOrg" type="text" autocomplete="organization" required maxlength="100">
             </label>
-            <label>Approx. number of parts
-              <input id="requestParts" type="number" inputmode="numeric" required min="1" step="1" placeholder="e.g. 12">
+            <label>Role <span>(optional)</span>
+              <select id="requestRole">
+                <option value="">Select a role</option>
+                <option>Student</option>
+                <option>Educator</option>
+                <option>Researcher</option>
+                <option>Designer or engineer</option>
+                <option>Maker</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="requestUse">Purpose
+              <select id="requestPurpose" required>
+                <option value="">Select a purpose</option>
+                <option>Research</option>
+                <option>Teaching or learning</option>
+                <option>Exploring a design</option>
+                <option>3D printing a prototype</option>
+                <option>Evaluating the software</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label id="requestPartsField" hidden>Approx. number of parts
+              <input id="requestParts" type="number" inputmode="numeric" disabled min="1" step="1" placeholder="e.g. 12">
             </label>
           </div>
-          <label>What is your goal?
-            <textarea id="requestGoal" required rows="3" maxlength="400" placeholder="e.g. Compare print settings for a batch of PLA brackets."></textarea>
+          <label>Project details <span id="requestOptional">(optional)</span>
+            <textarea id="requestGoal" rows="2" maxlength="400" aria-describedby="requestHelp" placeholder="What would you like to learn or compare?"></textarea>
           </label>
-          <p id="requestPrivacy"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your details to MIS Lab and keeps them for 30 days. Your STL and results stay on your device.</p>
+          <p id="requestHelp">Please leave out confidential details. Your STL and results stay on your device.</p>
+          <p id="requestPrivacy"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your request to MIS Lab and keeps it for 30 days.</p>
           <div class="requestActions">
             <button id="sendRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg><span id="sendLabel">Submit request</span></button>
             <button id="copyRequest" type="submit">Copy request</button>
           </div>
           <div id="requestResult" role="status" aria-live="polite" hidden>
-            <span id="requestStatus"></span> <strong id="requestRecipient" hidden>syang19@uoguelph.ca</strong>
+            <span id="requestStatus"></span> <strong id="requestRecipient" hidden>mislab.yang@gmail.com</strong>
           </div>
           <textarea id="requestText" aria-label="Request to copy into your email" rows="6" readonly hidden></textarea>
         </form>

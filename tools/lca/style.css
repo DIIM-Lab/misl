@@ -156,18 +156,27 @@ aside svg{margin-top:2px}
 #professional{scroll-margin-top:18px}
 #professional:focus-visible{outline:3px solid #42c8b1;outline-offset:3px}
 #professional .tag{background:#e3f5ef}
-#proRequest{margin-top:18px;border-top:1px solid var(--edge)}
+#proRequest{margin-top:18px;padding-top:18px;border-top:1px solid var(--edge)}
 #proRequest label{display:block;min-width:0}
+#proRequest label span{font-weight:400;color:var(--muted)}
+#requestTitle{font-size:15px;font-weight:650}
+.requestTypes{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-top:10px}
+#proRequest .requestTypes label{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px;border:1px solid #cad7da;border-radius:8px;cursor:pointer}
+.requestTypes input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--teal);cursor:pointer}
+#proRequest .requestTypes label:has(:checked){background:#edf7f4;border-color:var(--teal);color:var(--teal)}
 #about #requestHelp,#about #requestPrivacy{font-size:13px;color:var(--muted)}
 #about #requestHelp{margin-top:6px}
+#about #requestPrivacy{margin-top:3px}
 #requestPrivacy a{color:var(--teal);text-underline-offset:3px}
-#proRequest .replyEmail{margin-top:14px}
-.requestFields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(155px,1fr);gap:14px;margin:14px 0}
-#proRequest input,#proRequest textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:white;border:1px solid #cad7da;border-radius:8px;padding:9px 11px;margin-top:6px}
-#proRequest input{height:42px}
+.requestFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 14px}
+.requestFields:has(#requestPartsField[hidden]) .requestUse{grid-column:1/-1}
+#proRequest .requestFields input,#proRequest textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:white;border:1px solid #cad7da;border-radius:8px;padding:9px 11px;margin-top:6px}
+#proRequest .requestFields :is(input,select){height:42px;margin-top:6px}
+#requestPurpose:invalid,#requestRole:has(option[value=""]:checked){color:var(--muted)}
+#proRequest option{color:var(--ink)}
 #proRequest textarea{line-height:1.45;resize:vertical}
 #proRequest textarea:focus-visible{outline:3px solid #42c8b1;outline-offset:2px}
-#proRequest :user-invalid{background:#fff7f0;border-color:#c26a2f}
+#proRequest .requestFields :user-invalid,#proRequest textarea:user-invalid{background:#fff7f0;border-color:#c26a2f}
 .requestActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 #requestResult{margin-top:12px;padding:12px;border-radius:8px;background:#edf7f4;line-height:1.55;overflow-wrap:anywhere}
 #requestResult[data-error]{background:#fff2ee;color:#803517}
@@ -312,7 +321,7 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
 }
 @media(max-width:550px){
   .requestFields{grid-template-columns:minmax(0,1fr)}
-  #proRequest input,#proRequest textarea{font-size:16px}
+  #proRequest .requestFields :is(input,select),#proRequest textarea{font-size:16px}
   .requestActions button{flex:auto;font-size:13px;padding:0 10px}
   .wrap{width:92%}.actions{width:100%}.actions>*{flex:1}.actions #export{width:100%}
   .aboutIntro .labName{font-size:13px}.aboutIntro .tag{font-size:11px}

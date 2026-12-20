@@ -213,6 +213,8 @@ function nextMessage(source,pose){
 function setupRequestForm(){
   const form=el("proRequest"), org=el("requestOrg"), goal=el("requestGoal"), parts=el("requestParts");
   const email=el("requestEmail"), recipient=el("requestRecipient"), subject="AI4LCA Professional request";
+  const fullName=el("requestName"), role=el("requestRole"), purpose=el("requestPurpose");
+  const demo=el("requestDemo"), batch=el("requestBatch");
   const send=el("sendRequest"), copy=el("copyRequest");
   const result=el("requestResult"), manual=el("requestText");
   function status(text,showAddress=false,error=false){
@@ -222,11 +224,16 @@ function setupRequestForm(){
     result.hidden=false;
   }
   function validate(){
+    el("requestPartsField").hidden=parts.disabled=!batch.checked;
+    parts.required=batch.checked;
+    el("requestOptional").hidden=goal.required=purpose.value==="Other";
+    fullName.setCustomValidity(fullName.value && !fullName.value.trim() ? "Enter your name." : "");
     org.setCustomValidity(org.value && !org.value.trim() ? "Enter your organization." : "");
-    goal.setCustomValidity(goal.value && !goal.value.trim() ? "Describe your goal." : "");
-    parts.setCustomValidity(parts.value && !Number.isSafeInteger(parts.valueAsNumber)
+    goal.setCustomValidity(goal.required && !goal.value.trim() ? "Describe the purpose of your request." : "");
+    parts.setCustomValidity(batch.checked && parts.value && !Number.isSafeInteger(parts.valueAsNumber)
       ? "Enter a whole number of parts." : "");
   }
+  validate();
   form.oninput=()=>{
     result.hidden=manual.hidden=true;
     manual.value="";
@@ -238,13 +245,18 @@ function setupRequestForm(){
     validate();
     if(!form.reportValidity()) return;
     // Explicit list excludes the loaded mesh, settings, predictions and page URL parameters.
-    const details={email:email.value.trim(),organization:org.value.trim(),
-      parts:String(parts.valueAsNumber),goal:goal.value.trim()};
+    const details={requestType:batch.checked ? batch.value : demo.value,
+      name:fullName.value.trim(),email:email.value.trim(),organization:org.value.trim(),
+      purpose:purpose.value};
+    if(role.value) details.role=role.value;
+    if(batch.checked) details.parts=String(parts.valueAsNumber);
+    if(goal.value.trim()) details.goal=goal.value.trim();
     manual.hidden=true;
     if(event.submitter===copy){
-      const message=["Subject: "+subject,"","Hello MIS Lab,","","I’d like to discuss AI4LCA Professional for this project.","",
-        "Reply email: "+details.email,"Organization: "+details.organization,"Approximate number of parts: "+details.parts,
-        "Goal: "+details.goal.replace(/\r?\n/g,"\r\n")].join("\r\n");
+      const labels={requestType:"Request",name:"Full name",email:"Email",organization:"Organization",
+        role:"Role",purpose:"Purpose",parts:"Approximate number of parts",goal:"Project details"};
+      const message=["Subject: "+subject,"","Hello MIS Lab,","",
+        ...Object.entries(details).map(([key,value])=>labels[key]+": "+value.replace(/\r?\n/g,"\r\n"))].join("\r\n");
       try{
         await navigator.clipboard.writeText(message);
         status("Request copied. Paste it into an email to",true);
@@ -263,7 +275,7 @@ function setupRequestForm(){
     }
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),20000);
-    const controls=[email,org,parts,goal,send,copy];
+    const controls=[demo,batch,fullName,email,org,role,purpose,parts,goal,send,copy];
     for(const control of controls) control.disabled=true;
     set("sendLabel","Submitting…");
     status("Submitting your request…");
@@ -283,7 +295,9 @@ function setupRequestForm(){
     }finally{
       clearTimeout(timer);
       for(const control of controls) control.disabled=false;
+      validate();
       set("sendLabel","Submit request");
+      if(!el("about").hidden) result.scrollIntoView({block:"nearest"});
     }
   };
 }
@@ -297,7 +311,7 @@ function setupProfessional(){
       previousTab=el("optimization").hidden ? "assessment" : "optimization";
       switchTab("about");
       card.focus({preventScroll:true});
-      card.scrollIntoView({block:"center"});
+      card.scrollIntoView({block:"start"});
     }else if(event && new URL(event.oldURL).hash==="#professional"){
       switchTab(previousTab);
     }
@@ -313,7 +327,7 @@ function setupPrivacy(){
     el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","localNote");
     set("dropNotice",notice);
-    set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required. If you submit a Professional request, FormSubmit forwards your reply email, organization, part count and goal to MIS Lab and retains the submission for 30 days.");
+    set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required. If you submit a Professional request, FormSubmit forwards your contact and project details to MIS Lab and retains the submission for 30 days.");
   }else{
     set("methodEstimate","The research edition uses advanced AI models to refine estimates of part volume, support volume and motion time.");
     el("communityValidation").hidden=true;
