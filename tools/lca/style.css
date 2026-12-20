@@ -200,6 +200,7 @@ aside svg{margin-top:2px}
 #requestResult{margin-top:12px;padding:12px;border-radius:8px;background:#edf7f4;line-height:1.55;overflow-wrap:anywhere}
 #requestResult[data-error]{background:#fff2ee;color:#803517}
 #requestRecipient{color:var(--teal);user-select:all}
+#requestResult button{background:none;color:var(--teal);padding:4px 8px;font-weight:600;text-decoration:underline}
 .aboutIntro .labName{font-weight:650;font-size:15px;color:#72e2c5;text-underline-offset:4px;text-decoration-color:#72e2c580}
 .aboutIntro .labName:hover{color:white;text-decoration-color:currentColor}
 .labName svg{vertical-align:-2px;margin-left:2px}

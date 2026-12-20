@@ -219,6 +219,7 @@ function setupRequestForm(){
   const demo=el("requestDemo"), batch=el("requestBatch");
   const send=el("sendRequest"), result=el("requestResult");
   function status(text,showAddress=false,error=false){
+    result.querySelector("button")?.remove();
     set("requestStatus",text);
     recipient.hidden=!showAddress;
     result.toggleAttribute("data-error",error);
@@ -255,27 +256,27 @@ function setupRequestForm(){
       status("Request not sent. Please contact",true,true);
       return;
     }
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),20000);
     const controls=[demo,batch,fullName,email,org,role,purpose,parts,goal,send];
     for(const control of controls) control.disabled=true;
     set("sendLabel","Submitting…");
     status("Submitting your request…");
     try{
-      const response=await fetch("https://formsubmit.co/ajax/"+recipient.textContent,{
-        method:"POST",credentials:"omit",referrerPolicy:"origin",redirect:"error",
-        headers:{Accept:"application/json"},signal:controller.signal,
-        body:new URLSearchParams({...details,_subject:subject,_url:"https://mislab.ca/tools/lca/",_honey:""})
-      });
-      // Inactive addresses and other rejections can return HTTP 200 with success "false".
-      const reply=response.ok ? await response.json() : null;
-      if(reply?.success!==true && reply?.success!=="true") throw Error("Submission unconfirmed");
+      const error=await window.deliverMISLRequest(recipient.textContent,
+        {...details,_subject:subject,_url:"https://mislab.ca/tools/lca/",_honey:""},
+        (message,stop)=>{
+          status(message);
+          result.append(stop);
+          if(!el("professional").hidden) result.scrollIntoView({block:"nearest"});
+        });
+      if(error){
+        status(error,true,true);
+        return;
+      }
       form.reset();
       status("Request submitted. MIS Lab will use your email address to follow up.");
     }catch{
-      status("We couldn’t confirm submission. Try again or contact",true,true);
+      status("We couldn’t confirm submission. Please contact",true,true);
     }finally{
-      clearTimeout(timer);
       for(const control of controls) control.disabled=false;
       validate();
       set("sendLabel","Submit request");

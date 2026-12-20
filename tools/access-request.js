@@ -62,7 +62,7 @@
           <span>Submit request</span>
         </button>
       </div>
-      <p id="requestResult" role="alert" hidden></p>
+      <p id="requestResult" role="status" hidden></p>
     </form>
     <div id="requestSuccess" role="status" hidden>
       <h3 tabindex="-1">Request submitted</h3>
@@ -119,8 +119,15 @@
     get('requestOptional').hidden = goal.required = purpose.value === 'Other';
     goal.setCustomValidity(goal.required && !goal.value.trim() ? 'Describe the purpose of your request.' : '');
   }
-  function error(message) {
-    result.textContent = message + ' ' + recipient;
+  function status(message, stop) {
+    result.textContent = message + ' ';
+    result.toggleAttribute('data-error', !stop);
+    if (stop) result.append(stop);
+    else {
+      const address = document.createElement('strong');
+      address.textContent = recipient;
+      result.append(address);
+    }
     result.hidden = false;
     if (dialog.open) result.scrollIntoView({block:'nearest'});
   }
@@ -135,7 +142,7 @@
     validate();
     if (!form.reportValidity()) return;
     if (get('requestWebsite').value) {
-      error('Request not sent. Please contact');
+      status('Request not sent. Please contact');
       return;
     }
     // Send only the listed fields and canonical page, never query strings or video state.
@@ -149,25 +156,22 @@
     result.hidden = true;
     fields.disabled = send.disabled = true;
     send.querySelector('span').textContent = 'Submitting…';
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('https://formsubmit.co/ajax/' + recipient, {
-        method:'POST', credentials:'omit', referrerPolicy:'origin', redirect:'error',
-        headers:{Accept:'application/json'}, signal:controller.signal, body:new URLSearchParams(data)
-      });
-      // FormSubmit can also report a rejection in a 200 response.
-      const reply = response.ok ? await response.json() : null;
-      if (reply?.success !== true && reply?.success !== 'true') throw Error('Submission unconfirmed');
+      const error = await window.deliverMISLRequest(recipient, data, status);
+      if (error) {
+        status(error);
+        return;
+      }
+      result.hidden = true;
+      result.replaceChildren();
       form.reset();
       validate();
       form.hidden = true;
       success.hidden = false;
       if (dialog.open) success.querySelector('h3').focus();
     } catch {
-      error('We couldn’t confirm submission. Try again or contact');
+      status('We couldn’t confirm submission. Please contact');
     } finally {
-      clearTimeout(timer);
       fields.disabled = send.disabled = false;
       send.querySelector('span').textContent = 'Submit request';
     }
