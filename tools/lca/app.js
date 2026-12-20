@@ -237,7 +237,7 @@ function setupPrivacy(){
     set("dropNotice",notice);
     set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required.");
   }else{
-    set("methodEstimate","The research neural network adjusts geometric estimates of part volume, support volume and motion time.");
+    set("methodEstimate","The research edition uses advanced AI models to refine estimates of part volume, support volume and motion time.");
     el("communityValidation").hidden=true;
     el("dataLicence").hidden=true;
     set("processingTitle","Local processing");
