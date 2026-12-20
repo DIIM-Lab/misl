@@ -90,6 +90,9 @@
       main { flex: 1; }
       .page-header__title { line-height: 1.2; }
       .tools { max-width: 1200px; margin: auto; padding: clamp(32px, 5vw, 68px) 24px; }
+      .tool + .tool { margin-top: clamp(24px, 3vw, 38px); }
+      #lca .tool__preview, #facemotion .tool__preview { background: linear-gradient(125deg, #e3f5f0, #f2faf8 55%, #d7eee9); }
+      #consolidesign .tool__preview { background: linear-gradient(125deg, #e3ecf5, #f5f9ff 55%, #e8effa); }
       .tool {
         display: grid; grid-template-columns: 45% 55%; overflow: hidden;
         border: 1px solid #dce4ef; border-radius: 18px; box-shadow: 0 6px 28px #172b4d0c;
@@ -236,6 +239,60 @@
           </div>
           <div class="tool__preview">
             <img src="product-lens-preview.png" width="1120" height="627" alt="Product Lens example for a digital camera. An estimated 70.7% find customization appealing, 46.9% would pay more and 51.2% would wait longer." />
+          </div>
+        </article>
+        <article class="tool" id="lca" aria-labelledby="lca-title">
+          <div class="tool__content">
+            <h2 id="lca-title" class="tool__title">
+              <img src="lca/favicon.svg" width="40" height="40" alt="" />AI4LCA
+            </h2>
+            <p class="tool__copy">Estimate material use, print time and environmental impacts for a 3D-printed part. Compare print settings for PLA, ABS and PETG and explore trade-offs between emissions, time and material use.</p>
+            <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA">Launch AI4LCA
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <p class="tool__reference">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>
+              <a href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer">Read the paper by Naser et al. (2023)&nbsp;<span aria-hidden="true">&#8599;</span></a>
+            </p>
+          </div>
+          <div class="tool__preview">
+            <img src="lca-preview.png" width="1120" height="627" loading="lazy" alt="AI4LCA assessment for an example impeller with material and electricity contributions." />
+          </div>
+        </article>
+        <article class="tool" id="facemotion" aria-labelledby="facemotion-title">
+          <div class="tool__content">
+            <h2 id="facemotion-title" class="tool__title">
+              <img src="facemotion/icon.svg" width="40" height="40" alt="" />FaceMotion
+            </h2>
+            <p class="tool__copy">Explore how facial landmarks guide the design of a custom mask. Move through a simulated scan, inspect the shell and follow the print layers in this illustrated demo.</p>
+            <a class="tool__launch" href="facemotion/" aria-label="Explore the FaceMotion demo">Explore demo
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <p class="tool__reference">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>
+              <a href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request" aria-label="Request access to FaceMotion by email">Request access</a>
+            </p>
+          </div>
+          <div class="tool__preview">
+            <img src="facemotion/preview.png" width="1120" height="627" loading="lazy" alt="Illustration of the FaceMotion workflow showing facial landmarks." />
+          </div>
+        </article>
+        <article class="tool" id="consolidesign" aria-labelledby="consolidesign-title">
+          <div class="tool__content">
+            <h2 id="consolidesign-title" class="tool__title">
+              <img src="consolidesign/icon.svg" width="40" height="40" alt="" />ConsoliDesign
+            </h2>
+            <p class="tool__copy">Explore how three pieces of a bracket could become a single printed part. Separate the components, examine the design space and compare the original assembly with a proposed design.</p>
+            <a class="tool__launch" href="consolidesign/" aria-label="Explore the ConsoliDesign demo">Explore demo
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
+            <p class="tool__reference">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>
+              <a href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request" aria-label="Request access to ConsoliDesign by email">Request access</a>
+            </p>
+          </div>
+          <div class="tool__preview">
+            <img src="consolidesign/preview.png" width="1120" height="627" loading="lazy" alt="Illustrated three-piece bracket in the ConsoliDesign demo." />
           </div>
         </article>
       </div>

@@ -9,7 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script defer src="../download-registration.js"></script>
+  <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="analysis.js"></script>
   <script defer src="app.js"></script>
@@ -61,7 +61,7 @@
       </div>
     </div>
   </div>
-  <p id="uploadNotice" hidden>AI4LCA sends your STL to the server over HTTPS and removes the temporary file after processing.</p>
+  <p id="uploadNotice" hidden>Your STL stays on this device. AI4LCA sends geometry measurements and print settings to the prediction service.</p>
   <div id="serviceStatus" role="status" aria-atomic="true" hidden>
     <span id="serviceMessage"></span>
     <button id="retryConnection" type="button">Try again</button>
@@ -289,7 +289,6 @@
       <section class="panel">
         <h2 id="processingTitle">File processing and privacy</h2>
         <p id="processingNote"></p>
-        <p id="usageNotice" hidden></p>
       </section>
     </div>
     <section class="panel credits">

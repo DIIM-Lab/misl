@@ -116,16 +116,49 @@ async function request(path,options={}){
   return response;
 }
 
-// Keep the original filename out of hosted URLs and add it back to browser reports.
+// Cache only the active part's measurements. The original buffer is also used for 3D viewing.
+async function localGeometry(part,pose){
+  if(part.measured?.pose===pose) return part.measured;
+  const worker=new Worker("geometry-worker.js");
+  try {
+    const {geometry,sha256}=await new Promise((resolve,reject)=>{
+      worker.onmessage=({data})=>{
+        if(data.error) reject(Error(data.error));
+        else resolve(data);
+      };
+      worker.onerror=()=>reject(Error("Geometry processing failed. Reload the page and try a smaller STL."));
+      const data=part.data.slice(0);
+      worker.postMessage({id:1,data,pose},[data]);
+    });
+    part.measured={geometry,sha256,pose};
+    return part.measured;
+  }finally{
+    worker.terminate();
+  }
+}
+
 async function requestReport(endpoint,part,settings){
-  const query=new URLSearchParams({...settings,filename:cfg.hosted?"part.stl":part.name});
-  const headers={"Content-Type":"application/octet-stream"};
-  const resp=await request(endpoint+"?"+query,{method:"POST",headers,body:part.data});
+  const query=new URLSearchParams(settings);
+  let options, measured;
+  if(publicPage || cfg.hosted){
+    // Never downgrade to a raw mesh upload if a server is serving an older version.
+    if(cfg.geometry_only!==true) throw Error("The online service needs an update. Your STL stayed on this device.");
+    measured=await localGeometry(part,settings.pose);
+    options={headers:{"Content-Type":"application/json"},body:JSON.stringify({geometry:measured.geometry})};
+  }else{
+    query.set("filename",part.name);
+    options={headers:{"Content-Type":"application/octet-stream"},body:part.data};
+  }
+  const resp=await request(endpoint+"?"+query,{method:"POST",...options});
   const report=await resp.json();
-  if(cfg.hosted){
+  if(measured){
     report.filename=part.name;
-    for(const row of report.rows) row.stl=part.name;
-    if(report.optimization) report.optimization.baseline.stl=part.name;
+    report.sha256=measured.sha256;
+    const rows=report.optimization ? [report.optimization.baseline,...report.rows] : report.rows;
+    for(const row of rows){
+      row.stl=part.name;
+      row.stl_sha256=measured.sha256;
+    }
   }
   return report;
 }
@@ -192,13 +225,11 @@ function setupPrivacy(){
     el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","uploadNotice");
     set("dropNotice",notice);
-    set("processingNote",notice+" Your browser uses the original filename for reports you choose to save. Only upload files you have permission to share.");
-    set("usageNotice","Downloads require registration and acceptance of the research terms. MIS Lab records the requested formats. Follow-up is optional.");
+    set("processingNote",notice+" These include dimensions, volume and estimates of support and wall geometry. Your browser adds the filename and file fingerprint to reports locally. Exports require no registration. MIS Lab counts export actions by tool and format without collecting contact details.");
   }else{
     set("processingTitle","Local processing");
     set("processingNote","Your STL stays on this computer. AI4LCA removes temporary mesh files after processing.");
   }
-  el("usageNotice").hidden=!publicPage;
 }
 function download(name,mime,data){
     const a=document.createElement("a");
@@ -208,16 +239,15 @@ function download(name,mime,data){
     a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
-async function exportFile(kind){
+function exportFile(kind){
   if(loading || dirty || !selected) return;
-  if(publicPage){
-    const format=kind==="print" ? "pdf" : ["json","saveSearch"].includes(kind) ? "json" : "csv";
-    if(!window.MISLDownloads){
-      showError("Download registration is unavailable. Reload the page to try again.");
-      return;
-    }
-    if(!await window.MISLDownloads.request("ai4lca",format)) return;
-  }
+  saveReport(kind);
+  if(publicPage) window.countMISLExport?.("ai4lca",{
+    print:"print",csv:"csv",json:"json",lciaCsv:"impacts-csv",
+    saveRanks:"optimization-csv",saveSearch:"optimization-json"
+  }[kind]);
+}
+function saveReport(kind){
   const stem = file.name.slice(0,-4).replace(/[^a-z0-9._-]+/gi,"_");
   const filename = stem+"_"+result.pose+"_"+polymer+"_"+recipe;
   if(kind==="print"){ window.print(); return; }
@@ -303,12 +333,12 @@ function showPublicAbout(connecting=false){
   if(!connecting){
     cfg=undefined;
     lock(false);
-    el("error").hidden=el("usageNotice").hidden=true;
+    el("error").hidden=true;
   }
   switchTab("about");
   el("tab-about").disabled=false;
   el("aboutVersion").hidden=!el("aboutVersion").textContent;
-  if(!cfg) set("processingNote","You can upload an STL once the prediction service is available.");
+  if(!cfg) set("processingNote",el("uploadNotice").textContent);
   set("serviceMessage",connecting
     ? "Connecting to the prediction service. It can take about a minute to start after a period of inactivity. We’ll keep trying automatically."
     : "Online assessment and optimization are unavailable. You can still explore the method and research below.");
@@ -342,7 +372,9 @@ async function start(){
   lock(true);
   const showAbout=publicPage ? setTimeout(()=>showPublicAbout(true),2000) : undefined;
   try{
-    cfg=await configuration();
+    const config=await configuration();
+    if(publicPage && config.geometry_only!==true) throw Error("Incompatible prediction service.");
+    cfg=config;
     cfg.hosted ||= publicPage;
     setupPrivacy();
     el("samples").add(new Option("Choose an example","",true,true));
