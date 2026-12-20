@@ -211,6 +211,8 @@ function nextMessage(source,pose){
   return source===file && result?.pose===pose ? "Updating estimate…" : "Evaluating geometry…";
 }
 function setupRequestForm(){
+  const compare=el("compareEditions");
+  compare.onclick=()=>compare.setAttribute("aria-expanded",String(compare.getAttribute("aria-expanded")!=="true"));
   const form=el("proRequest"), org=el("requestOrg"), goal=el("requestGoal"), parts=el("requestParts");
   const email=el("requestEmail"), recipient=el("requestRecipient"), subject="AI4LCA Professional request";
   const fullName=el("requestName"), role=el("requestRole"), purpose=el("requestPurpose");

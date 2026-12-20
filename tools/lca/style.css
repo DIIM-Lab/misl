@@ -155,14 +155,26 @@ aside svg{margin-top:2px}
 #about p{margin-top:10px}
 #about .aboutIntro{background:#10383c;color:white;border-color:#10383c}
 .aboutIntro .sectionTitle{flex-wrap:wrap}
-#professional{display:grid;grid-template-columns:1fr 1.8fr;gap:22px;scroll-margin-top:220px}
-.proIntro{display:flex;flex-direction:column;padding:clamp(24px,2.4vw,34px);background:#10383c;border-color:#10383c;color:white}
+#professional{display:grid;grid-template-columns:9fr 11fr;gap:22px;scroll-margin-top:220px}
+.proIntro{display:flex;flex-direction:column;padding:clamp(20px,2vw,28px);background:#10383c;border-color:#10383c;color:white}
 .proIntro h2{font-size:24px;letter-spacing:-.6px}
-.proIntro p{margin-top:8px;line-height:1.55;color:#d6e8e8;font-size:15px;text-wrap:pretty}
-.proIntro h3{display:flex;align-items:center;gap:9px;font-size:17px;margin-top:24px}
-.proIntro h3 svg{color:#69ddc5;width:21px;height:21px}
-.proOptions{padding-bottom:24px}
-.proIntro .proFollowUp{margin-top:auto;padding-top:18px;border-top:1px solid #ffffff30;font-size:14px}
+.proIntro p{line-height:1.5;color:#d6e8e8;text-wrap:pretty}
+.editionLead{margin-top:6px;font-size:15px}
+#compareEditions{display:none}
+#editionDetails{display:flex;flex-direction:column;flex:1}
+.editions{table-layout:fixed;margin-top:10px;font-size:14px;line-height:1.4}
+.editions th,.editions td{white-space:normal;text-align:left;vertical-align:top;padding:11px 0;border-bottom:1px solid #ffffff26}
+.editions th{background:none;color:white;font-weight:650;font-size:17px}
+.editions th svg{width:20px;height:20px;margin-right:8px;vertical-align:-4px}
+.editions th:last-child{color:#80e7cf}
+.editions :is(th,td):first-child{width:47%;padding-right:16px}
+.editions :is(th,td):last-child{padding-left:16px;border-left:1px solid #ffffff26}
+.editions td{color:#e2f0f0}
+.editionAccuracy summary,#compareEditions{justify-content:space-between;align-items:center;gap:6px;cursor:pointer;list-style:none;font-weight:600;color:#80e7cf}
+.editionAccuracy summary{display:flex;min-height:44px}
+.editionAccuracy[open] svg,#compareEditions[aria-expanded=true] svg{transform:rotate(180deg)}
+.editionAccuracy p{font-size:13px;padding-bottom:10px}
+.proFollowUp{margin-top:auto;padding-top:12px;border-top:1px solid #ffffff26}
 #proRequest{padding:var(--pad)}
 #proRequest label{display:block;min-width:0}
 #proRequest label span{font-weight:400;color:var(--muted)}
@@ -299,9 +311,13 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .wrap{width:min(94%,660px)}.workspace,.searchLayout,#about{grid-template-columns:minmax(0,1fr)}.stage{height:290px}
   #about,.aboutColumn{gap:15px}
   #professional{grid-template-columns:minmax(0,1fr);gap:14px}
-  .proIntro{padding:14px 18px}
-  .proIntro h2,.proOptions,.proIntro .proFollowUp{display:none}
-  .proIntro p{margin:0;font-size:14px}
+  .proIntro{padding:10px 16px}
+  .editionLead{font-size:14px;margin-top:0}
+  .editions{font-size:13px}
+  .editions th{font-size:15px}
+  .editions :is(th,td):first-child{padding-right:9px}
+  .editions :is(th,td):last-child{padding-left:9px}
+  .proFollowUp{padding-bottom:5px}
   .headingTitle h1{font-size:clamp(26px,4.5vw,29px)}
   .headingTitle{gap:8px}
   #uploadNotice{font-size:11px;padding:4px 6px}
@@ -315,6 +331,12 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   #ranks tr td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:400;color:var(--muted);margin-bottom:3px;white-space:normal}
   #ranks tr th{font-size:15px;grid-column:1/3}
   #ranks tr td:last-child{grid-area:1/3/2/-1;text-align:right}
+}
+@media screen and (max-width:900px){
+  .proIntro h2,#compareEditions[aria-expanded=false]~#editionDetails{display:none}
+  #compareEditions{display:flex;background:none;border:0;width:100%;padding:0;min-height:36px;margin:-6px 0 0;font-size:16px;color:white}
+  #compareEditions:focus-visible{outline-offset:-1px}
+  #compareEditions svg{color:#80e7cf}
 }
 @media screen and (min-width:760px){
   .brand,.labLink,.workflow button{padding-bottom:12px}
@@ -356,8 +378,9 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
 }
 @media(max-width:550px){
   .workflow:has(#tab-professional) button svg{display:none}
-  #proRequest{padding:15px}
-  .requestFields,.requestTypes{gap:10px}
+  #proRequest{padding:14px}
+  .requestFields{gap:8px 10px;margin:10px 0 8px}
+  .requestTypes{gap:10px}
   .requestTypes{grid-template-columns:2fr 3fr}
   .requestFields label:has(#requestName,#requestEmail){grid-column:1/-1}
   .requestActions{flex-direction:column;align-items:stretch;gap:10px;margin-top:10px}
@@ -400,6 +423,7 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
 }
 @media screen and (max-width:380px){
   .workflow button svg{display:none}
+  .editions th svg{display:none}
 }
 @media print{
   #uploadNotice,#serviceStatus,#printerToggle,#proRequest{display:none!important}

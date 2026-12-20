@@ -8,11 +8,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca https://formsubmit.co/ajax/mislab.yang@gmail.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=community7">
+  <link rel="stylesheet" href="style.css?v=community8">
   <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="analysis.js?v=community7"></script>
-  <script defer src="app.js?v=community7"></script>
+  <script defer src="app.js?v=community8"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -255,15 +255,32 @@
   </div>
   <section role="tabpanel" id="professional" aria-labelledby="tab-professional" hidden>
     <div class="panel proIntro">
-      <h2>Work with MIS Lab</h2>
-      <p>MIS Lab offers demos and batch assessments using advanced AI models.</p>
-      <div class="proOptions">
-        <h3><svg aria-hidden="true"><use href="#cube"/></svg>Demo</h3>
-        <p>See how material and print settings affect the estimated footprint of a part.</p>
-        <h3><svg aria-hidden="true"><use href="#chart"/></svg>Batch assessment</h3>
-        <p>For approved projects, get a combined report with environmental impact estimates for each part.</p>
+      <h2>Compare editions</h2>
+      <button type="button" id="compareEditions" aria-expanded="false" aria-controls="editionDetails">
+        Community vs. Professional <svg aria-hidden="true"><use href="#chev"/></svg>
+      </button>
+      <p class="editionLead">Assess one part or get a batch report from MIS Lab.</p>
+      <div id="editionDetails">
+        <table class="editions" aria-label="Community and Professional features">
+          <thead>
+            <tr>
+              <th scope="col"><svg aria-hidden="true"><use href="#cube"/></svg>Community</th>
+              <th scope="col"><svg aria-hidden="true"><use href="#briefcase"/></svg>Professional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Free in your browser</td><td>By request through MIS Lab</td></tr>
+            <tr><td>Optimize print settings for one STL at a time</td><td>Compare materials and print settings across multiple parts</td></tr>
+            <tr><td>Simplified prediction model</td><td>Advanced AI models</td></tr>
+            <tr><td>Export individual results as CSV, JSON or PDF</td><td>MIS Lab reviews each part’s results and sends a combined report</td></tr>
+          </tbody>
+        </table>
+        <details class="editionAccuracy">
+          <summary>How does accuracy compare?<svg class="small" aria-hidden="true"><use href="#chev"/></svg></summary>
+          <p>We compared carbon estimates against Cura simulations for four part families held out of training. Each edition had lower error for two families. We haven’t verified accuracy on physical prints.</p>
+        </details>
+        <p class="proFollowUp">Request a demo with example parts or a batch assessment for your project. MIS Lab will follow up by email.</p>
       </div>
-      <p class="proFollowUp">MIS Lab will follow up by email. Your STL and results stay on your device.</p>
     </div>
     <form id="proRequest" class="panel" aria-labelledby="requestTitle" aria-describedby="requestPrivacy">
       <fieldset>
@@ -314,7 +331,7 @@
         <textarea id="requestGoal" rows="2" maxlength="400" aria-describedby="requestHelp" placeholder="What would you like to learn or compare?"></textarea>
       </label>
       <div class="requestActions">
-        <p id="requestPrivacy"><span id="requestHelp">Leave out confidential details.</span> <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your request to MIS Lab and keeps it for 30 days.</p>
+        <p id="requestPrivacy"><span id="requestHelp">Leave out confidential details. No files are sent.</span> <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your request to MIS Lab and keeps it for 30 days.</p>
         <button id="sendRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg><span id="sendLabel">Submit request</span></button>
       </div>
       <div id="requestResult" role="status" aria-live="polite" hidden>
