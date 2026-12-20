@@ -9,3 +9,7 @@ humandt IN CNAME diim-lab.github.io.
 robotics IN CNAME diim-lab.github.io.
 agriculture IN CNAME diim-lab.github.io.
 energy IN CNAME diim-lab.github.io.
+
+; For api.mislab.ca, replace YOUR-RENDER-HOST with the exact subdomain
+; assigned to MISL-Backend in Render, then uncomment the record.
+; api 1 IN CNAME YOUR-RENDER-HOST.onrender.com. ; cf_tags=cf-proxied:false
