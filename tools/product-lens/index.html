@@ -58,6 +58,76 @@ end`},Bg=function(){for(var a=[],t=0;t<arguments.length;t++)a[t]=arguments[t];re
   </head>
   <body>
     <div id="root"></div>
+    <script>
+    (() => {
+      const root = document.getElementById("root");
+      const hosted = ["https://mislab.ca", "https://www.mislab.ca"].includes(location.origin);
+      if (!root || !hosted) return;
+
+      // Only fixed action names leave the page. Reporting is optional and never retried.
+      function record(event) {
+        try {
+          fetch("https://api.mislab.ca/usage", {
+            method: "POST", credentials: "omit", referrerPolicy: "no-referrer",
+            keepalive: true, redirect: "error",
+            headers: {"X-MISL-Tool": "product-lens", "X-MISL-Event": event}
+          }).catch(() => {});
+        } catch {}
+      }
+
+      let viewed = false;
+      function onRender() {
+        if (!viewed && root.querySelector("#predictor")) {
+          viewed = true;
+          record("page_views");
+        }
+        const intro = root.querySelector("dialog .dialog-body p:first-child .lab-name");
+        if (intro && !root.querySelector("#usage-note")) {
+          const note = document.createElement("p");
+          note.id = "usage-note";
+          note.textContent = "MIS Lab counts page views, predictions, comparisons and PDF exports. Your product names and selections stay in this browser.";
+          intro.closest("p").after(note);
+        }
+      }
+      new MutationObserver(onRender).observe(root, {childList: true});
+      onRender();
+
+      function afterComparison() {
+        requestAnimationFrame(() => {
+          if (root.querySelectorAll(".comparison .product-card").length === 2 &&
+              !root.querySelector(".edit-product")) record("comparisons");
+        });
+      }
+      root.addEventListener("submit", event => {
+        if (event.target.matches("#inputs")) {
+          const previous = root.querySelector(".results .dashboard");
+          requestAnimationFrame(() => {
+            const current = root.querySelector(".results .dashboard");
+            if (current && current !== previous && !root.querySelector(".results .stale")) record("estimates");
+          });
+        } else if (event.target.matches(".comparison .edit-product")) {
+          afterComparison();
+        }
+      }, true);
+
+      root.addEventListener("change", event => {
+        const select = event.target;
+        if (select.matches(".comparison .card-controls select") &&
+            !["", "new", "copy"].includes(select.value)) afterComparison();
+      }, true);
+
+      document.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (button && root.contains(button)) {
+          const entering = button.matches("nav button") && button.textContent.trim() === "Compare" &&
+                           !root.querySelector(".comparison");
+          if (entering || button.matches(".comparison .latest button")) afterComparison();
+        }
+        // A generated PDF creates a temporary download link outside the React tree.
+        if (event.target.matches('body > a[download][href^="blob:"]')) record("exports");
+      }, true);
+    })();
+    </script>
   <!--
 react/LICENSE
 MIT License

@@ -7,7 +7,7 @@ const grams = n => (n > 0 && n < .005 ? "<0.01" : fmt(n)) + " g";
 const impact = n => fmt(n) + " g CO₂e";
 const locations = {ON:"Ontario", QC:"Québec"};
 const publicPage = ["mislab.ca","www.mislab.ca"].includes(location.hostname);
-const apiRoot = publicPage ? "https://lca-api.mislab.ca/api/" : "/api/";
+const apiRoot = publicPage ? "https://api.mislab.ca/" : "/api/";
 const viewer = new PartView(el("view"));
 let cfg, file, result, selected;
 let polymer="PLA", region="ON", loading=false, dirty=false, recipe="R09";
@@ -103,7 +103,8 @@ function render(){
 }
 async function request(path,options={}){
   let response;
-  try { response = await fetch(apiRoot+path,{...options,credentials:"omit",referrerPolicy:"no-referrer"}); }
+  const route = publicPage && path!=="usage" ? "lca/"+path : path;
+  try { response = await fetch(apiRoot+route,{...options,redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"}); }
   catch {throw Error(cfg?.hosted===false ? "The local service is unavailable. Relaunch AI4LCA and reopen its local address." :
     "AI4LCA is unavailable. Check your connection and try again.");}
   if (!response.ok){
@@ -189,7 +190,8 @@ function nextMessage(source,pose){
 function recordAction(event){
   if(!cfg.usage_enabled) return;
   // Reporting a click is optional. It must never interrupt the report itself.
-  request("usage",{method:"POST",headers:{"X-AI4LCA-Event":event},keepalive:true}).catch(()=>{});
+  const headers=publicPage ? {"X-MISL-Tool":"ai4lca","X-MISL-Event":event} : {"X-AI4LCA-Event":event};
+  request("usage",{method:"POST",headers,keepalive:true}).catch(()=>{});
 }
 function setupPrivacy(){
   if(cfg.hosted){
@@ -199,7 +201,7 @@ function setupPrivacy(){
     el("open").setAttribute("aria-describedby","uploadNotice");
     set("dropNotice",notice);
     set("processingNote",notice+" Your browser uses the original filename for reports you choose to save. Only upload files you have permission to share.");
-    set("usageNotice","AI4LCA records anonymous daily counts across all visitors. These counts exclude filenames, print settings and visitor identifiers.");
+    set("usageNotice","MIS Lab records anonymous daily counts for each tool. These counts exclude filenames, print settings and visitor identifiers.");
   }else{
     set("processingTitle","Local processing");
     set("processingNote","Your STL stays on this computer. AI4LCA removes temporary mesh files after processing.");
