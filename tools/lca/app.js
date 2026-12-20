@@ -210,9 +210,60 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
 function nextMessage(source,pose){
   return source===file && result?.pose===pose ? "Updating estimate…" : "Evaluating geometry…";
 }
+function setupRequestForm(){
+  const form=el("proRequest"), org=el("requestOrg"), goal=el("requestGoal"), parts=el("requestParts");
+  const recipient=el("requestRecipient").textContent, subject="AI4LCA Professional request";
+  const result=el("requestResult"), manual=el("requestText");
+  function validate(){
+    org.setCustomValidity(org.value && !org.value.trim() ? "Enter your organization." : "");
+    goal.setCustomValidity(goal.value && !goal.value.trim() ? "Describe your goal." : "");
+    parts.setCustomValidity(parts.value && !Number.isSafeInteger(parts.valueAsNumber)
+      ? "Enter a whole number of parts." : "");
+  }
+  form.oninput=()=>{
+    result.hidden=manual.hidden=true;
+    manual.value="";
+    validate();
+  };
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    validate();
+    if(!form.reportValidity()) return;
+    // Only the visitor's three entries go into the draft. Never include the current build.
+    const body=["Hello MIS Lab,","","I’d like to discuss AI4LCA Professional for this project.","",
+      "Organization: "+org.value.trim(),"Approximate number of parts: "+parts.valueAsNumber,
+      "Goal: "+goal.value.trim().replace(/\r?\n/g,"\r\n")].join("\r\n");
+    const message="Subject: "+subject+"\r\n\r\n"+body;
+    const url="mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    result.hidden=false;
+    manual.hidden=true;
+    if(event.submitter===el("copyRequest")){
+      try{
+        await navigator.clipboard.writeText(message);
+        set("requestStatus","Request copied. Paste it into an email to");
+        return;
+      }catch{
+        set("requestStatus","Copy the text below and email it to");
+      }
+    }else if(url.length<=2000){
+      set("requestStatus","If your email app didn’t open, copy the request and email it to");
+      const link=document.createElement("a");
+      link.href=url;
+      link.click();
+      return;
+    }else{
+      set("requestStatus","This request is too long for an email link. Copy the text below and email it to");
+    }
+    manual.value=message;
+    manual.hidden=false;
+    manual.focus();
+    manual.select();
+  };
+}
 function setupProfessional(){
   const card=el("professional");
   card.hidden=false;
+  setupRequestForm();
   let previousTab="assessment";
   function followLink(event){
     if(location.hash==="#professional"){
@@ -330,13 +381,15 @@ for(const b of el("region").children) b.onclick=()=>{region=b.value;render();};
 for(const b of document.querySelectorAll("[data-zoom]")) b.onclick=()=>viewer.zoom(+b.dataset.zoom);
 el("reset").onclick=()=>viewer.reset();
 document.addEventListener("dragover",e=>{
+  if(!el("about").hidden && !e.dataTransfer.types.includes("Files")) return;
   e.preventDefault();
-  if(cfg && !loading && !dirty && e.dataTransfer.types.includes("Files")) el("drop").hidden=false;
+  if(el("about").hidden && cfg && !loading && !dirty && e.dataTransfer.types.includes("Files")) el("drop").hidden=false;
 });
 document.addEventListener("dragleave",e=>{if(!e.relatedTarget) el("drop").hidden=true;});
 document.addEventListener("drop",e=>{
+  if(!el("about").hidden && !e.dataTransfer.types.includes("Files")) return;
   e.preventDefault();el("drop").hidden=true;
-  if(!cfg || loading || dirty) return;
+  if(!el("about").hidden || !cfg || loading || dirty) return;
   const files=e.dataTransfer.files;
   if(files.length===1) loadPart(files[0]); else showError("Drop one STL at a time.");
 });

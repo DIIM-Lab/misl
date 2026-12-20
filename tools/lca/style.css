@@ -65,7 +65,7 @@ canvas{display:block;width:100%;height:100%}
 #uploadNotice,#dropNotice{font-size:13px;line-height:1.5;color:var(--muted)}
 #uploadNotice{margin:-8px 0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;text-wrap:pretty}
 #localNote strong,#professional .tag{color:var(--teal)}
-#uploadNotice a,#professional a{display:inline-flex;gap:7px;align-items:center;color:var(--teal);font-weight:650;text-decoration:none}
+#uploadNotice a{display:inline-flex;gap:7px;align-items:center;color:var(--teal);font-weight:650;text-decoration:none}
 #uploadNotice a{min-height:26px}
 #uploadNotice a:hover{text-decoration:underline;text-underline-offset:4px}
 #uploadNotice a span{font-size:17px}
@@ -156,8 +156,18 @@ aside svg{margin-top:2px}
 #professional{scroll-margin-top:18px}
 #professional:focus-visible{outline:3px solid #42c8b1;outline-offset:3px}
 #professional .tag{background:#e3f5ef}
-#professional a{margin-top:16px;min-height:42px;border:1px solid #85aca8;border-radius:9px;padding:0 15px}
-#professional a:hover{background:#f1f8f7;border-color:var(--teal)}
+#proRequest{margin-top:18px;border-top:1px solid var(--edge)}
+#proRequest label{display:block;min-width:0}
+#about #requestHelp,#about .requestHint{margin-top:6px;font-size:13px;color:var(--muted)}
+.requestFields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(155px,1fr);gap:14px;margin:14px 0}
+#proRequest input,#proRequest textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:white;border:1px solid #cad7da;border-radius:8px;padding:9px 11px;margin-top:6px}
+#proRequest input{height:42px}
+#proRequest textarea{line-height:1.45;resize:vertical}
+#proRequest textarea:focus-visible{outline:3px solid #42c8b1;outline-offset:2px}
+#proRequest :user-invalid{background:#fff7f0;border-color:#c26a2f}
+.requestActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#requestResult{margin-top:12px;padding:12px;border-radius:8px;background:#edf7f4;line-height:1.55;overflow-wrap:anywhere}
+#requestRecipient{color:var(--teal);user-select:all}
 .aboutIntro .labName{font-weight:650;font-size:15px;color:#72e2c5;text-underline-offset:4px;text-decoration-color:#72e2c580}
 .aboutIntro .labName:hover{color:white;text-decoration-color:currentColor}
 .labName svg{vertical-align:-2px;margin-left:2px}
@@ -297,6 +307,9 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   #tab-about{flex:.73}
 }
 @media(max-width:550px){
+  .requestFields{grid-template-columns:minmax(0,1fr)}
+  #proRequest input,#proRequest textarea{font-size:16px}
+  .requestActions button{flex:auto;font-size:13px;padding:0 10px}
   .wrap{width:92%}.actions{width:100%}.actions>*{flex:1}.actions #export{width:100%}
   .aboutIntro .labName{font-size:13px}.aboutIntro .tag{font-size:11px}
   .hint,#sample-tag,#autosave{display:none}.filebar{padding:0 14px;gap:7px}
