@@ -63,7 +63,12 @@ canvas{display:block;width:100%;height:100%}
 @keyframes rotate{to{transform:rotate(360deg)}}
 #drop{position:fixed;font-size:22px;z-index:12;border:3px dashed var(--teal);pointer-events:none}
 #uploadNotice,#dropNotice{font-size:13px;line-height:1.5;color:var(--muted)}
-#uploadNotice{margin:-8px 0 16px;text-align:right;text-wrap:pretty}
+#uploadNotice{margin:-8px 0 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;text-wrap:pretty}
+#localNote strong,#professional .tag{color:var(--teal)}
+#uploadNotice a,#professional a{display:inline-flex;gap:7px;align-items:center;color:var(--teal);font-weight:650;text-decoration:none}
+#uploadNotice a{min-height:26px}
+#uploadNotice a:hover{text-decoration:underline;text-underline-offset:4px}
+#uploadNotice a span{font-size:17px}
 #serviceStatus{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 18px;margin-bottom:18px;border:1px solid #badbd5;border-radius:12px;background:#ebf7f4;line-height:1.5}
 #serviceStatus span{flex:1 1 32em}
 #serviceStatus button{color:var(--teal);border-color:#a5c7c1}
@@ -147,7 +152,12 @@ aside svg{margin-top:2px}
 #about p,#about li{color:#455f67;line-height:1.6;text-wrap:pretty}
 #about p{margin-top:10px}
 #about .aboutIntro{background:#10383c;color:white;border-color:#10383c}
-.aboutIntro .sectionTitle{flex-wrap:wrap}
+.aboutIntro .sectionTitle,#professional .sectionTitle{flex-wrap:wrap}
+#professional{scroll-margin-top:18px}
+#professional:focus-visible{outline:3px solid #42c8b1;outline-offset:3px}
+#professional .tag{background:#e3f5ef}
+#professional a{margin-top:16px;min-height:42px;border:1px solid #85aca8;border-radius:9px;padding:0 15px}
+#professional a:hover{background:#f1f8f7;border-color:var(--teal)}
 .aboutIntro .labName{font-weight:650;font-size:15px;color:#72e2c5;text-underline-offset:4px;text-decoration-color:#72e2c580}
 .aboutIntro .labName:hover{color:white;text-decoration-color:currentColor}
 .labName svg{vertical-align:-2px;margin-left:2px}
@@ -254,7 +264,6 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .params{gap:8px}.params label{font-size:12px}.impactTable td,.impactTable th{padding-inline:4px}
 }
 @media(max-width:900px){
-  #uploadNotice{text-align:left}
   .wrap{width:min(94%,660px)}.workspace,.searchLayout,#about{grid-template-columns:minmax(0,1fr)}.stage{height:290px}
   #about,.aboutColumn{gap:15px}
   .actions button{padding:0 10px}
@@ -323,7 +332,7 @@ thead th{font-size:12px;color:#46626a;background:#f0f5f6}
   .workflow button svg{display:none}
 }
 @media print{
-  #uploadNotice,#serviceStatus{display:none}
+  #uploadNotice,#serviceStatus,#professional{display:none}
   @page{size:landscape;margin:10mm}
   *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   :root{--pad:12px;background:white;font-size:12px}.wrap{width:100%}

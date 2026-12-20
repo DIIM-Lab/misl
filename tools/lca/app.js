@@ -210,12 +210,30 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
 function nextMessage(source,pose){
   return source===file && result?.pose===pose ? "Updating estimate…" : "Evaluating geometry…";
 }
+function setupProfessional(){
+  const card=el("professional");
+  card.hidden=false;
+  let previousTab="assessment";
+  function followLink(event){
+    if(location.hash==="#professional"){
+      previousTab=el("optimization").hidden ? "assessment" : "optimization";
+      switchTab("about");
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:"center"});
+    }else if(event && new URL(event.oldURL).hash==="#professional"){
+      switchTab(previousTab);
+    }
+  }
+  window.addEventListener("hashchange",followLink);
+  followLink();
+}
 function setupPrivacy(){
   if(publicPage){
-    const notice=el("uploadNotice").textContent;
-    el("uploadNotice").hidden=false;
+    setupProfessional();
+    const notice=el("localNote").textContent;
+    el("uploadNotice").hidden=!el("about").hidden;
     el("dropNotice").hidden=false;
-    el("open").setAttribute("aria-describedby","uploadNotice");
+    el("open").setAttribute("aria-describedby","localNote");
     set("dropNotice",notice);
     set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required.");
   }else{

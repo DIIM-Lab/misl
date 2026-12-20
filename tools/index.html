@@ -109,6 +109,9 @@
         transition: background var(--transition);
       }
       .tool__launch:hover { background: #14486e; }
+      .tool__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+      .tool__access { font-size: .9rem; font-weight: 600; color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; }
+      .tool__access:hover { color: #0e7490; }
       .tool__reference { margin-top: 24px; display: flex; gap: 9px; align-items: flex-start; color: #50637b; font-size: .85rem; }
       .tool__reference svg { flex: none; margin-top: 2px; }
       .tool__reference a { color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
@@ -246,10 +249,13 @@
             <h2 id="lca-title" class="tool__title">
               <img src="lca/favicon.svg" width="40" height="40" alt="" />AI4LCA
             </h2>
-            <p class="tool__copy">Estimate material use, print time and environmental impacts for a 3D-printed part. Compare print settings for PLA, ABS and PETG and explore trade-offs between emissions, time and material use.</p>
-            <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA">Launch AI4LCA
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </a>
+            <p class="tool__copy">Compare print settings for PLA, ABS and PETG in your browser. Estimate material use, print time and environmental impacts for one part. For batch assessments, request a Professional evaluation with MIS Lab.</p>
+            <div class="tool__actions">
+              <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA Community Edition">Launch Community Edition
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+              <a class="tool__access" href="lca/#professional">Professional access</a>
+            </div>
             <p class="tool__reference">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>
               <a href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer">Read the paper by Naser et al. (2023)&nbsp;<span aria-hidden="true">&#8599;</span></a>

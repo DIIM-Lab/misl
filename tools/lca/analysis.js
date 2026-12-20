@@ -69,6 +69,8 @@ window.addEventListener("beforeprint",()=>{if(!el("optimization").hidden) setHea
 window.addEventListener("afterprint",()=>{if(!el("optimization").hidden) setHeading("optimization");});
 
 function switchTab(id){
+  if(id!=="about" && publicPage && location.hash==="#professional")
+    history.replaceState(history.state,"",location.pathname+location.search);
   setHeading(id);
   if(id!=="about") el("serviceStatus").hidden=true;
   el("uploadNotice").hidden=id==="about" || !publicPage;
