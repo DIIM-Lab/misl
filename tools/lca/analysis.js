@@ -71,7 +71,7 @@ window.addEventListener("afterprint",()=>{if(!el("optimization").hidden) setHead
 function switchTab(id){
   setHeading(id);
   if(id!=="about") el("serviceStatus").hidden=true;
-  el("uploadNotice").hidden=id==="about" || !cfg?.hosted;
+  el("uploadNotice").hidden=id==="about" || !publicPage;
   el("buildActions").hidden=id==="about";
   for(const tab of document.querySelectorAll(".workflow [role=tab]")){
     const panel=el(tab.getAttribute("aria-controls"));
@@ -154,6 +154,7 @@ function renderImpacts(r){
 function impactExportRows(){
   const r=selected;
   const shared={stl:file.name,stl_sha256:result.sha256,polymer,region,pose:r.pose,recipe:r.recipe,
+    ...(publicPage ? {model_edition:cfg.edition,model_version:cfg.version,model_sha256:cfg.model_sha256} : {}),
     ...valuesOf(r),filament_g:r.filament_g,print_kWh:r.print_kWh};
   const climate={...shared,method:"Pathway A",category:"Climate change",unit:"g CO2e",
     upstream:r.filament_gCO2e,printing:r[region+"_print_gCO2e"],sum:r[region+"_total_gCO2e"],

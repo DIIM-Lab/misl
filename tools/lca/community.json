@@ -1,0 +1,419 @@
+{
+  "edition": "AI4LCA Community",
+  "version": "1.0",
+  "fit": {
+    "part": {
+      "bias": -0.016135572904,
+      "part": 0.018937840536,
+      "fill": 0.009706440891,
+      "ucurved": -0.072210376383,
+      "ubed": 0.409472351344,
+      "uoverhang": 0.473075207824,
+      "uskin": -0.440967982831
+    },
+    "support": {
+      "support": 0.099630685561,
+      "shadow": 0.012935287482,
+      "spread": 0.039339372955
+    },
+    "time": {
+      "bias": -1.351568380044,
+      "part": 0.063104323341,
+      "skin": -0.446457719438,
+      "outer": 0.416539074249,
+      "speed": 0.011338647701,
+      "solid": 0.055135588261,
+      "travel": 0.000592094849,
+      "specific": 0.095116233306,
+      "curved": -0.175293566194,
+      "overhang": 0.512639924083,
+      "spread": 0.314827048716,
+      "core": 0.542885444074,
+      "walls": 0.048082601594,
+      "fill": 0.359672421664
+    }
+  },
+  "ranges": {
+    "volume_cm3": [
+      4.883319633819179,
+      30.35732078921307
+    ],
+    "area_cm2": [
+      31.83519556909262,
+      160.1368929982924
+    ],
+    "x_mm": [
+      28.0,
+      65.05382537841797
+    ],
+    "y_mm": [
+      5.0,
+      46.0
+    ],
+    "z_mm": [
+      5.0,
+      65.05382537841797
+    ],
+    "wall_mm2": [
+      1948.9086076691215,
+      13103.446962658134
+    ],
+    "skin_mm2": [
+      610.4149768116604,
+      7214.6088674362045
+    ],
+    "projected_mm2": [
+      280.00000000000006,
+      2962.623046313327
+    ],
+    "overhang_mm2": [
+      0.0,
+      1526.2960729599
+    ],
+    "void_cm3": [
+      0.0,
+      48.95686166575312
+    ],
+    "specific_area": [
+      3.5339037222860665,
+      8.120300899878668
+    ],
+    "void_ratio": [
+      0.0,
+      2.418565196957971
+    ]
+  },
+  "printer": "CuraEngine 4.8.0 / Prusa i3 MK3 / 0.4 mm",
+  "poses": {
+    "as_is": "As supplied",
+    "side": "+90° about X",
+    "tilt": "+45° about Y"
+  },
+  "recipes": {
+    "R01": [
+      0.12,
+      20,
+      40,
+      2
+    ],
+    "R02": [
+      0.12,
+      20,
+      55,
+      4
+    ],
+    "R03": [
+      0.12,
+      60,
+      40,
+      4
+    ],
+    "R04": [
+      0.12,
+      60,
+      55,
+      2
+    ],
+    "R05": [
+      0.28,
+      20,
+      40,
+      4
+    ],
+    "R06": [
+      0.28,
+      20,
+      55,
+      2
+    ],
+    "R07": [
+      0.28,
+      60,
+      40,
+      2
+    ],
+    "R08": [
+      0.28,
+      60,
+      55,
+      4
+    ],
+    "R09": [
+      0.2,
+      40,
+      47.5,
+      3
+    ],
+    "R10": [
+      0.2,
+      100,
+      47.5,
+      3
+    ]
+  },
+  "max_bytes": 12582912,
+  "materials": [
+    "PLA",
+    "ABS",
+    "PETG"
+  ],
+  "factors": {
+    "grid": {
+      "ON": 94.88710817927874,
+      "QC": 18.881797760489462
+    },
+    "factors": {
+      "PLA": 5.76,
+      "PETG": 5.85,
+      "ABS": 3.3246106598540273
+    },
+    "power": {
+      "PLA": 80,
+      "ABS": 120,
+      "PETG": 100.0
+    },
+    "density": {
+      "PLA": 1.24,
+      "ABS": 1.1,
+      "PETG": 1.38
+    }
+  },
+  "bounds": {
+    "layer_mm": [
+      0.12,
+      0.28
+    ],
+    "infill_pct": [
+      20,
+      100
+    ],
+    "speed_mm_s": [
+      40,
+      55
+    ],
+    "wall_count": [
+      2,
+      4
+    ]
+  },
+  "limits": {
+    "min_layer_mm": 0.12,
+    "max_layer_mm": 0.28,
+    "min_infill_pct": 20,
+    "max_infill_pct": 100,
+    "min_speed_mm_s": 40,
+    "max_speed_mm_s": 55,
+    "min_wall_count": 2,
+    "max_wall_count": 4,
+    "max_time_min": null,
+    "max_filament_g": null
+  },
+  "search_steps": {
+    "layer_mm": 0.02,
+    "infill_pct": 10,
+    "speed_mm_s": 2.5,
+    "wall_count": 1
+  },
+  "basis": {
+    "PLA": "Prusament virgin spool benchmark, 2021",
+    "PETG": "Prusament virgin spool benchmark, 2021. Assumed 100 W mean motion power.",
+    "ABS": "Proxy using North American resin, 98% yield, Ontario conversion and packaging."
+  },
+  "scope": "One successful FFF print. Virgin spooled filament for the part and supports plus electricity during print motion. Ontario and Québec are alternative printing locations.",
+  "exclusions": "Excludes equipment, delivery, warm-up, purge, failed prints, finishing and end of life. The model estimates mass and time from simulations. Check support and adhesion in Cura.",
+  "lcia": {
+    "method": "TRACI 2.2",
+    "scope": "Resin for part and supports plus electricity for print motion. Each category uses its own unit. PETG covers electricity only.",
+    "limitations": "Assumes 1 kg resin per kg deposited. Excludes filament conversion, losses and packaging. NETL electricity uses Canadian generation mixes and US fuel inventories, without transmission or distribution losses. Check Ontario metal emissions before interpreting toxicity results.",
+    "attribution": "DOE/NREL/Alliance, USLCI resin providers, NETL ElectricityLCI and US EPA TRACI.",
+    "calculation": "openLCA 2.7.1. Resin factors per kg. Grid factors per kWh generated.",
+    "sources": {
+      "PLA": {
+        "label": "NatureWorks Ingeo, Blair, Nebraska, 2007–08 only"
+      },
+      "ABS": {
+        "label": "North American ABS resin, 2015–16"
+      },
+      "PETG": {
+        "label": "PETG resin inventory unavailable"
+      }
+    },
+    "grids": {
+      "ON": {
+        "label": "Ontario IESO"
+      },
+      "QC": {
+        "label": "Hydro-Québec TransÉnergie"
+      }
+    },
+    "categories": [
+      {
+        "key": "traci_acidification_kg_SO2_eq",
+        "label": "Acidification",
+        "category_id": "2516eb2a-a9e8-3ace-a34d-d931e210a62a",
+        "unit": "kg SO2 eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 0.009309830647383978,
+          "ABS": 0.004776910638508993
+        },
+        "grid_factors": {
+          "ON": 0.00023640729719271873,
+          "QC": 3.06694902126075e-05
+        }
+      },
+      {
+        "key": "traci_eutrophication_freshwater_kg_P_eq",
+        "label": "Eutrophication (Freshwater)",
+        "category_id": "d77b8e63-bb21-3ec4-9d7d-5d9994df6d62",
+        "unit": "kg P eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 9.995743222055768e-07,
+          "ABS": 3.2264649193562107e-06
+        },
+        "grid_factors": {
+          "ON": 9.785688445567945e-07,
+          "QC": 6.04179416131832e-06
+        }
+      },
+      {
+        "key": "traci_eutrophication_marine_kg_N_eq",
+        "label": "Eutrophication (Marine)",
+        "category_id": "d12fa29f-61c1-371d-8a06-f4956e891495",
+        "unit": "kg N eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 0.0028932130343902003,
+          "ABS": 0.0015008619593204927
+        },
+        "grid_factors": {
+          "ON": 5.3681188624237537e-05,
+          "QC": 5.785139063227275e-06
+        }
+      },
+      {
+        "key": "traci_freshwater_ecotoxicity_CTUeco",
+        "label": "Freshwater ecotoxicity",
+        "category_id": "9eaaaf3f-a00e-3d30-8c2f-80c23fdab4c8",
+        "unit": "CTUeco",
+        "screen_only": true,
+        "factors": {
+          "PETG": null,
+          "PLA": 14.110663514857903,
+          "ABS": 19.002667829401194
+        },
+        "grid_factors": {
+          "ON": 91.72894944740135,
+          "QC": 0.8276589656472101
+        }
+      },
+      {
+        "key": "traci_human_health_cancer_CTUcancer",
+        "label": "Human health - cancer",
+        "category_id": "8fc76fc7-59d9-39d8-9fa3-1e3f50b52e73",
+        "unit": "CTUcancer",
+        "screen_only": true,
+        "factors": {
+          "PETG": null,
+          "PLA": 2.4259906126879173e-08,
+          "ABS": 4.202231171620206e-08
+        },
+        "grid_factors": {
+          "ON": 2.0389781910980636e-07,
+          "QC": 4.13109774207709e-09
+        }
+      },
+      {
+        "key": "traci_human_health_non_cancer_CTUnoncancer",
+        "label": "Human health - non-cancer",
+        "category_id": "1890777f-ff60-3f9e-b2a3-edc8a4449ec9",
+        "unit": "CTUnoncancer",
+        "screen_only": true,
+        "factors": {
+          "PETG": null,
+          "PLA": 4.405036889233646e-06,
+          "ABS": 7.584870594602469e-06
+        },
+        "grid_factors": {
+          "ON": 3.6347442880442846e-05,
+          "QC": 3.9219017678262575e-07
+        }
+      },
+      {
+        "key": "traci_human_health_particulate_matter_PM_2_5_eq",
+        "label": "Human health - particulate matter",
+        "category_id": "9240a95d-d4d9-3e16-a56d-0daf70c869ea",
+        "unit": "PM 2.5 eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 0.00022888596981279383,
+          "ABS": 0.00028021537155072
+        },
+        "grid_factors": {
+          "ON": 1.1613687078633699e-05,
+          "QC": 2.309010564173815e-05
+        }
+      },
+      {
+        "key": "traci_ozone_depletion_kg_CFC_11_eq",
+        "label": "Ozone depletion",
+        "category_id": "eecde423-b6f6-3385-9f4f-109d7dda55a2",
+        "unit": "kg CFC-11 eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 2.6465970128761757e-09,
+          "ABS": 5.8731251275185224e-08
+        },
+        "grid_factors": {
+          "ON": 4.3980338303780885e-08,
+          "QC": 3.911351364559315e-08
+        }
+      },
+      {
+        "key": "traci_smog_formation_kg_O3_eq",
+        "label": "Smog formation",
+        "category_id": "21f298cd-2ce4-3554-90ad-833432a0680b",
+        "unit": "kg O3 eq",
+        "screen_only": false,
+        "factors": {
+          "PETG": null,
+          "PLA": 0.27969155120022504,
+          "ABS": 1.0545532820489683
+        },
+        "grid_factors": {
+          "ON": 0.0045517276986301375,
+          "QC": 0.0005690179954375859
+        }
+      }
+    ],
+    "notice": "These U.S. LCI Database Project data (\"Data\") are provided by the National Renewable Energy Laboratory (\"NREL\"), operated by the Alliance for Sustainable Energy, LLC (\"Alliance\") for the US Department of Energy (\"DOE\") under Contract No. DE-AC36-08GO28308. The United States Government (the \"Government\") retains and the user acknowledges that the Government retains a non-exclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published form of these data, or allow others to do so, for Government purposes.\n\nAccess to and use of these Data shall impose the following obligations on the user, as set forth in this Agreement. The user is granted the right, without any fee or cost, to use, copy, modify, alter, enhance and distribute these Data for any purpose whatsoever, provided that this entire notice appears in all copies of the Data. Any modification, alteration or enhancement of these data shall be identified and documented by the user. Further, the user agrees to credit the DOE/NREL/Alliance in any publication that results from the use of these Data. The names DOE/NREL/Alliance, however, may not be used in any advertising or publicity to endorse or promote any products or commercial entities unless specific written permission is obtained from DOE/NREL/Alliance. The user also understands that DOE/NREL/Alliance is not obligated to provide the user with any support, consulting, training or assistance of any kind with regard to the use of these Data or to provide the user with any updates, revisions or new versions of these Data.\n\nYOU AGREE TO INDEMNIFY THE GOVERNMENT AND DOE/NREL/ALLIANCE, AND ITS SUBSIDIARIES, AFFILIATES, OFFICERS, AGENTS, AND EMPLOYEES AGAINST ANY CLAIM OR DEMAND, INCLUDING REASONABLE ATTORNEYS' FEES, RELATED TO YOUR USE OF THESE DATA. THESE DATA ARE PROVIDED BY DOE/NREL/ALLIANCE \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE GOVERNMENT OR DOE/NREL/ALLIANCE BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER, INCLUDING BUT NOT LIMITED TO CLAIMS ASSOCIATED WITH THE LOSS OF DATA OR PROFITS, WHICH MAY RESULT FROM AN ACTION IN CONTRACT, NEGLIGENCE OR OTHER TORTIOUS CLAIM THAT ARISES OUT OF OR IN CONNECTION WITH THE ACCESS, USE OR PERFORMANCE OF THESE DATA."
+  },
+  "samples": [
+    {
+      "id": "impeller",
+      "name": "Impeller",
+      "filename": "impeller_A_base.stl"
+    },
+    {
+      "id": "bracket",
+      "name": "Angle bracket",
+      "filename": "angle_bracket_B_base.stl"
+    },
+    {
+      "id": "enclosure",
+      "name": "Enclosure",
+      "filename": "enclosure_B_base.stl"
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "filename": "bridge_24.stl"
+    }
+  ]
+}

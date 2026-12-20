@@ -6,8 +6,8 @@ const fmt = (n, digits=2) => n.toLocaleString("en-CA", {minimumFractionDigits:di
 const grams = n => (n > 0 && n < .005 ? "<0.01" : fmt(n)) + " g";
 const impact = n => fmt(n) + " g CO₂e";
 const locations = {ON:"Ontario", QC:"Québec"};
-const publicPage = ["mislab.ca","www.mislab.ca"].includes(location.hostname);
-const apiRoot = publicPage ? "https://api.mislab.ca/" : "/api/";
+const publicPage = document.documentElement.dataset.edition==="community" ||
+  !["127.0.0.1","localhost"].includes(location.hostname);
 const viewer = new PartView(el("view"));
 let cfg, file, result, selected;
 let polymer="PLA", region="ON", loading=false, dirty=false, recipe="R09";
@@ -97,73 +97,65 @@ function render(){
     div.append(textNode("dt",label),textNode("dd",value));
     return div;
   }),textNode("p",result.basis[polymer]));
-  set("printnote",file.name+"   |   "+cfg.poses[r.pose]+"   |   "+polymer+"   |   "+recipe+"   |   "+profile(r)+
+  set("printnote",(cfg.edition || "AI4LCA Research")+" v"+cfg.version+"   |   "+file.name+"   |   "+cfg.poses[r.pose]+"   |   "+polymer+"   |   "+recipe+"   |   "+profile(r)+
     "\n"+inputs.map(pair=>pair.join(" ")).join("    ·    ")+"\n"+result.basis[polymer]+"  "+result.exclusions+
     "\n"+result.generated_utc+"   ·   STL "+result.sha256.slice(0,16)+"   ·   Model "+result.model_sha256.slice(0,16));
 }
+// Only the private desktop launcher uses the loopback Python service.
 async function request(path,options={}){
   let response;
-  const route = publicPage ? "lca/"+path : path;
-  try { response = await fetch(apiRoot+route,{...options,redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"}); }
-  catch {throw Error(cfg?.hosted===false ? "The local service is unavailable. Relaunch AI4LCA and reopen its local address." :
-    "AI4LCA is unavailable. Check your connection and try again.");}
-  if (!response.ok){
+  try{
+    response=await fetch(publicPage ? path : "/api/"+path,
+      {...options,redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"});
+  }catch{
+    throw Error(publicPage ? "The application files could not load. Check your connection and reload." :
+      "The local service is unavailable. Relaunch AI4LCA and reopen its local address.");
+  }
+  if(!response.ok){
     const body=await response.json().catch(()=>({}));
-    const error=Error(body.error || "AI4LCA could not process this request.");
-    error.status=response.status;
-    throw error;
+    throw Error(body.error || "AI4LCA could not load this resource.");
   }
   return response;
 }
 
-// Cache only the active part's measurements. The original buffer is also used for 3D viewing.
-async function localGeometry(part,pose){
-  if(part.measured?.pose===pose) return part.measured;
-  const worker=new Worker("geometry-worker.js");
-  try {
-    const {geometry,sha256}=await new Promise((resolve,reject)=>{
-      worker.onmessage=({data})=>{
-        if(data.error) reject(Error(data.error));
-        else resolve(data);
-      };
-      worker.onerror=()=>reject(Error("Geometry processing failed. Reload the page and try a smaller STL."));
-      const data=part.data.slice(0);
-      worker.postMessage({id:1,data,pose},[data]);
-    });
-    part.measured={geometry,sha256,pose};
-    return part.measured;
-  }finally{
-    worker.terminate();
-  }
-}
-
+let engine, sequence=0, cachedFile, cachedPose;
 async function requestReport(endpoint,part,settings){
-  const query=new URLSearchParams(settings);
-  let options, measured;
-  if(publicPage || cfg.hosted){
-    // Never downgrade to a raw mesh upload if a server is serving an older version.
-    if(cfg.geometry_only!==true) throw Error("The online service needs an update. Your STL stayed on this device.");
-    measured=await localGeometry(part,settings.pose);
-    options={headers:{"Content-Type":"application/json"},body:JSON.stringify({geometry:measured.geometry})};
-  }else{
-    query.set("filename",part.name);
-    options={headers:{"Content-Type":"application/octet-stream"},body:part.data};
+  if(!publicPage){
+    const query=new URLSearchParams({...settings,filename:part.name});
+    return (await request(endpoint+"?"+query,{method:"POST",
+      headers:{"Content-Type":"application/octet-stream"},body:part.data})).json();
   }
-  const resp=await request(endpoint+"?"+query,{method:"POST",...options});
-  const report=await resp.json();
-  if(measured){
-    report.filename=part.name;
-    report.sha256=measured.sha256;
-    const rows=report.optimization ? [report.optimization.baseline,...report.rows] : report.rows;
-    for(const row of rows){
-      row.stl=part.name;
-      row.stl_sha256=measured.sha256;
-    }
+
+  // The UI permits one active calculation. Reuse the worker and measurements
+  // across recipe changes, but invalidate both after a failed run.
+  engine ??= new Worker("community-worker.js");
+  const data=cachedFile===part && cachedPose===settings.pose ? null : part.data.slice(0);
+  const id=++sequence;
+  if(!part.localId) part.localId=id;
+  try{
+    const report=await new Promise((resolve,reject)=>{
+      engine.onmessage=({data:message})=>{
+        if(message.id!==id) return;
+        if(message.error) reject(Error(message.error));
+        else resolve(message.report);
+      };
+      engine.onerror=()=>reject(Error("The browser calculation failed. Reload and try a smaller STL."));
+      engine.postMessage({id,cfg,fileId:part.localId,filename:part.name,data,settings,
+        optimize:endpoint==="optimize"},data ? [data] : []);
+    });
+    cachedFile=part;
+    cachedPose=settings.pose;
+    return report;
+  }catch(error){
+    engine.terminate();
+    engine=cachedFile=cachedPose=undefined;
+    throw error;
+  }finally{
+    if(engine) engine.onmessage=engine.onerror=null;
   }
-  return report;
 }
 
-// Keep the applied build until the server confirms the requested selection.
+// Keep the applied build until the result confirms the requested selection.
 async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,settings,initial=false}={}){
   if(loading || !cfg) return;
   lock(true);
@@ -177,7 +169,7 @@ async function loadPart(source,pose="as_is",{material=polymer,recipe:id=recipe,s
       if(!source.size) throw Error("The selected STL is empty.");
       next={name:source.name, data:await source.arrayBuffer()};
     }else if(source.id){
-      const res=await request("samples/"+encodeURIComponent(source.id));
+      const res=await request(publicPage ? "examples/"+encodeURIComponent(source.filename) : "samples/"+encodeURIComponent(source.id));
       next={name:source.filename, data:await res.arrayBuffer(), example:true};
     }
     const custom=id==="custom" ? (settings ?? valuesOf(selected)) : null;
@@ -219,14 +211,17 @@ function nextMessage(source,pose){
   return source===file && result?.pose===pose ? "Updating estimate…" : "Evaluating geometry…";
 }
 function setupPrivacy(){
-  if(cfg.hosted){
+  if(publicPage){
     const notice=el("uploadNotice").textContent;
-    el("uploadNotice").hidden=!el("about").hidden;
+    el("uploadNotice").hidden=false;
     el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","uploadNotice");
     set("dropNotice",notice);
-    set("processingNote",notice+" These include dimensions, volume and estimates of support and wall geometry. Your browser adds the filename and file fingerprint to reports locally. Exports require no registration. MIS Lab counts export actions by tool and format without collecting contact details.");
+    set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required.");
   }else{
+    set("methodEstimate","The research neural network adjusts geometric estimates of part volume, support volume and motion time.");
+    el("communityValidation").hidden=true;
+    el("dataLicence").hidden=true;
     set("processingTitle","Local processing");
     set("processingNote","Your STL stays on this computer. AI4LCA removes temporary mesh files after processing.");
   }
@@ -328,55 +323,23 @@ document.addEventListener("drop",e=>{
   if(files.length===1) loadPart(files[0]); else showError("Drop one STL at a time.");
 });
 
-function showPublicAbout(connecting=false){
-  if(connecting && !el("serviceStatus").hidden) return;
-  if(!connecting){
-    cfg=undefined;
-    lock(false);
-    el("error").hidden=true;
-  }
-  switchTab("about");
-  el("tab-about").disabled=false;
-  el("aboutVersion").hidden=!el("aboutVersion").textContent;
-  if(!cfg) set("processingNote",el("uploadNotice").textContent);
-  set("serviceMessage",connecting
-    ? "Connecting to the prediction service. It can take about a minute to start after a period of inactivity. We’ll keep trying automatically."
-    : "Online assessment and optimization are unavailable. You can still explore the method and research below.");
-  el("retryConnection").onclick=()=>location.reload();
-  el("serviceStatus").hidden=false;
-}
-
 async function configuration(){
-  if(!publicPage) return (await request("config")).json();
-  // A sleeping host can return a network error, a gateway error or an HTML
-  // wake-up page. Only retry this read, never an estimate or upload.
-  const deadline=Date.now()+90000;
-  for(let delay=2000; Date.now()<deadline; delay=Math.min(delay*2,10000)){
-    const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),Math.min(30000,deadline-Date.now()));
-    try{
-      const response=await request("config",{signal:controller.signal,cache:"no-store"});
-      return await response.json();
-    }catch(error){
-      if(error.status<500 || !navigator.onLine || Date.now()+delay>=deadline) throw error;
-      showPublicAbout(true);
-    }finally{
-      clearTimeout(timer);
-    }
-    await new Promise(resolve=>setTimeout(resolve,delay));
-  }
-  throw Error("The prediction service did not respond.");
+  const response=await request(publicPage ? "community.json" : "config");
+  if(!publicPage) return response.json();
+  const data=await response.arrayBuffer();
+  const config=JSON.parse(new TextDecoder().decode(data));
+  if(config.edition!=="AI4LCA Community" || config.version!=="1.0" || !config.fit)
+    throw Error("The Community Edition files are out of date. Refresh the page.");
+  const digest=await crypto.subtle.digest("SHA-256",data);
+  config.model_sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+  return config;
 }
 
 async function start(){
   lock(true);
-  const showAbout=publicPage ? setTimeout(()=>showPublicAbout(true),2000) : undefined;
+  setupPrivacy();
   try{
-    const config=await configuration();
-    if(publicPage && config.geometry_only!==true) throw Error("Incompatible prediction service.");
-    cfg=config;
-    cfg.hosted ||= publicPage;
-    setupPrivacy();
+    cfg=await configuration();
     el("samples").add(new Option("Choose an example","",true,true));
     el("samples").options[0].disabled=true;
     for(const s of cfg.samples) el("samples").add(new Option(s.name,s.id));
@@ -385,28 +348,23 @@ async function start(){
     el("recipe").add(new Option("Custom · edit parameters below","custom"));
     el("recipe").value=recipe;
     setupControls();
-    set("aboutVersion","Version "+cfg.version);
+    set("aboutVersion",(publicPage?"Community ":"Research ")+cfg.version);
     el("aboutVersion").hidden=false;
-    set("model-id","Pathway A  ·  v"+cfg.version+"  ·  Model "+cfg.model_sha256.slice(0,16));
+    set("model-id",(cfg.edition || "AI4LCA Research")+"  ·  v"+cfg.version+"  ·  Model "+cfg.model_sha256.slice(0,16));
     el("assumptions").append(textNode("p","PLA and PETG use 2021 virgin Prusament spool factors. ABS uses a resin proxy with 98% filament yield, Ontario conversion and lightweight packaging. PETG power is assumed. Open Calculation inputs for current factors."));
     lock(false);
     await loadPart(cfg.samples[0],"as_is",{initial:true});
-    if(publicPage && !result) showPublicAbout();
-    else if(!el("serviceStatus").hidden){
-      set("serviceMessage","Assessment and optimization are ready. You can start with the example or load your own STL.");
-      set("retryConnection","Open assessment");
-      el("retryConnection").onclick=()=>{
-        switchTab("assessment");
-        el("tab-assessment").focus();
-      };
-    }
   }catch(e){
-    if(publicPage) return showPublicAbout();
     lock(false);
-    showError(e.message);
+    if(publicPage){
+      switchTab("about");
+      el("tab-about").disabled=false;
+      el("aboutVersion").hidden=true;
+      el("serviceStatus").hidden=false;
+      set("serviceMessage",e.message+" Reload to try again.");
+      el("retryConnection").onclick=()=>location.reload();
+    }else showError(e.message);
     set("filename","Unable to start");
-  }finally{
-    clearTimeout(showAbout);
   }
 }
 start();

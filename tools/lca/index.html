@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-edition="community">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
-  <script defer src="analysis.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="analysis.js?v=community1"></script>
+  <script defer src="app.js?v=community1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -61,7 +61,7 @@
       </div>
     </div>
   </div>
-  <p id="uploadNotice" hidden>Your STL stays on this device. AI4LCA sends geometry measurements and print settings to the prediction service.</p>
+  <p id="uploadNotice" hidden>Community Edition · Your STL and calculations stay in your browser.</p>
   <div id="serviceStatus" role="status" aria-atomic="true" hidden>
     <span id="serviceMessage"></span>
     <button id="retryConnection" type="button">Try again</button>
@@ -267,7 +267,8 @@
           <h3>Part and orientation</h3>
           <p>Load one closed STL in millimetres, up to 12 MiB. Each orientation rotates the original part. Choose <b>As supplied</b> for an already oriented mesh. Moving the camera only changes the view.</p>
           <h3>From geometry to carbon</h3>
-          <p>The neural network adjusts geometric estimates of part volume, support volume and motion time. It learned from CuraEngine 4.8 simulations of a Prusa i3 MK3 with 1.75 mm filament. Ten recipes vary layer height, infill, speed and wall count.</p>
+          <p><span id="methodEstimate">The Community Edition applies three linear corrections to geometric estimates of part volume, support volume and print time. MIS Lab fitted the corrections to 480 simulated toolpaths.</span> The pilot used CuraEngine 4.8 and a Prusa i3 MK3 with 1.75 mm filament. Ten recipes vary layer height, infill, speed and wall count.</p>
+          <p id="communityValidation">Across 120 simulated toolpaths from two part families held out of training, weighted absolute percentage errors were 2.06% for filament, 4.67% for print time, 2.07% for Ontario carbon and 2.00% for Québec carbon. These comparisons use Cura simulations and the same inventory factors. Physical prints and the wider recipe search have not been validated.</p>
           <p>Pathway A multiplies the total mass, including supports, by the spooled filament factor. Printing emissions equal motion time multiplied by average power and the regional grid intensity.</p>
           <div id="assumptions"></div>
           <p>The 2024 ECCC Fuel LCA Model grid factors are 94.887 g CO₂e/kWh for Ontario and 18.882 for Québec. Both locations use the same filament supply.</p>
@@ -316,7 +317,7 @@
         <li><strong>Pathway A</strong> uses Prusament filament benchmarks, an ABS proxy and grid factors from the <a href="https://www.canada.ca/en/environment-climate-change/services/managing-pollution/fuel-life-cycle-assessment-model.html" target="_blank" rel="noopener noreferrer">ECCC Fuel LCA Model</a>.</li>
         <li><strong>openLCA 2.7.1</strong> supplied precomputed <a href="https://www.epa.gov/chemical-research/tool-reduction-and-assessment-chemicals-and-other-environmental-impacts-traci" target="_blank" rel="noopener noreferrer">TRACI 2.2</a> results using Federal LCA Commons data, including USLCI and NETL ElectricityLCI.</li>
       </ul>
-      <p class="dataCredit">Data credits include DOE/NREL/Alliance and the original providers. The package includes the USLCI notice. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada/" target="_blank" rel="noopener noreferrer">Open Government Licence – Canada</a>.</p>
+      <p class="dataCredit">Data credits include DOE/NREL/Alliance and the original providers. <a id="dataLicence" href="USLCI-notice.txt" target="_blank" rel="noopener noreferrer">USLCI data notice</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada/" target="_blank" rel="noopener noreferrer">Open Government Licence – Canada</a>.</p>
       <p class="contact">Questions or feedback? <a href="https://mislab.ca/#contact" target="_blank" rel="noopener noreferrer">Contact MIS Lab <svg class="small" aria-hidden="true"><use href="#external"/></svg></a></p>
     </section>
   </section>
