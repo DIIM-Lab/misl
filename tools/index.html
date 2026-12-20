@@ -75,7 +75,7 @@
       .nav__link--active { color: #1f5f8b; background: #eef6fb; font-weight: 600; }
 
       main { flex:1; width:min(100%,1200px); margin:0 auto; padding:calc(var(--nav-h) + 34px) 24px 46px; }
-      .page-header, .tool__bar, .tool__title, .tool__actions, .tool__actions a, .tool__reference, .tool__duration { display:flex; align-items:center; }
+      .page-header, .tool__bar, .tool__title, .tool__actions, .tool__actions a, .tool__duration { display:flex; align-items:center; }
       .page-header, .tool__bar { justify-content:space-between; gap:14px; }
       .page-header { margin-bottom:26px; flex-wrap:wrap; }
       .page-header h1 { font-size:clamp(2rem,3.4vw,2.65rem); line-height:1.18; letter-spacing:-.04em; }
@@ -91,10 +91,10 @@
       .tool, .tool__title { scroll-margin-top:calc(var(--nav-h) + 30px); }
       .tool__title { font-size:clamp(1.34rem,2.2vw,1.68rem); line-height:1.2; gap:10px; font-weight:700; letter-spacing:-.035em; }
       .tool__title img { width:35px; height:35px; }
-      .tool__reference, .tool__duration { color:#4c6071; font-size:.815rem; font-weight:600; gap:6px; min-height:34px; }
-      .tool__duration { font-variant-numeric:tabular-nums; }
-      .tool__reference:hover, .tool__access:hover { text-decoration:underline; text-underline-offset:4px; }
-      .tool__copy { color:var(--color-muted); font-size:.975rem; line-height:1.6; margin:12px 0 17px; }
+      .tool__duration { color:#4c6071; font-size:.815rem; font-weight:600; gap:6px; min-height:34px; font-variant-numeric:tabular-nums; }
+      .tool__access:hover { text-decoration:underline; text-underline-offset:4px; }
+      .tool__copy { color:var(--color-muted); font-size:.975rem; line-height:1.6; margin:12px 0 17px; text-wrap:pretty; }
+      .tool__copy strong { display:block; color:var(--color-text); font-weight:600; margin-bottom:4px; text-wrap:balance; }
       .tool__preview { display:flex; align-items:center; justify-content:center; background:var(--wash); border-radius:12px; overflow:hidden; margin-top:auto; height:clamp(212px,19.5vw,265px); padding:13px; }
       .tool__preview img { height:auto; width:auto; max-height:100%; border-radius:6px; box-shadow:0 2px 10px #0c274918; }
       .tool__actions { gap:10px 20px; margin-top:18px; flex-wrap:wrap; }
@@ -130,7 +130,7 @@
         .tool { padding:15px; border-radius:14px; }
         .tool__title { font-size:1.27rem; gap:8px; }
         .tool__title img { width:31px; height:31px; }
-        .tool__duration, .tool__reference { font-size:.76rem; }
+        .tool__duration { font-size:.76rem; }
         .tool__duration span { display:none; }
         .tool__preview { padding:7px; }
         .tool__actions { justify-content:space-between; gap:3px 8px; margin-top:14px; }
@@ -239,9 +239,11 @@
         <article class="tool" id="product-lens" data-kind="browser" aria-labelledby="product-lens-title">
           <div class="tool__bar">
             <h2 id="product-lens-title" class="tool__title"><img src="product-lens.svg" alt="" width="35" height="35">Product Lens</h2>
-            <a class="tool__reference" href="https://doi.org/10.1016/j.aei.2023.102321" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Powell et al. (2024) in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Paper ↗</a>
           </div>
-          <p class="tool__copy">Would customers pay more or wait longer for customization? Compare two product designs and export the predicted responses.</p>
+          <p class="tool__copy">
+            <strong>What would your customers love to customize?</strong>
+            Discover which features customers value most and whether they would pay more or wait longer for customization. Predictions are based on your product’s attributes and real consumer survey data.
+          </p>
           <a class="tool__preview" href="product-lens/" aria-label="Launch Product Lens" tabindex="-1">
             <img src="product-lens-preview.png" width="1120" height="627" alt="Digital camera example in Product Lens with predictions for appeal, willingness to pay and waiting time.">
           </a>
@@ -252,9 +254,11 @@
         <article class="tool" id="lca" data-kind="browser" aria-labelledby="lca-title">
           <div class="tool__bar">
             <h2 id="lca-title" class="tool__title"><img src="lca/favicon.svg" alt="" width="35" height="35">AI4LCA</h2>
-            <a class="tool__reference" href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Naser et al. (2023) in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Paper ↗</a>
           </div>
-          <p class="tool__copy">Open an STL in your browser to estimate a print’s footprint. Compare PLA, ABS and PETG, then optimize the print settings.</p>
+          <p class="tool__copy">
+            <strong>How sustainable is your next 3D print?</strong>
+            Discover how material choices and printing settings affect your part’s environmental impact. Use AI-powered predictions to explore more sustainable ways to print before production begins.
+          </p>
           <a class="tool__preview" href="lca/" aria-label="Launch AI4LCA" tabindex="-1">
             <img src="lca-preview.png" width="1120" height="627" alt="AI4LCA assessment of an impeller with a breakdown of material and electricity impacts.">
           </a>
@@ -268,7 +272,10 @@
             <h2 id="facemotion-title" class="tool__title"><img src="facemotion/icon.svg" alt="" width="35" height="35">FaceMotion</h2>
             <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:19</span>
           </div>
-          <p class="tool__copy">See how a mask shell follows a 3D face. Inspect the clearance at the nose and check the design before printing.</p>
+          <p class="tool__copy">
+            <strong>What if a simple photo could be the starting point for a personalized mask?</strong>
+            Transform a photo, short video or 3D facial scan into a custom mask design. Preview and refine the fit to match your unique facial contours.
+          </p>
           <a class="tool__preview" href="facemotion/" aria-label="Watch FaceMotion demo" tabindex="-1">
             <img src="facemotion/preview.png?v=film1" width="1440" height="900" loading="lazy" alt="FaceMotion’s Mask CAD workspace showing a translucent shell over the generic face model.">
           </a>
@@ -282,7 +289,10 @@
             <h2 id="amdesign-studio-title" class="tool__title"><img src="amdesign-studio/icon.svg" alt="" width="35" height="35">AMDesign Studio</h2>
             <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:23</span>
           </div>
-          <p class="tool__copy">Could nine parts become five? Follow a conveyor roller redesign that keeps the bearings and shaft separate for servicing.</p>
+          <p class="tool__copy">
+            <strong>Which parts of your product could benefit from additive manufacturing?</strong>
+            Discover promising candidates, explore part consolidation and regenerate design spaces around essential features. Create lighter, more integrated designs through topology optimization and lattice structures.
+          </p>
           <a class="tool__preview" href="amdesign-studio/" aria-label="Watch AMDesign Studio demo" tabindex="-1">
             <img src="amdesign-studio/preview.png?v=film1" width="1440" height="900" loading="lazy" alt="The nine-part conveyor guide roller in the consolidation workspace, with groups for the frame and roller.">
           </a>
