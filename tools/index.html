@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="../images/MISL_Logo.svg" />
     <title>Research Tools | MIS Lab | University of Guelph</title>
-    <meta name="description" content="Explore interactive tools developed by MIS Lab for research, teaching and practice." />
+    <meta name="description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and ConsoliDesign." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MIS Lab | University of Guelph" />
     <meta property="og:title" content="Research Tools | MIS Lab | University of Guelph" />
-    <meta property="og:description" content="Explore interactive tools developed by MIS Lab for research, teaching and practice." />
+    <meta property="og:description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and ConsoliDesign." />
     <meta property="og:url" content="https://mislab.ca/tools/" />
     <link rel="canonical" href="https://mislab.ca/tools/" />
     <meta property="og:image" content="https://mislab.ca/tools/product-lens-preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Research Tools | MIS Lab | University of Guelph" />
-    <meta name="twitter:description" content="Explore interactive tools developed by MIS Lab for research, teaching and practice." />
+    <meta name="twitter:description" content="Try Product Lens and AI4LCA in your browser, or watch MIS Lab demonstrate FaceMotion and ConsoliDesign." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,6 +46,7 @@
 
       /* ─── NAV ─────────────────────────────────────────────────── */
       .nav {
+        padding: 0;
         position: fixed; top: 0; left: 0; right: 0; z-index: 100;
         height: var(--nav-h);
         background: rgba(255,255,255,0.92);
@@ -73,77 +74,82 @@
       .nav__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .nav__link--active { color: #1f5f8b; background: #eef6fb; font-weight: 600; }
 
-      /* ─── PAGE HEADER ─────────────────────────────────────────── */
-      .page-header {
-        padding-top: calc(var(--nav-h) + 44px);
-        padding-bottom: 44px;
-        padding-left: 24px; padding-right: 24px;
-        background: var(--color-surface);
-        border-bottom: 1px solid var(--color-border);
-        text-align: center;
+      main { flex:1; width:min(100%,1200px); margin:0 auto; padding:calc(var(--nav-h) + 34px) 24px 46px; }
+      .page-header, .tool__bar, .tool__title, .tool__actions, .tool__actions a, .tool__reference, .tool__duration { display:flex; align-items:center; }
+      .page-header, .tool__bar { justify-content:space-between; gap:14px; }
+      .page-header { margin-bottom:26px; flex-wrap:wrap; }
+      .page-header h1 { font-size:clamp(2rem,3.4vw,2.65rem); line-height:1.18; letter-spacing:-.04em; }
+      .filters { display:flex; align-items:stretch; background:#f1f5f8; border-radius:11px; padding:4px; }
+      .filters a { font-size:14px; font-weight:600; padding:8px 16px; text-align:center; line-height:1.55; color:#415366; border-radius:8px; }
+      .filters a:hover { color:#154f77; }
+      .filters a[aria-current] { background:white; color:#175c87; box-shadow:0 1px 4px #0e345320,0 0 0 1px #16354b09; }
+      main :focus-visible { outline:3px solid #0593c6; outline-offset:3px; }
+      .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+      .tool { --tone:#1f5f8b; --wash:#edf3fb; border-radius:18px; border:1px solid #dae3eb; box-shadow:0 3px 14px #12365a08; padding:22px 24px; display:flex; flex-direction:column; min-width:0; background:white; }
+      #product-lens { --wash:#eff0ff; }
+      #lca, #facemotion { --tone:#066e64; --wash:#e6f4f1; }
+      .tool, .tool__title { scroll-margin-top:calc(var(--nav-h) + 30px); }
+      .tool__title { font-size:clamp(1.34rem,2.2vw,1.68rem); line-height:1.2; gap:10px; font-weight:700; letter-spacing:-.035em; }
+      .tool__title img { width:35px; height:35px; }
+      .tool__reference, .tool__duration { color:#4c6071; font-size:.815rem; font-weight:600; gap:6px; min-height:34px; }
+      .tool__duration { font-variant-numeric:tabular-nums; }
+      .tool__reference:hover, .tool__access:hover { text-decoration:underline; text-underline-offset:4px; }
+      .tool__copy { color:var(--color-muted); font-size:.975rem; line-height:1.6; margin:12px 0 17px; }
+      .tool__preview { display:flex; align-items:center; justify-content:center; background:var(--wash); border-radius:12px; overflow:hidden; margin-top:auto; height:clamp(212px,19.5vw,265px); padding:13px; }
+      .tool__preview img { height:auto; width:auto; max-height:100%; border-radius:6px; box-shadow:0 2px 10px #0c274918; }
+      .tool__actions { gap:10px 20px; margin-top:18px; flex-wrap:wrap; }
+      .tool__actions a { min-height:43px; gap:9px; font-size:.9rem; font-weight:600; }
+      .tool__launch { border-radius:9px; background:var(--tone); color:#fff; padding:9px 16px; }
+      .tool__launch:hover { filter:brightness(.90); }
+      .tool__access { color:var(--tone); }
+      @media (prefers-reduced-motion:no-preference) {
+        .tool__preview img { transition:transform .2s ease; }
+        .tool__preview:hover img { transform:scale(1.025); }
       }
-      .page-header__title {
-        font-size: clamp(2rem, 4vw, 3rem);
-        font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
+      @media (max-width:980px) {
+        .tools { gap:18px; }
+        .tool { padding:18px; }
+        .tool__bar { flex-wrap:wrap; gap:4px 10px; }
+        .tool__actions { gap:6px 14px; }
+        .tool__actions a { font-size:.845rem; gap:6px; }
+        .tool__launch { padding:9px 13px; }
+        .tool__preview { height:auto; aspect-ratio:1.8; padding:10px; }
+        .tool__preview img { height:100%; width:auto; }
       }
-      .page-header__desc { font-size: 1rem; color: var(--color-muted); max-width: 720px; margin: 0 auto; text-wrap: balance; }
-      main { flex: 1; }
-      .page-header__title { line-height: 1.2; }
-      .tools { max-width: 1200px; margin: auto; padding: clamp(32px, 5vw, 68px) 24px; }
-      .tool + .tool { margin-top: clamp(24px, 3vw, 38px); }
-      #lca .tool__preview, #facemotion .tool__preview { background: linear-gradient(125deg, #e3f5f0, #f2faf8 55%, #d7eee9); }
-      #consolidesign .tool__preview { background: linear-gradient(125deg, #e3ecf5, #f5f9ff 55%, #e8effa); }
-      .tool {
-        display: grid; grid-template-columns: 45% 55%; overflow: hidden;
-        border: 1px solid #dce4ef; border-radius: 18px; box-shadow: 0 6px 28px #172b4d0c;
+      @media (max-width:790px) {
+        :root { --nav-h:70px; }
+        .nav .nav__container { padding-inline:16px; }
+        main { max-width:630px; padding:calc(var(--nav-h) + 24px) 16px 32px; }
+        .tools { grid-template-columns:minmax(0,1fr); }
+        .page-header { margin-bottom:20px; }
+        .filters { flex:1 0 100%; }
+        .filters a { flex:1 0 auto; padding:9px 6px; font-size:.87rem; }
+        .tool__copy { font-size:.94rem; }
       }
-      .tool__content { align-self: center; padding: clamp(28px, 3.3vw, 48px); }
-      .tool__title {
-        display: flex; align-items: center; gap: 12px; font-size: clamp(1.7rem, 2.6vw, 2.15rem);
-        line-height: 1.2; letter-spacing: -.035em;
+      @media (max-width:460px) {
+        .tool { padding:15px; border-radius:14px; }
+        .tool__title { font-size:1.27rem; gap:8px; }
+        .tool__title img { width:31px; height:31px; }
+        .tool__duration, .tool__reference { font-size:.76rem; }
+        .tool__duration span { display:none; }
+        .tool__preview { padding:7px; }
+        .tool__actions { justify-content:space-between; gap:3px 8px; margin-top:14px; }
+        .tool__actions a { font-size:.82rem; }
+        .tool__launch { padding:8px 11px; }
       }
-      .tool__copy { margin: 20px 0 26px; color: #41536a; line-height: 1.75; }
-      .tool__launch {
-        display: inline-flex; align-items: center; gap: 14px; padding: 13px 21px;
-        color: #fff; background: #1f5f8b; border-radius: 9px; font-size: .95rem; font-weight: 700;
-        transition: background var(--transition);
-      }
-      .tool__launch:hover { background: #14486e; }
-      .tool__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-      .tool__access { font-size: .9rem; font-weight: 600; color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; }
-      .tool__access:hover { color: #0e7490; }
-      .tool__reference { margin-top: 24px; display: flex; gap: 9px; align-items: flex-start; color: #50637b; font-size: .85rem; }
-      .tool__reference svg { flex: none; margin-top: 2px; }
-      .tool__reference a { color: #1f5f8b; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-      .tool__reference a:hover { color: #0e7490; }
-      .tool__preview {
-        display: grid; place-items: center; padding: clamp(22px, 3vw, 48px);
-        background: linear-gradient(125deg, #e7effd, #f1f4ff 52%, #e2e7fc);
-      }
-      .tool__preview img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 12px 35px #2138731c; }
-      :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
-      @media (max-width: 900px) {
-        .tools { max-width: 700px; }
-        .tool { grid-template-columns: 1fr; }
-        .tool__content { padding: 32px; }
-        .tool__preview { padding: 30px; }
-      }
-      @media (max-width: 540px) {
-        .page-header { padding: calc(var(--nav-h) + 30px) 18px 30px; }
-        .tools { padding: 28px 16px; }
-        .tool__title img { width: 32px; height: 32px; }
-        .tool__content { padding: 26px 20px; }
-        .tool__copy { font-size: .95rem; margin: 16px 0 20px; }
-        .tool__preview { padding: 16px; }
-        .tool__launch { width: 100%; justify-content: center; }
-        .tool__reference { margin-top: 18px; }
+      @media (max-width:360px) {
+        .nav .nav__container { padding-inline:10px; }
+        main { padding-inline:10px; }
+        .filters a { font-size:.8rem; }
+        .tool__actions a { font-size:.79rem; }
+        .tool__launch { padding-inline:9px; }
       }
 
       /* ─── FOOTER ─────────────────────────────────────────────── */
       .footer {
         background: var(--color-surface);
         border-top: 1px solid var(--color-border);
-        padding: 40px 24px;
+        padding: 26px 24px;
       }
       .footer__content {
         max-width: 1200px; margin: 0 auto;
@@ -156,7 +162,7 @@
         border-radius: 6px; transition: all var(--transition);
       }
       .footer__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
-      .footer__copy { font-size: 0.78rem; color: var(--color-muted); }
+      .footer__copy { margin:0; padding-top:12px; border-color:var(--color-border); font-size:0.8rem; color:var(--color-muted); }
 
       /* ─── HAMBURGER ─────────────────────────────────────────── */
       .nav__toggle {
@@ -222,83 +228,67 @@
 
     <main>
       <header class="page-header">
-        <h1 class="page-header__title">Research Tools</h1>
-        <p class="page-header__desc">Explore interactive tools developed by <span style="white-space: nowrap">MIS Lab</span> for research, teaching and practice.</p>
+        <h1>Research Tools</h1>
+        <nav class="filters" aria-label="Filter research tools" hidden>
+          <a href="#all" aria-current="true">All tools</a>
+          <a href="#browser">Browser tools</a>
+          <a href="#demos">Video demos</a>
+        </nav>
       </header>
       <div class="tools">
-        <article class="tool" aria-labelledby="product-lens">
-          <div class="tool__content">
-            <h2 id="product-lens" class="tool__title">
-              <img src="product-lens.svg" width="40" height="40" alt="" />Product Lens
-            </h2>
-            <p class="tool__copy">Would customers pay more or wait longer for a customized product? Enter nine product attributes to estimate consumer interest, compare two designs side by side and download a PDF report.</p>
-            <a class="tool__launch" href="product-lens/">Launch Product Lens
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </a>
-            <p class="tool__reference">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>
-              <a href="https://doi.org/10.1016/j.aei.2023.102321" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Powell et al. (2024) in a new tab">Read the paper by Powell et al. (2024)&nbsp;<span aria-hidden="true">↗</span></a>
-            </p>
+        <article class="tool" id="product-lens" data-kind="browser" aria-labelledby="product-lens-title">
+          <div class="tool__bar">
+            <h2 id="product-lens-title" class="tool__title"><img src="product-lens.svg" alt="" width="35" height="35">Product Lens</h2>
+            <a class="tool__reference" href="https://doi.org/10.1016/j.aei.2023.102321" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Powell et al. (2024) in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Paper ↗</a>
           </div>
-          <div class="tool__preview">
-            <img src="product-lens-preview.png" width="1120" height="627" alt="Product Lens example for a digital camera. An estimated 70.7% find customization appealing, 46.9% would pay more and 51.2% would wait longer." />
+          <p class="tool__copy">Would customers pay more or wait longer for customization? Compare two product designs and export the predicted responses.</p>
+          <a class="tool__preview" href="product-lens/" aria-label="Launch Product Lens" tabindex="-1">
+            <img src="product-lens-preview.png" width="1120" height="627" alt="Digital camera example in Product Lens with predictions for appeal, willingness to pay and waiting time.">
+          </a>
+          <div class="tool__actions">
+            <a class="tool__launch" href="product-lens/" aria-label="Launch Product Lens">Launch Product Lens <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </article>
-        <article class="tool" id="lca" aria-labelledby="lca-title">
-          <div class="tool__content">
-            <h2 id="lca-title" class="tool__title">
-              <img src="lca/favicon.svg" width="40" height="40" alt="" />AI4LCA
-            </h2>
-            <p class="tool__copy">Compare print settings for PLA, ABS and PETG in your browser. Estimate material use, print time and environmental impacts for one part. For batch assessments, request a Professional evaluation with MIS Lab.</p>
-            <div class="tool__actions">
-              <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA Community Edition">Launch Community Edition
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-              </a>
-              <a class="tool__access" href="lca/#professional">Professional access</a>
-            </div>
-            <p class="tool__reference">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>
-              <a href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer">Read the paper by Naser et al. (2023)&nbsp;<span aria-hidden="true">&#8599;</span></a>
-            </p>
+        <article class="tool" id="lca" data-kind="browser" aria-labelledby="lca-title">
+          <div class="tool__bar">
+            <h2 id="lca-title" class="tool__title"><img src="lca/favicon.svg" alt="" width="35" height="35">AI4LCA</h2>
+            <a class="tool__reference" href="https://doi.org/10.1016/j.jmsy.2023.10.009" target="_blank" rel="noopener noreferrer" aria-label="Read the paper by Naser et al. (2023) in a new tab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Paper ↗</a>
           </div>
-          <div class="tool__preview">
-            <img src="lca-preview.png" width="1120" height="627" loading="lazy" alt="AI4LCA assessment for an example impeller with material and electricity contributions." />
+          <p class="tool__copy">Open an STL in your browser to estimate a print’s footprint. Compare PLA, ABS and PETG, then optimize the print settings.</p>
+          <a class="tool__preview" href="lca/" aria-label="Launch AI4LCA" tabindex="-1">
+            <img src="lca-preview.png" width="1120" height="627" alt="AI4LCA assessment of an impeller with a breakdown of material and electricity impacts.">
+          </a>
+          <div class="tool__actions">
+            <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA Community Edition">Launch AI4LCA <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="tool__access" href="lca/#professional">Professional access</a>
           </div>
         </article>
-        <article class="tool" id="facemotion" aria-labelledby="facemotion-title">
-          <div class="tool__content">
-            <h2 id="facemotion-title" class="tool__title">
-              <img src="facemotion/icon.svg" width="40" height="40" alt="" />FaceMotion
-            </h2>
-            <p class="tool__copy">Explore how facial landmarks guide the design of a custom mask. Move through a simulated scan, inspect the shell and follow the print layers in this illustrated demo.</p>
-            <a class="tool__launch" href="facemotion/" aria-label="Explore the FaceMotion demo">Explore demo
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </a>
-            <p class="tool__reference">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>
-              <a href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request" aria-label="Request access to FaceMotion by email">Request access</a>
-            </p>
+        <article class="tool" id="facemotion" data-kind="demos" aria-labelledby="facemotion-title">
+          <div class="tool__bar">
+            <h2 id="facemotion-title" class="tool__title"><img src="facemotion/icon.svg" alt="" width="35" height="35">FaceMotion</h2>
+            <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:19</span>
           </div>
-          <div class="tool__preview">
-            <img src="facemotion/preview.png" width="1120" height="627" loading="lazy" alt="Illustration of the FaceMotion workflow showing facial landmarks." />
+          <p class="tool__copy">See how a mask shell follows a 3D face. Inspect the clearance at the nose and check the design before printing.</p>
+          <a class="tool__preview" href="facemotion/" aria-label="Watch FaceMotion demo" tabindex="-1">
+            <img src="facemotion/preview.png?v=film1" width="1440" height="900" loading="lazy" alt="FaceMotion’s Mask CAD workspace showing a translucent shell over the generic face model.">
+          </a>
+          <div class="tool__actions">
+            <a class="tool__launch" href="facemotion/#play" aria-label="Watch FaceMotion demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> Watch demo</a>
+            <a class="tool__access" href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request" aria-label="Request access to FaceMotion by email"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> Request access</a>
           </div>
         </article>
-        <article class="tool" id="consolidesign" aria-labelledby="consolidesign-title">
-          <div class="tool__content">
-            <h2 id="consolidesign-title" class="tool__title">
-              <img src="consolidesign/icon.svg" width="40" height="40" alt="" />ConsoliDesign
-            </h2>
-            <p class="tool__copy">Explore how three pieces of a bracket could become a single printed part. Separate the components, examine the design space and compare the original assembly with a proposed design.</p>
-            <a class="tool__launch" href="consolidesign/" aria-label="Explore the ConsoliDesign demo">Explore demo
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </a>
-            <p class="tool__reference">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>
-              <a href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request" aria-label="Request access to ConsoliDesign by email">Request access</a>
-            </p>
+        <article class="tool" id="consolidesign" data-kind="demos" aria-labelledby="consolidesign-title">
+          <div class="tool__bar">
+            <h2 id="consolidesign-title" class="tool__title"><img src="consolidesign/icon.svg" alt="" width="35" height="35">ConsoliDesign</h2>
+            <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:23</span>
           </div>
-          <div class="tool__preview">
-            <img src="consolidesign/preview.png" width="1120" height="627" loading="lazy" alt="Illustrated three-piece bracket in the ConsoliDesign demo." />
+          <p class="tool__copy">Could nine parts become five? Follow a conveyor roller redesign that keeps the bearings and shaft separate for servicing.</p>
+          <a class="tool__preview" href="consolidesign/" aria-label="Watch ConsoliDesign demo" tabindex="-1">
+            <img src="consolidesign/preview.png?v=film1" width="1440" height="900" loading="lazy" alt="The nine-part conveyor guide roller in the consolidation workspace, with groups for the frame and roller.">
+          </a>
+          <div class="tool__actions">
+            <a class="tool__launch" href="consolidesign/#play" aria-label="Watch ConsoliDesign demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> Watch demo</a>
+            <a class="tool__access" href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request" aria-label="Request access to ConsoliDesign by email"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> Request access</a>
           </div>
         </article>
       </div>
@@ -324,6 +314,20 @@
     </footer>
 
     <script>
+      const filters = document.querySelector('.filters');
+      const cards = [...document.querySelectorAll('.tool')];
+      function filterTools() {
+        const mode = ['#demos','#browser'].includes(location.hash) ? location.hash.slice(1) : 'all';
+        for (const card of cards) card.hidden = mode !== 'all' && card.dataset.kind !== mode;
+        for (const link of filters.querySelectorAll('a')) {
+          if (link.hash === '#' + mode) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      }
+      filterTools();
+      filters.hidden = false;
+      window.addEventListener('hashchange', filterTools);
+
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');
       toggle.addEventListener('click', () => {

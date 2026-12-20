@@ -4,228 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FaceMotion demo | MIS Lab | University of Guelph</title>
-  <meta name="description" content="Explore how a set of face images guides the design of a 3D-printed shell.">
+  <meta name="description" content="Follow a shell from the first fit check to an estimate of the material needed for printing.">
+  <meta property="og:image" content="https://mislab.ca/tools/facemotion/preview.png?v=film1">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mislab.ca/tools/facemotion/">
-  <link rel="stylesheet" href="../demo.css">
-  <script defer src="../demo.js"></script>
+  <link rel="stylesheet" href="../demo.css?v=film1">
+  <script defer src="../demo.js?v=film1"></script>
 </head>
 <body class="face">
   <header>
     <div class="wrap mast">
       <span class="brand"><img width="42" height="42" alt="" src="icon.svg">FaceMotion</span>
-      <a class="back" href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
       <a class="request" href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>Request access
       </a>
     </div>
   </header>
   <main class="wrap">
-    <div class="eyebrow">Interactive demo</div>
-    <h1>From face scan to mask design</h1>
-    <p class="intro">Explore how a set of face images guides the design of a 3D-printed shell.</p>
-    <div class="stages" role="group" aria-label="Choose a demo step">
-      <button type="button" aria-pressed="true" aria-controls="preview step0"><span>01</span>Face scan</button>
-      <button type="button" aria-pressed="false" aria-controls="preview step1"><span>02</span>Mask CAD</button>
-      <button type="button" aria-pressed="false" aria-controls="preview step2"><span>03</span>Production</button>
-    </div>
+    <h1>Designing a mask on a 3D face</h1>
+    <p class="intro">Follow a shell from the first fit check to an estimate of the material needed for printing.</p>
     <div class="workspace">
-      <figure id="preview" data-stage="0">
-        <svg class="drawing" viewBox="0 0 720 500" role="img" aria-label="A stylized three-dimensional head with a facial landmark overlay.">
-          <defs>
-            <linearGradient id="skin" x2=".95" y2=".3">
-              <stop stop-color="#b4c3cc"/><stop offset=".2" stop-color="#eff6fa"/><stop offset=".45" stop-color="#dfe9ef"/><stop offset=".78" stop-color="#c4d5df"/><stop offset="1" stop-color="#91aabb"/>
-            </linearGradient>
-            <radialGradient id="brow" cx=".48" cy=".31" r=".64">
-              <stop stop-color="#fff" stop-opacity=".4"/><stop offset=".55" stop-color="#eaf4fb" stop-opacity="0"/><stop offset=".88" stop-color="#52758b" stop-opacity=".21"/><stop offset="1" stop-color="#4f7289" stop-opacity=".6"/>
-            </radialGradient>
-            <radialGradient id="shade">
-              <stop stop-color="#325773" stop-opacity=".54"/><stop offset=".9" stop-color="#305c76" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="neck" x2=".2" y2="1">
-              <stop stop-color="#324f66"/><stop offset=".66" stop-color="#94acbc"/><stop offset="1" stop-color="#ccdce3"/>
-            </linearGradient>
-            <linearGradient id="nose">
-              <stop stop-color="#869eac"/><stop offset=".36" stop-color="#e6f2fc"/><stop offset=".53" stop-color="#f5fafb"/><stop offset="1" stop-color="#7f97a8"/>
-            </linearGradient>
-            <linearGradient id="shell" x2=".65" y2="1">
-              <stop stop-color="#97f3dc"/><stop offset=".42" stop-color="#47c6af"/><stop offset=".68" stop-color="#1aa892"/><stop offset="1" stop-color="#00665e"/>
-            </linearGradient>
-            <linearGradient id="shellSide" x2=".9" y2=".2">
-              <stop stop-color="#075f61"/><stop offset=".2" stop-color="#b8f2db" stop-opacity=".6"/><stop offset=".6" stop-color="#e1faf4" stop-opacity="0"/><stop offset="1" stop-color="#064049" stop-opacity=".8"/>
-            </linearGradient>
-            <linearGradient id="ring" x2=".7" y2="1">
-              <stop stop-color="#b8ffed"/><stop offset=".43" stop-color="#55d5bf"/><stop offset="1" stop-color="#0c7a73"/>
-            </linearGradient>
-            <path id="head" d="M360 38C270 38 224 98 228 197L234 247Q238 265 239 290C246 352 278 371 323 409Q360 431 397 409C442 371 474 352 481 290Q482 265 486 247L492 197C496 98 450 38 360 38Z"/>
-            <path id="ear" d="M234 215C204 181 195 223 214 266S244 298 249 281Z" fill="url(#skin)" stroke="#a1b7c3" stroke-width="2"/>
-            <g id="eye">
-              <ellipse cx="302" cy="217" rx="60" ry="34" fill="url(#shade)"/>
-              <path d="M256 199Q278 165 336 203L336 207Q289 181 256 199" fill="#657e90" opacity=".8"/>
-              <path d="M270 219Q297 195 329 220Q302 240 270 219" fill="#d1dfe7"/>
-              <path d="M270 219Q296 204 329 220" fill="none" stroke="#728c9b" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M277 227Q301 244 324 225" fill="none" stroke="#edf3f7" stroke-width="2"/>
-            </g>
-            <g id="mannequin">
-              <path d="M289 340L283 412Q281 425 220 448Q360 490 500 448Q439 425 437 412L431 340Z" fill="url(#neck)"/>
-              <use href="#ear"/><use href="#ear" transform="translate(720) scale(-1 1)"/>
-              <use href="#head" fill="url(#skin)" stroke="#8da8b9" stroke-width="1.5"/>
-              <use href="#head" fill="url(#brow)"/>
-              <use href="#eye"/><use href="#eye" transform="translate(720) scale(-1 1)"/>
-              <path d="M352 207Q346 252 329 281Q325 293 343 295Q360 307 377 295Q395 293 391 281Q374 252 368 207" fill="url(#nose)"/>
-              <path d="M330 283Q336 279 347 290M390 283Q384 279 373 290" fill="none" stroke="#688292" stroke-width="4" stroke-linecap="round"/>
-              <path d="M310 331Q341 321 360 325Q380 321 410 331Q358 369 310 331Z" fill="#a2b7c6"/>
-              <path d="M310 331Q334 327 360 334Q386 327 410 331" fill="none" stroke="#718c9f" stroke-width="2"/>
-              <path d="M321 336Q360 352 399 336Q360 361 321 336" fill="#d7e7ed"/>
-              <ellipse cx="360" cy="353" rx="46" ry="11" fill="url(#shade)" opacity=".6"/>
-            </g>
-            <path id="contour" d="M360 225C377 225 382 246 404 250L465 263C476 268 470 294 461 313C439 361 412 396 377 410Q360 415 343 410C308 396 281 361 259 313C250 294 244 268 255 263L316 250C338 246 343 225 360 225Z"/>
-            <g id="mask">
-              <use href="#contour" transform="translate(0 6)" fill="#03454a" stroke="#075557" stroke-width="5"/>
-              <use href="#contour" fill="url(#shell)" stroke="#015d56" stroke-width="3.5"/>
-              <use href="#contour" fill="url(#shellSide)" stroke="#adf2e1" stroke-width="2"/>
-              <path d="M256 270C268 287 304 293 328 300M464 270C452 287 416 293 392 300M338 368L347 406M382 368L373 406" stroke="#9ef9df" stroke-opacity=".62" stroke-width="2" fill="none"/>
-              <path d="M265 280Q317 287 336 314L346 388Q327 367 265 280" fill="#c4fff3" fill-opacity=".17"/>
-              <path d="M455 280Q403 287 384 314L374 388Q393 367 455 280" fill="#023848" fill-opacity=".21"/>
-              <circle cx="360" cy="334" r="50" fill="#095b58" fill-opacity=".72"/>
-              <circle cx="360" cy="328" r="49" fill="url(#ring)" stroke="#b3f6e7" stroke-width="2"/>
-              <circle cx="360" cy="328" r="39" fill="#035359" stroke="#47c6b6" stroke-width="2"/>
-              <circle cx="360" cy="333" r="34" fill="#bed7dc"/>
-              <path d="M333 346Q360 362 387 346Q362 379 333 346" fill="#f5fcfb"/>
-            </g>
-            <clipPath id="printed"><rect id="printedArea" x="0" y="192" width="720" height="235"/></clipPath>
-            <pattern id="layers" width="10" height="4" patternUnits="userSpaceOnUse">
-              <path d="M0 0H10" stroke="#006454" opacity=".54" stroke-width="1"/>
-            </pattern>
-            <pattern id="bed" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .22 -1 .22 360 386)">
-              <path d="M48 0H0V48" fill="none" stroke="#93aebf" stroke-width="1.5"/>
-            </pattern>
-          </defs>
-
-          <g class="first middle">
-            <use href="#mannequin"/>
-          </g>
-          <g class="first">
-            <g id="mesh" opacity=".85">
-              <g fill="none" stroke="#057c72" stroke-width="1.4" stroke-linejoin="round">
-                <path d="M360 85L271 117L246 188L252 252L277 318L312 366L360 404L408 366L443 318L468 252L474 188L449 117Z"/>
-                <path d="M271 117L303 176L246 188L270 219L252 252L301 252L270 219L303 176L329 220L301 252L330 284L329 220L360 187L303 176L360 85V279L330 284L360 300L310 331L277 318L330 284L310 331L312 366L360 351V404"/>
-                <path d="M449 117L417 176L474 188L450 219L468 252L419 252L450 219L417 176L391 220L419 252L390 284L391 220L360 187L417 176L360 85V279L390 284L360 300L410 331L443 318L390 284L410 331L408 366L360 351"/>
-                <path d="M270 219L329 220M391 220L450 219M277 318L301 252M443 318L419 252M310 331L360 351L410 331L360 331L310 331M360 300V331"/>
-              </g>
-              <g fill="#008675" stroke="white" stroke-width="2">
-                <circle cx="360" cy="85" r="4.6"/>
-                <circle cx="360" cy="187" r="4.6"/>
-                <circle cx="360" cy="279" r="4.6"/>
-                <circle cx="360" cy="300" r="4.6"/>
-                <circle cx="360" cy="331" r="4.6"/>
-                <circle cx="360" cy="351" r="4.6"/>
-                <circle cx="360" cy="404" r="4.6"/>
-                <circle cx="271" cy="117" r="4.6"/>
-                <circle cx="449" cy="117" r="4.6"/>
-                <circle cx="246" cy="188" r="4.6"/>
-                <circle cx="474" cy="188" r="4.6"/>
-                <circle cx="252" cy="252" r="4.6"/>
-                <circle cx="468" cy="252" r="4.6"/>
-                <circle cx="277" cy="318" r="4.6"/>
-                <circle cx="443" cy="318" r="4.6"/>
-                <circle cx="312" cy="366" r="4.6"/>
-                <circle cx="408" cy="366" r="4.6"/>
-                <circle cx="303" cy="176" r="4.6"/>
-                <circle cx="417" cy="176" r="4.6"/>
-                <circle cx="270" cy="219" r="4.6"/>
-                <circle cx="450" cy="219" r="4.6"/>
-                <circle cx="301" cy="252" r="4.6"/>
-                <circle cx="419" cy="252" r="4.6"/>
-                <circle cx="329" cy="220" r="4.6"/>
-                <circle cx="391" cy="220" r="4.6"/>
-                <circle cx="330" cy="284" r="4.6"/>
-                <circle cx="390" cy="284" r="4.6"/>
-                <circle cx="310" cy="331" r="4.6"/>
-                <circle cx="410" cy="331" r="4.6"/>
-              </g>
-            </g>
-            <g class="anno">
-              <path d="M270 219L189 158H73"/><text x="73" y="145">Eye corner</text>
-              <path d="M419 252L531 289H649"/><text x="649" y="276" text-anchor="end">Cheek</text>
-              <circle cx="270" cy="219" r="6"/><circle cx="419" cy="252" r="6"/>
-            </g>
-          </g>
-
-          <g class="middle">
-            <use href="#mask" id="maskView" opacity=".82"/>
-            <use href="#contour" fill="none" stroke="#004c48" stroke-width="3" stroke-dasharray="6 6"/>
-            <g class="anno">
-              <path d="M360 225L515 129H660"/><text x="660" y="116" text-anchor="end">Nose bridge</text>
-              <path d="M276 347L168 289H60"/><text x="60" y="276">Shell rim</text>
-              <circle cx="360" cy="225" r="6"/><circle cx="276" cy="347" r="6"/>
-            </g>
-          </g>
-
-          <g class="last">
-            <path d="M65 390L360 333L655 390V401L360 458L65 401Z" fill="#7797a9"/>
-            <path d="M65 390L360 333L655 390L360 447Z" fill="#d2e3e9"/>
-            <path d="M65 390L360 333L655 390L360 447Z" fill="url(#bed)"/>
-            <ellipse cx="360" cy="386" rx="154" ry="20" fill="#6c979e" opacity=".19"/>
-            <g transform="translate(360 382) scale(1.53) translate(-360 -416)">
-              <use href="#mask" opacity=".2"/>
-              <g clip-path="url(#printed)">
-                <use href="#mask"/>
-                <use href="#contour" fill="url(#layers)"/>
-                <circle cx="360" cy="333" r="34" fill="#e7f2f4"/>
-              </g>
-            </g>
-            <g class="anno" id="plane" transform="translate(0 185)">
-              <path d="M133 0L360 -43L587 0L360 43Z" style="fill:#8bfbe1;fill-opacity:.25"/>
-              <path d="M133 0H55" stroke-dasharray="4 4"/><circle cx="133" cy="0" r="6"/>
-              <text x="55" y="-13">Layer</text>
-            </g>
-          </g>
-        </svg>
-        <figcaption>Illustrative example</figcaption>
-      </figure>
-      <div class="reader">
-        <div aria-live="polite" aria-atomic="true">
-          <section id="step0">
-            <h2>Identify facial landmarks</h2>
-            <p>FaceMotion uses five views of a face. Matching landmarks around the nose, cheeks and chin helps estimate the shape of the face.</p>
-            <div class="adjust">
-              <label for="setting0">Mesh visibility</label><output for="setting0">85%</output>
-              <input type="range" id="setting0" value="85" min="0" max="100" aria-describedby="hint0">
-              <div class="limits"><span>Face only</span><span>Full mesh</span></div>
-            </div>
-            <p class="prompt" id="hint0">Fade the mesh to see how the landmarks follow the surface.</p>
-          </section>
-          <section id="step1" hidden>
-            <h2>Inspect the rim</h2>
-            <p>The mask shell follows a contour around the nose and chin. In the full tool, a known facial measurement sets the scale.</p>
-            <div class="adjust">
-              <label for="setting1">Shell opacity</label><output for="setting1">82%</output>
-              <input type="range" id="setting1" value="82" min="0" max="100" aria-describedby="hint1">
-              <div class="limits"><span>Rim only</span><span>Solid shell</span></div>
-            </div>
-            <p class="prompt" id="hint1">Make the shell transparent to see the face beneath it. This illustration cannot establish a safe fit.</p>
-          </section>
-          <section id="step2" hidden>
-            <h2>Preview the build</h2>
-            <p>The production view prepares the shell for printing. Its orientation affects how the printer builds the rim and the opening.</p>
-            <div class="adjust">
-              <label for="setting2">Build progress</label><output for="setting2">68%</output>
-              <input type="range" id="setting2" value="68" min="0" max="100" aria-describedby="hint2">
-              <div class="limits"><span>Print bed</span><span>Full shell</span></div>
-            </div>
-            <p class="prompt" id="hint2">Move the layer plane from the print bed to the top of the shell. The sequence is illustrative and omits supports.</p>
-          </section>
+      <figure>
+        <div class="player">
+          <video controls playsinline muted preload="metadata" width="1440" height="900"
+                 poster="preview.png?v=film1" aria-label="FaceMotion software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+            <a href="walkthrough.mp4">Open the video</a>
+          </video>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:19</span></button>
         </div>
-        <button class="next" type="button"><span>Next step</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>
-        <noscript>Enable JavaScript to explore the interactive illustration.</noscript>
+        <figcaption>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 19 s</span>
+          <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
+          <a href="preview.png?v=film1" class="fallback">Full-size example</a>
+        </figcaption>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+      </figure>
+      <div class="guide">
+        <nav aria-label="Video chapters">
+          <h2>Chapters</h2>
+          <ol>
+            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+              <span class="time">0:00</span>
+              <span><strong>Inspect the shell</strong><span class="explain">Rotate the model and change the shell’s opacity to see where its rim meets the nose, cheeks and chin.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=6" data-start="6">
+              <span class="time">0:06</span>
+              <span><strong>Check clearance</strong><span class="explain">Adjust the depth in cross-section. The gap at the nose changes from 20.7 to 24.6 mm in this view.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=12" data-start="12">
+              <span class="time">0:12</span>
+              <span><strong>Prepare the print</strong><span class="explain">Check overhangs and bed contact. The example estimates 363 layers and 49.1 g of PLA before slicing.</span></span>
+            </a></li>
+          </ol>
+        </nav>
+        <p id="demoNote">FaceMotion uses a generic face with an assumed scale in this example. The prototype is for research only. Do not wear printed samples.</p>
       </div>
     </div>
     <aside>
-      <h2>Request access</h2>
-      <p>This demo uses a synthetic face. Please leave personal images out of your request. To arrange a demonstration of the full software, email <a href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request">syang19@uoguelph.ca</a> with a brief description of your project.</p>
+      <div>
+        <h2>Interested in FaceMotion?</h2>
+        <p>Tell us about your design project and what you’d like to test. Please leave out personal images and scans.</p>
+      </div>
+      <a href="mailto:syang19@uoguelph.ca?subject=FaceMotion%20access%20request"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> syang19@uoguelph.ca</a>
     </aside>
   </main>
+  <dialog aria-labelledby="frameTitle">
+    <div class="dialog-head">
+      <h2 id="frameTitle">Inspect frame</h2>
+      <button class="zoom" type="button" aria-pressed="false">Actual size</button>
+      <button class="close" type="button" aria-label="Close frame" autofocus><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="frame" tabindex="0" aria-label="Captured software view">
+      <canvas width="1440" height="900" role="img" aria-label="FaceMotion video frame"></canvas>
+    </div>
+  </dialog>
   <footer>
     <div class="wrap">
       <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>

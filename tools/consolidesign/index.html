@@ -4,193 +4,87 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ConsoliDesign demo | MIS Lab | University of Guelph</title>
-  <meta name="description" content="Explore a three-piece bracket and see how an engineer might redesign it for additive manufacturing.">
+  <meta name="description" content="See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.">
+  <meta property="og:image" content="https://mislab.ca/tools/consolidesign/preview.png?v=film1">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://mislab.ca/tools/consolidesign/">
-  <link rel="stylesheet" href="../demo.css">
-  <script defer src="../demo.js"></script>
+  <link rel="stylesheet" href="../demo.css?v=film1">
+  <script defer src="../demo.js?v=film1"></script>
 </head>
-<body class="bracket">
+<body class="roller">
   <header>
     <div class="wrap mast">
       <span class="brand"><img width="42" height="42" alt="" src="icon.svg">ConsoliDesign</span>
-      <a class="back" href="../"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
+      <a class="back" href="../#demos"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg>Research tools</a>
       <a class="request" href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request">
         <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg>Request access
       </a>
     </div>
   </header>
   <main class="wrap">
-    <div class="eyebrow">Interactive demo</div>
-    <h1>From assembly to a single part</h1>
-    <p class="intro">Explore a three-piece bracket and see how an engineer might redesign it for additive manufacturing.</p>
-    <div class="stages" role="group" aria-label="Choose a demo step">
-      <button type="button" aria-pressed="true" aria-controls="preview step0"><span>01</span>Assembly</button>
-      <button type="button" aria-pressed="false" aria-controls="preview step1"><span>02</span>Screening</button>
-      <button type="button" aria-pressed="false" aria-controls="preview step2"><span>03</span>Redesign</button>
-    </div>
+    <h1>A conveyor roller in five parts</h1>
+    <p class="intro">See how a nine-part assembly could become five parts while keeping both bearings and the shaft removable.</p>
     <div class="workspace">
-      <figure id="preview" data-stage="0">
-        <svg class="drawing" viewBox="0 0 720 500" role="img" aria-label="An illustrated bracket with a base plate, upright and triangular rib in an exploded view.">
-          <defs>
-            <linearGradient id="plate" x1="0" y1=".6" x2="1" y2=".9">
-              <stop stop-color="#ebf5fc"/><stop offset="1" stop-color="#a7bfd8"/>
-            </linearGradient>
-            <linearGradient id="web" x1=".2" y1="0" x2=".65" y2=".8">
-              <stop stop-color="#f7fcff"/><stop offset=".62" stop-color="#9bb8d3"/><stop offset="1" stop-color="#6389ac"/>
-            </linearGradient>
-            <linearGradient id="side" x2=".25" y2="1">
-              <stop stop-color="#b1cbe0"/><stop offset=".42" stop-color="#487398"/><stop offset="1" stop-color="#355679"/>
-            </linearGradient>
-            <linearGradient id="inner" x2=".35" y2="1">
-              <stop stop-color="#294762"/><stop offset=".62" stop-color="#577fa4"/><stop offset="1" stop-color="#c5deed"/>
-            </linearGradient>
-            <linearGradient id="rib" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#c7f4ff"/><stop offset=".5" stop-color="#78bce5"/><stop offset="1" stop-color="#3870b4"/>
-            </linearGradient>
-            <linearGradient id="new" x1=".3" y1="0" x2=".8" y2=".91">
-              <stop stop-color="#a7f1e0"/><stop offset=".58" stop-color="#51bea8"/><stop offset=".88" stop-color="#218e87"/><stop offset="1" stop-color="#0a635f"/>
-            </linearGradient>
-            <radialGradient id="glow">
-              <stop stop-color="#274c69" stop-opacity=".26"/><stop offset="1" stop-color="#284563" stop-opacity="0"/>
-            </radialGradient>
-            <g id="seat">
-              <circle r="19" fill="url(#inner)" stroke="#36567e" stroke-width="1.5"/>
-              <path d="M-18 4Q0 -9 18 4A18.5 18.5 0 0 1 -18 4" fill="#e2eef8"/>
-            </g>
-            <g id="foot" stroke="#577595" stroke-linejoin="round" stroke-width="1.4">
-              <path d="M151.5 313.65L421.5 394.65V414.65L151.5 333.65Z" fill="#87a6c4"/>
-              <path d="M421.5 394.65L568.5 304.35V324.35L421.5 414.65Z" fill="url(#side)"/>
-              <g transform="matrix(1 .30 -.70 .43 360 309)">
-                <rect x="-135" y="-105" width="270" height="210" fill="url(#plate)" stroke-width="1.7"/>
-                <path d="M-134 103H134V-104" fill="none" stroke="#e0f7ff" stroke-width="3"/>
-                <use href="#seat" x="-94" y="44"/>
-                <use href="#seat" x="94" y="44"/>
-              </g>
-            </g>
-            <g id="tower" stroke="#4b6e8b" stroke-linejoin="round" stroke-width="1.45">
-              <g transform="matrix(1 .30 0 1 404.1 301.91)">
-                <path d="M-72 -155A72 72 0 0 1 72 -155V-20L88 -35V-170A72 72 0 0 0 -56 -170Z" fill="url(#side)"/>
-                <path d="M-72 -20V-155A72 72 0 0 1 72 -155V-20Z" fill="url(#web)"/>
-                <path d="M-70 -21V-155A70 70 0 0 1 70 -155V-21" fill="none" stroke="#edf6fd" stroke-width="2"/>
-                <circle cy="-155" r="40" fill="url(#inner)" stroke="#e7f2fb" stroke-width="2"/>
-                <path d="M-10 -193A39 39 0 0 1 35 -138A39 39 0 0 1 -10 -193Z" fill="#edf5fa" stroke="#4b6e8b" stroke-width="1"/>
-              </g>
-            </g>
-            <g id="brace" stroke="#386494" stroke-width="1.5" stroke-linejoin="round">
-              <path d="M322.2 345.02L418.1 202.11V286.11Z" fill="#346eaa"/>
-              <path d="M322.2 345.02L294.2 336.62L390.1 193.71L418.1 202.11Z" fill="url(#rib)" stroke="#4279ae"/>
-              <path d="M296.8 336L391 196L416 203" fill="none" stroke="#e5faff" stroke-width="2"/>
-            </g>
-            <g id="assembly">
-              <use href="#foot"/>
-              <use href="#tower"/>
-              <use href="#brace"/>
-            </g>
-            <g id="webbing" stroke="#087673" stroke-width="1.4">
-              <path d="M380 190Q379 310 284 330L310 338Q405 318 406 198Z" fill="url(#new)"/>
-              <path d="M310 338Q405 318 406 198V279Z" fill="#1e7873"/>
-              <path d="M380 191Q379 309 287 330" fill="none" stroke="#cef9eb" stroke-width="2"/>
-            </g>
-            <g id="concept">
-              <use href="#foot"/>
-              <use href="#tower"/>
-              <use href="#webbing" transform="translate(-26 -8)"/>
-              <use href="#webbing" transform="translate(44 13)"/>
-            </g>
-            <clipPath id="oldDesign"><rect width="324" height="500" id="oldArea"/></clipPath>
-            <g id="protected">
-              <circle r="27"/>
-              <circle r="19" fill="none"/>
-            </g>
-          </defs>
-          <ellipse cx="360" cy="383" rx="253" ry="92" fill="url(#glow)"/>
-          <g class="first">
-            <use href="#foot" id="base" transform="translate(0 34)"/>
-            <path id="align" d="M332 294L347 234M476 338L491 278M322 379L198 248" fill="none" stroke="#4874b0" stroke-width="1.75" stroke-dasharray="5 6"/>
-            <use href="#tower" id="upright" transform="translate(15 -26)"/>
-            <use href="#brace" id="rib" transform="translate(-124 -97)"/>
-            <g class="anno">
-              <path d="M480 143L555 102H658" id="uprightLine"/><text x="658" y="88" text-anchor="end">Upright</text>
-              <path d="M236 166L164 166H70" id="ribLine"/><text x="70" y="152">Rib</text>
-              <path d="M532 358L570 292H666" id="baseLine"/><text x="666" y="278" text-anchor="end">Base plate</text>
-              <circle cx="480" cy="143" r="6" id="uprightPoint"/><circle cx="236" cy="166" r="6" id="ribPoint"/><circle cx="532" cy="358" r="6" id="basePoint"/>
-            </g>
-          </g>
-          <g class="middle">
-            <use href="#assembly"/>
-            <g fill="#fbb032" fill-opacity=".83" stroke="#a85402" stroke-width="2.1" id="targets">
-              <g transform="matrix(1 .30 -.70 .43 360 309)">
-                <use href="#protected" x="-94" y="44"/>
-                <use href="#protected" x="94" y="44"/>
-              </g>
-              <circle cx="0" cy="0" r="39" transform="matrix(1 .30 0 1 404.1 146.91)"/>
-            </g>
-            <g class="anno">
-              <path d="M405 146L527 99H647"/><text x="647" y="85" text-anchor="end">Pin bore</text>
-              <path d="M235 300L185 222H52M423 356L544 222H666"/><text x="52" y="208">Mounting hole</text><text x="666" y="208" text-anchor="end">Mounting hole</text>
-              <circle cx="405" cy="146" r="6"/><circle cx="235" cy="300" r="6"/><circle cx="423" cy="356" r="6"/>
-            </g>
-          </g>
-          <g class="last">
-            <use href="#concept"/>
-            <g clip-path="url(#oldDesign)"><use href="#assembly"/></g>
-            <g class="anno">
-              <text x="76" y="62">Original</text>
-              <text x="644" y="62" text-anchor="end">One piece</text>
-              <g id="divider" transform="translate(324)">
-                <path d="M0 71V460" style="stroke:white;stroke-width:7"/>
-                <path d="M0 71V460" style="stroke-width:2.5"/>
-                <circle cy="451" r="17"/>
-                <path d="M-4 446L-9 451L-4 456M4 446L9 451L4 456" style="stroke:white"/>
-              </g>
-            </g>
-          </g>
-        </svg>
-        <figcaption>Illustrative example</figcaption>
-      </figure>
-      <div class="reader">
-        <div aria-live="polite" aria-atomic="true">
-          <section id="step0">
-            <h2>Inspect the components</h2>
-            <p>A base plate anchors the bracket. An upright holds the pin, and a triangular rib supports the upright.</p>
-            <div class="adjust">
-              <label for="setting0">Part separation</label><output for="setting0">85%</output>
-              <input type="range" id="setting0" value="85" min="0" max="100" aria-describedby="hint0">
-              <div class="limits"><span>Assembled</span><span>Exploded</span></div>
-            </div>
-            <p class="prompt" id="hint0">Bring the three parts together to see where their surfaces meet.</p>
-          </section>
-          <section id="step1" hidden>
-            <h2>Protect key interfaces</h2>
-            <p>A consolidated bracket still needs two mounting holes and a bore for the pin. These surfaces must stay in place as the design changes.</p>
-            <div class="adjust">
-              <label for="setting1">Interface highlight</label><output for="setting1">95%</output>
-              <input type="range" id="setting1" value="95" min="0" max="100" aria-describedby="hint1">
-              <div class="limits"><span>Outline</span><span>Full highlight</span></div>
-            </div>
-            <p class="prompt" id="hint1">Increase the highlight to identify the interfaces that need protection.</p>
-          </section>
-          <section id="step2" hidden>
-            <h2>Compare the concepts</h2>
-            <p>The proposed one-piece bracket replaces the central rib with two tapered supports. The three holes remain in their original positions.</p>
-            <div class="adjust">
-              <label for="setting2">Design comparison</label><output for="setting2">45%</output>
-              <input type="range" id="setting2" value="45" min="0" max="100" aria-describedby="hint2">
-              <div class="limits"><span>One piece</span><span>Original</span></div>
-            </div>
-            <p class="prompt" id="hint2">Move the divider to compare shapes. Strength and printability would need separate checks.</p>
-          </section>
+      <figure>
+        <div class="player">
+          <video controls playsinline muted preload="metadata" width="1440" height="900"
+                 poster="preview.png?v=film1" aria-label="ConsoliDesign software demonstration" aria-describedby="demoNote">
+            <source src="walkthrough.mp4" type="video/mp4">
+            <track kind="captions" src="captions.vtt" srclang="en" label="English">
+            <a href="walkthrough.mp4">Open the video</a>
+          </video>
+          <button class="start" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> <span class="label">Play demo</span><span class="duration">0:23</span></button>
         </div>
-        <button class="next" type="button"><span>Next step</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>
-        <noscript>Enable JavaScript to explore the interactive illustration.</noscript>
+        <figcaption>
+          <span class="recording"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Screen recording · 23 s</span>
+          <button class="inspect" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg> Inspect frame</button>
+          <a href="preview.png?v=film1" class="fallback">Full-size example</a>
+        </figcaption>
+        <p role="status" id="problem" hidden>Playback is unavailable. <a href="walkthrough.mp4">Open the video directly</a> or view the full-size example.</p>
+      </figure>
+      <div class="guide">
+        <nav aria-label="Video chapters">
+          <h2>Chapters</h2>
+          <ol>
+            <li><a class="chapter" href="walkthrough.mp4#t=0" data-start="0" aria-current="step">
+              <span class="time">0:00</span>
+              <span><strong>Inspect nine parts</strong><span class="explain">Rotate the original roller to see the frame, tube, hubs, bearings and shaft.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=5" data-start="5">
+              <span class="time">0:05</span>
+              <span><strong>Find connections</strong><span class="explain">The interaction graph maps ten connections and identifies two groups that could be combined.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=10" data-start="10">
+              <span class="time">0:10</span>
+              <span><strong>Separate the proposed parts</strong><span class="explain">The base and supports form one frame. The hubs and tube form one roller. Three parts stay separate.</span></span>
+            </a></li>
+            <li><a class="chapter" href="walkthrough.mp4#t=18" data-start="18">
+              <span class="time">0:18</span>
+              <span><strong>Look inside</strong><span class="explain">Move the section plane through the roller to see how the shaft passes through the two bearings.</span></span>
+            </a></li>
+          </ol>
+        </nav>
+        <p id="demoNote">Recorded in AMDesign Studio, the current development interface for ConsoliDesign. This teaching example still needs an assembly access review.</p>
       </div>
     </div>
     <aside>
-      <h2>Request access</h2>
-      <p>This example uses a fictional bracket. Please leave confidential design files out of your request. To arrange a demonstration of the full software, email <a href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request">syang19@uoguelph.ca</a> with a brief description of your project.</p>
+      <div>
+        <h2>Interested in ConsoliDesign?</h2>
+        <p>Describe your assembly and the redesign question you want to explore. Please leave out confidential CAD files.</p>
+      </div>
+      <a href="mailto:syang19@uoguelph.ca?subject=ConsoliDesign%20access%20request"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6L12 13L21 6"/></svg> syang19@uoguelph.ca</a>
     </aside>
   </main>
+  <dialog aria-labelledby="frameTitle">
+    <div class="dialog-head">
+      <h2 id="frameTitle">Inspect frame</h2>
+      <button class="zoom" type="button" aria-pressed="false">Actual size</button>
+      <button class="close" type="button" aria-label="Close frame" autofocus><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="frame" tabindex="0" aria-label="Captured software view">
+      <canvas width="1440" height="900" role="img" aria-label="ConsoliDesign video frame"></canvas>
+    </div>
+  </dialog>
   <footer>
     <div class="wrap">
       <span>© 2026 <a href="../../">MIS Lab</a> · University of Guelph</span>
