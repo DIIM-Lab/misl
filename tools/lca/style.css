@@ -158,7 +158,10 @@ aside svg{margin-top:2px}
 #professional .tag{background:#e3f5ef}
 #proRequest{margin-top:18px;border-top:1px solid var(--edge)}
 #proRequest label{display:block;min-width:0}
-#about #requestHelp,#about .requestHint{margin-top:6px;font-size:13px;color:var(--muted)}
+#about #requestHelp,#about #requestPrivacy{font-size:13px;color:var(--muted)}
+#about #requestHelp{margin-top:6px}
+#requestPrivacy a{color:var(--teal);text-underline-offset:3px}
+#proRequest .replyEmail{margin-top:14px}
 .requestFields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(155px,1fr);gap:14px;margin:14px 0}
 #proRequest input,#proRequest textarea{display:block;width:100%;font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:white;border:1px solid #cad7da;border-radius:8px;padding:9px 11px;margin-top:6px}
 #proRequest input{height:42px}
@@ -167,6 +170,7 @@ aside svg{margin-top:2px}
 #proRequest :user-invalid{background:#fff7f0;border-color:#c26a2f}
 .requestActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 #requestResult{margin-top:12px;padding:12px;border-radius:8px;background:#edf7f4;line-height:1.55;overflow-wrap:anywhere}
+#requestResult[data-error]{background:#fff2ee;color:#803517}
 #requestRecipient{color:var(--teal);user-select:all}
 .aboutIntro .labName{font-weight:650;font-size:15px;color:#72e2c5;text-underline-offset:4px;text-decoration-color:#72e2c580}
 .aboutIntro .labName:hover{color:white;text-decoration-color:currentColor}

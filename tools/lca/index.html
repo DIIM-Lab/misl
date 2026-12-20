@@ -6,13 +6,13 @@
   <title>AI4LCA · Impact assessment</title>
   <link rel="canonical" href="https://mislab.ca/tools/lca/">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.mislab.ca https://formsubmit.co/ajax/syang19@uoguelph.ca; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=community4">
+  <link rel="stylesheet" href="style.css?v=community5">
   <script defer src="../download-count.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="analysis.js?v=community2"></script>
-  <script defer src="app.js?v=community4"></script>
+  <script defer src="app.js?v=community5"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -270,9 +270,13 @@
           <span class="tag">By request</span>
         </div>
         <p>For approved projects, MIS Lab uses advanced AI models to estimate environmental impacts and provides a combined report with results for each part.</p>
-        <form id="proRequest" aria-labelledby="requestTitle" aria-describedby="requestHelp">
+        <form id="proRequest" aria-labelledby="requestTitle" aria-describedby="requestHelp requestPrivacy">
           <h3 id="requestTitle">Request a demo or batch assessment</h3>
           <p id="requestHelp">All fields are required. Leave out confidential details.</p>
+          <label class="replyEmail">Reply email
+            <input id="requestEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org">
+          </label>
+          <input id="requestWebsite" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <div class="requestFields">
             <label>Organization
               <input id="requestOrg" type="text" autocomplete="organization" required maxlength="100">
@@ -284,13 +288,13 @@
           <label>What is your goal?
             <textarea id="requestGoal" required rows="3" maxlength="400" placeholder="e.g. Compare print settings for a batch of PLA brackets."></textarea>
           </label>
+          <p id="requestPrivacy"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> forwards your details to MIS Lab and keeps them for 30 days. Your STL and results stay on your device.</p>
           <div class="requestActions">
-            <button id="draftRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Open email draft</button>
+            <button id="sendRequest" class="primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 3-7 18-4-8-8-4zM10 13 21 3"/></svg><span id="sendLabel">Submit request</span></button>
             <button id="copyRequest" type="submit">Copy request</button>
           </div>
-          <p class="requestHint">Review and send the draft in your email app. No files are attached.</p>
           <div id="requestResult" role="status" aria-live="polite" hidden>
-            <span id="requestStatus"></span> <strong id="requestRecipient">syang19@uoguelph.ca</strong>
+            <span id="requestStatus"></span> <strong id="requestRecipient" hidden>syang19@uoguelph.ca</strong>
           </div>
           <textarea id="requestText" aria-label="Request to copy into your email" rows="6" readonly hidden></textarea>
         </form>

@@ -212,8 +212,15 @@ function nextMessage(source,pose){
 }
 function setupRequestForm(){
   const form=el("proRequest"), org=el("requestOrg"), goal=el("requestGoal"), parts=el("requestParts");
-  const recipient=el("requestRecipient").textContent, subject="AI4LCA Professional request";
+  const email=el("requestEmail"), recipient=el("requestRecipient"), subject="AI4LCA Professional request";
+  const send=el("sendRequest"), copy=el("copyRequest");
   const result=el("requestResult"), manual=el("requestText");
+  function status(text,showAddress=false,error=false){
+    set("requestStatus",text);
+    recipient.hidden=!showAddress;
+    result.toggleAttribute("data-error",error);
+    result.hidden=false;
+  }
   function validate(){
     org.setCustomValidity(org.value && !org.value.trim() ? "Enter your organization." : "");
     goal.setCustomValidity(goal.value && !goal.value.trim() ? "Describe your goal." : "");
@@ -227,37 +234,57 @@ function setupRequestForm(){
   };
   form.onsubmit=async event=>{
     event.preventDefault();
+    if(send.disabled) return;
     validate();
     if(!form.reportValidity()) return;
-    // Only the visitor's three entries go into the draft. Never include the current build.
-    const body=["Hello MIS Lab,","","I’d like to discuss AI4LCA Professional for this project.","",
-      "Organization: "+org.value.trim(),"Approximate number of parts: "+parts.valueAsNumber,
-      "Goal: "+goal.value.trim().replace(/\r?\n/g,"\r\n")].join("\r\n");
-    const message="Subject: "+subject+"\r\n\r\n"+body;
-    const url="mailto:"+recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-    result.hidden=false;
+    // Explicit list excludes the loaded mesh, settings, predictions and page URL parameters.
+    const details={email:email.value.trim(),organization:org.value.trim(),
+      parts:String(parts.valueAsNumber),goal:goal.value.trim()};
     manual.hidden=true;
-    if(event.submitter===el("copyRequest")){
+    if(event.submitter===copy){
+      const message=["Subject: "+subject,"","Hello MIS Lab,","","I’d like to discuss AI4LCA Professional for this project.","",
+        "Reply email: "+details.email,"Organization: "+details.organization,"Approximate number of parts: "+details.parts,
+        "Goal: "+details.goal.replace(/\r?\n/g,"\r\n")].join("\r\n");
       try{
         await navigator.clipboard.writeText(message);
-        set("requestStatus","Request copied. Paste it into an email to");
-        return;
+        status("Request copied. Paste it into an email to",true);
       }catch{
-        set("requestStatus","Copy the text below and email it to");
+        status("Copy the text below and email it to",true);
+        manual.value=message;
+        manual.hidden=false;
+        manual.focus();
+        manual.select();
       }
-    }else if(url.length<=2000){
-      set("requestStatus","If your email app didn’t open, copy the request and email it to");
-      const link=document.createElement("a");
-      link.href=url;
-      link.click();
       return;
-    }else{
-      set("requestStatus","This request is too long for an email link. Copy the text below and email it to");
     }
-    manual.value=message;
-    manual.hidden=false;
-    manual.focus();
-    manual.select();
+    if(el("requestWebsite").value){
+      status("Request not sent. Copy the request and email it to",true,true);
+      return;
+    }
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    const controls=[email,org,parts,goal,send,copy];
+    for(const control of controls) control.disabled=true;
+    set("sendLabel","Submitting…");
+    status("Submitting your request…");
+    try{
+      const response=await fetch("https://formsubmit.co/ajax/"+recipient.textContent,{
+        method:"POST",credentials:"omit",referrerPolicy:"origin",redirect:"error",
+        headers:{Accept:"application/json"},signal:controller.signal,
+        body:new URLSearchParams({...details,_subject:subject,_url:"https://mislab.ca/tools/lca/",_honey:""})
+      });
+      // Inactive addresses and other rejections can return HTTP 200 with success "false".
+      const reply=response.ok ? await response.json() : null;
+      if(reply?.success!==true && reply?.success!=="true") throw Error("Submission unconfirmed");
+      form.reset();
+      status("Request submitted. MIS Lab will use your email address to follow up.");
+    }catch{
+      status("We couldn’t confirm submission. Try again or copy the request and email it to",true,true);
+    }finally{
+      clearTimeout(timer);
+      for(const control of controls) control.disabled=false;
+      set("sendLabel","Submit request");
+    }
   };
 }
 function setupProfessional(){
@@ -286,7 +313,7 @@ function setupPrivacy(){
     el("dropNotice").hidden=false;
     el("open").setAttribute("aria-describedby","localNote");
     set("dropNotice",notice);
-    set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required.");
+    set("processingNote","Geometry, prediction and recipe search run in this browser. Your STL, its name, print settings and results stay on this device. The page attempts to count only the type of report you export. No registration is required. If you submit a Professional request, FormSubmit forwards your reply email, organization, part count and goal to MIS Lab and retains the submission for 30 days.");
   }else{
     set("methodEstimate","The research edition uses advanced AI models to refine estimates of part volume, support volume and motion time.");
     el("communityValidation").hidden=true;
