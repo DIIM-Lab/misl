@@ -180,7 +180,6 @@ aside a { flex-shrink:0; }
 #requestResult { margin-top:14px; padding:12px; border-radius:8px; background:var(--wash); overflow-wrap:anywhere; }
 #requestResult[data-error] { background:#fff2ee; color:#803517; }
 #requestResult strong { user-select:all; }
-#requestResult button { padding:4px 8px; background:none; color:var(--accent); text-decoration:underline; }
 #requestSuccess h3 { color:var(--accent); margin:0 0 6px; }
 #requestSuccess button { margin:20px 0 0 auto; }
 #request-access:focus, #requestTitle:focus, #requestSuccess h3:focus { outline:none; }

@@ -218,12 +218,12 @@ function setupRequestForm(){
   const fullName=el("requestName"), role=el("requestRole"), purpose=el("requestPurpose");
   const demo=el("requestDemo"), batch=el("requestBatch");
   const send=el("sendRequest"), result=el("requestResult");
-  function status(text,showAddress=false,error=false){
-    result.querySelector("button")?.remove();
+  function status(text,error=false){
     set("requestStatus",text);
-    recipient.hidden=!showAddress;
+    recipient.hidden=!error;
     result.toggleAttribute("data-error",error);
     result.hidden=false;
+    if(!el("professional").hidden) result.scrollIntoView({block:"nearest"});
   }
   function validate(){
     el("requestPartsField").hidden=parts.disabled=!batch.checked;
@@ -253,34 +253,27 @@ function setupRequestForm(){
     if(batch.checked) details.parts=String(parts.valueAsNumber);
     if(goal.value.trim()) details.goal=goal.value.trim();
     if(el("requestWebsite").value){
-      status("Request not sent. Please contact",true,true);
+      status("Request not sent. Please contact",true);
       return;
     }
     const controls=[demo,batch,fullName,email,org,role,purpose,parts,goal,send];
     for(const control of controls) control.disabled=true;
     set("sendLabel","Submitting…");
-    status("Submitting your request…");
     try{
       const error=await window.deliverMISLRequest(recipient.textContent,
-        {...details,_subject:subject,_url:"https://mislab.ca/tools/lca/",_honey:""},
-        (message,stop)=>{
-          status(message);
-          result.append(stop);
-          if(!el("professional").hidden) result.scrollIntoView({block:"nearest"});
-        });
+        {...details,_subject:subject,_url:"https://mislab.ca/tools/lca/",_honey:""},status);
       if(error){
-        status(error,true,true);
+        status(error,true);
         return;
       }
       form.reset();
       status("Request submitted. MIS Lab will use your email address to follow up.");
     }catch{
-      status("We couldn’t confirm submission. Please contact",true,true);
+      status("We couldn’t confirm submission. Please contact",true);
     }finally{
       for(const control of controls) control.disabled=false;
       validate();
       set("sendLabel","Submit request");
-      if(!el("professional").hidden) result.scrollIntoView({block:"nearest"});
     }
   };
 }

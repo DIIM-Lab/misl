@@ -119,14 +119,13 @@
     get('requestOptional').hidden = goal.required = purpose.value === 'Other';
     goal.setCustomValidity(goal.required && !goal.value.trim() ? 'Describe the purpose of your request.' : '');
   }
-  function status(message, stop) {
-    result.textContent = message + ' ';
-    result.toggleAttribute('data-error', !stop);
-    if (stop) result.append(stop);
-    else {
+  function status(message, error = false) {
+    result.textContent = message;
+    result.toggleAttribute('data-error', error);
+    if (error) {
       const address = document.createElement('strong');
       address.textContent = recipient;
-      result.append(address);
+      result.append(' ', address);
     }
     result.hidden = false;
     if (dialog.open) result.scrollIntoView({block:'nearest'});
@@ -142,7 +141,7 @@
     validate();
     if (!form.reportValidity()) return;
     if (get('requestWebsite').value) {
-      status('Request not sent. Please contact');
+      status('Request not sent. Please contact', true);
       return;
     }
     // Send only the listed fields and canonical page, never query strings or video state.
@@ -159,7 +158,7 @@
     try {
       const error = await window.deliverMISLRequest(recipient, data, status);
       if (error) {
-        status(error);
+        status(error, true);
         return;
       }
       result.hidden = true;
@@ -170,7 +169,7 @@
       success.hidden = false;
       if (dialog.open) success.querySelector('h3').focus();
     } catch {
-      status('We couldn’t confirm submission. Please contact');
+      status('We couldn’t confirm submission. Please contact', true);
     } finally {
       fields.disabled = send.disabled = false;
       send.querySelector('span').textContent = 'Submit request';
