@@ -36,8 +36,8 @@
         --font: 'Plus Jakarta Sans', sans-serif;
         --transition: 0.25s ease;
         --nav-h: 84px;
-        --page-width:1440px;
-        --gutter:clamp(24px,2.6vw,40px);
+        --page-width:1200px;
+        --gutter:24px;
       }
 
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,7 +56,7 @@
         border-bottom: 1px solid var(--color-border);
       }
       .nav__container {
-        max-width:var(--page-width);
+        max-width:var(--page-width); margin-inline:auto; padding-inline:var(--gutter);
         height: 100%; display: flex; align-items: center; justify-content: space-between;
       }
       .nav__logo {
@@ -76,127 +76,116 @@
       .nav__link:hover { color: var(--color-text); background: rgba(0,0,0,0.05); }
       .nav__link--active { color: #1f5f8b; background: #eef6fb; font-weight: 600; }
 
-      main, .nav__container { width:min(100%,var(--page-width)); margin-inline:auto; padding-inline:var(--gutter); }
-      main { flex:1; padding-block:calc(var(--nav-h) + 24px) 30px; }
-      main [hidden] { display:none; }
+      /* ─── RESEARCH TOOLS ──────────────────────────────────────── */
+      main { flex:1; width:100%; padding-top:var(--nav-h); }
       main :focus-visible { outline:3px solid #0593c6; outline-offset:3px; }
-      .page-header, .filters, .category-heading, .status, .tool__title, .tool__actions,
-      .tool__actions a, .tool__duration { display:flex; align-items:center; }
-      .page-header { justify-content:space-between; gap:14px; margin-bottom:20px; flex-wrap:wrap; }
-      .page-header h1 { font-size:clamp(2rem,3.1vw,2.5rem); line-height:1.3; letter-spacing:-.04em; }
-      .filters { align-items:stretch; background:#f1f5f8; border-radius:11px; padding:4px; }
-      .filters a { display:grid; place-items:center; font-size:14px; font-weight:600; padding:9px 16px; text-align:center; line-height:1.4; color:#415366; border-radius:8px; }
-      .filters a:hover { color:#154f77; }
-      .filters a[aria-current] { background:white; color:#175c87; box-shadow:0 1px 4px #0e345320,0 0 0 1px #16354b09; }
-
-      .category { padding:0; }
-      .category-heading { gap:12px; }
-      .category-heading h2 { font-size:1.24rem; line-height:1.35; letter-spacing:-.025em; }
-      .category-heading::after { content:""; height:1px; background:#dce5ec; flex:1; }
-      .status { gap:6px; padding:5px 10px; font-size:.78rem; font-weight:600; line-height:1.45; color:#80531b; background:#fff5df; border-radius:20px; }
-      #design:not([hidden]) + #digital-twin { margin-top:24px; }
-      .twin-mark, .twin-return { display:none; }
-      #design[hidden] + #digital-twin {
-        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
-        padding:clamp(42px,8vh,84px) 16px; border-radius:16px; border:1px solid #dce5ec; background:#f8fbfd;
+      .page-header {
+        padding:25px var(--gutter) 29px; text-align:center;
+        background:var(--color-surface); border-bottom:1px solid var(--color-border);
       }
-      #design[hidden] + #digital-twin .category-heading { flex-direction:column; gap:10px; }
-      #design[hidden] + #digital-twin h2 { font-size:1.5rem; }
-      #design[hidden] + #digital-twin .category-heading::after { display:none; }
-      #design[hidden] + #digital-twin .twin-mark { display:block; }
-      #design[hidden] + #digital-twin .twin-return { display:flex; gap:8px; align-items:center; color:#175c87; font-size:.93rem; font-weight:600; padding:10px; }
-      .twin-return:hover { text-decoration:underline; text-underline-offset:4px; }
+      .page-header h1 { font-size:clamp(2rem,3.35vw,2.65rem); line-height:1.25; letter-spacing:-.03em; }
+      .page-header p { margin:8px auto 0; max-width:740px; color:var(--color-muted); font-size:1rem; text-wrap:balance; }
 
-      .tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.35vw,20px); margin-top:14px; }
+      .category {
+        max-width:var(--page-width); width:calc(100% - 2 * var(--gutter));
+        margin:30px auto 0; padding:0;
+      }
+      .category, .category-heading, .tool, .tool__title { scroll-margin-top:calc(var(--nav-h) + 20px); }
+      .category-heading, .status, .tool__title, .tool__actions, .tool__actions a, .tool__duration {
+        display:flex; align-items:center;
+      }
+      .category-heading { gap:16px; }
+      .category-heading h2 { font-size:1.14rem; line-height:1.35; letter-spacing:-.012em; }
+      .category-heading::after { content:""; height:1px; background:var(--color-border); flex:1; }
+      #digital-twin { margin:28px auto 36px; }
+      .status {
+        order:1; gap:6px; padding:5px 10px; border-radius:20px;
+        font-size:.78rem; font-weight:600; line-height:1.45; color:#80531b; background:#fff5df;
+      }
+
+      .tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin-top:17px; }
       .tool {
         --tone:#1f5f8b; --wash:#edf3fb;
-        container-type:inline-size; display:flex; flex-direction:column; gap:14px; min-width:0; padding:clamp(14px,1.2vw,18px);
-        border:1px solid #d9e3ec; border-radius:16px; box-shadow:0 3px 14px #12365a08; background:white;
+        display:flex; flex-direction:column; gap:14px; min-width:0; padding:16px;
+        border:1px solid #dbe4ee; border-radius:var(--radius); box-shadow:0 3px 14px #0e2e4608; background:white;
       }
       #product-lens { --wash:#eff0ff; }
       #lca, #facemotion { --tone:#066e64; --wash:#e6f4f1; }
-      .tool, .tool__title, .category { scroll-margin-top:calc(var(--nav-h) + 20px); }
-      .tool__title { font-size:clamp(1.23rem,1.6vw,1.45rem); line-height:1.25; gap:8px; font-weight:700; letter-spacing:-.035em; }
-      .tool__title img { width:30px; height:30px; }
+      .tool__title { min-height:28px; gap:8px; font-size:1.23rem; line-height:1.32; font-weight:700; letter-spacing:-.032em; }
+      .tool__title img { width:27px; height:27px; }
       .tool__preview {
-        position:relative; display:grid; place-items:center; aspect-ratio:1.85;
-        border-radius:9px; overflow:hidden; background:var(--wash); padding:7px;
+        position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1.85;
+        border-radius:9px; overflow:hidden; background:var(--wash);
       }
-      .tool__preview img { position:absolute; width:calc(100% - 14px); height:calc(100% - 14px); object-fit:contain; }
+      .tool__preview img {
+        position:absolute; width:calc(100% - 10px); height:calc(100% - 14px); object-fit:contain;
+        filter:drop-shadow(0 1px 3px #0d2c4414);
+      }
       .tool__duration {
-        position:absolute; bottom:7px; right:7px; color:white; font-size:.75rem; font-weight:600;
-        background:#0e273cde; border-radius:6px; padding:2px 7px; gap:5px; font-variant-numeric:tabular-nums;
+        position:absolute; bottom:7px; right:7px; padding:5px 8px; gap:5px;
+        color:white; font-size:.735rem; font-weight:600; line-height:1.4; font-variant-numeric:tabular-nums;
+        background:#0d263fe8; border-radius:7px; box-shadow:0 1px 4px #0d2c441a;
       }
-      .tool__duration svg { width:15px; height:15px; }
-      .tool__preview--play .tool__duration { padding:5px 9px; background:#10293def; }
-      .tool__preview--play:is(:hover, :focus-visible) .tool__duration { background:var(--tone); }
-      .tool__copy { color:var(--color-muted); font-size:clamp(.875rem,1.06vw,.94rem); line-height:1.52; text-wrap:pretty; }
-      .tool__copy strong { display:block; color:var(--color-text); font-size:1.065em; font-weight:700; line-height:1.42; margin-bottom:6px; text-wrap:balance; }
-      .tool__actions { gap:6px 10px; margin-top:auto; justify-content:space-between; flex-wrap:wrap; }
-      .tool__actions a { min-height:41px; gap:6px; font-size:clamp(.8rem,1vw,.865rem); font-weight:600; line-height:1.35; }
+      .tool__duration svg { width:13px; height:13px; }
+      .tool__preview:is(:hover,:focus-visible) .tool__duration { background:var(--tone); }
+      .tool__copy { color:var(--color-muted); font-size:.9rem; line-height:1.55; text-wrap:pretty; }
+      .tool__copy strong {
+        display:block; margin-bottom:7px; font-size:.97rem; line-height:1.38; color:var(--color-text);
+        letter-spacing:-.015em; font-weight:700; text-wrap:balance;
+      }
+      .tool__actions { flex-wrap:wrap; gap:6px 14px; margin-top:auto; padding-top:2px; }
+      .tool__actions a { min-height:39px; gap:7px; font-size:.83rem; font-weight:600; line-height:1.35; }
       .tool__actions svg { width:16px; height:16px; }
-      .tool__launch { border-radius:8px; background:var(--tone); color:#fff; padding:9px 12px; }
+      .tool__launch { border-radius:8px; background:var(--tone); color:#fff; padding:9px 13px; }
       .tool__launch:hover { filter:brightness(.90); }
       .tool__access { color:var(--tone); }
       .tool__access:hover { text-decoration:underline; text-underline-offset:4px; }
+      #lca .tool__actions { justify-content:space-between; gap:6px; }
+      #lca .tool__access { font-size:.79rem; }
+      #lca .tool__launch { padding-inline:10px; }
       @media (prefers-reduced-motion:no-preference) {
         .tool__preview img { transition:transform .2s ease; }
         .tool__preview:hover img { transform:scale(1.025); }
       }
-      @container (max-width:300px) {
-        .tool__access svg, #lca .tool__launch svg { display:none; }
-        .tool__actions { gap:6px 8px; }
-        .tool__launch { padding-inline:10px; }
+      @media (min-width:1160px) and (max-width:1247px) {
+        .tools { gap:15px; }
+        .tool { padding:14px; }
+        .tool__title { font-size:1.17rem; }
+        #lca .tool__actions a { font-size:.78rem; }
+        #lca .tool__launch { padding-inline:8px; }
       }
-      @container (max-width:250px) {
-        .tool__actions { gap:4px; }
-        .tool__launch { padding-inline:7px; }
-        .tool__actions a { font-size:.78rem; }
-      }
-      @media (min-width:1160px) and (max-height:800px) {
-        main { padding-top:calc(var(--nav-h) + 14px); }
-        .page-header { margin-bottom:12px; }
-        .tools { margin-top:10px; }
-        .tool { gap:10px; padding-block:13px; }
-        .tool__preview { max-height:max(116px,18vh); width:100%; }
-        #design:not([hidden]) + #digital-twin { margin-top:16px; }
+      @media (min-width:1160px) and (max-height:810px) {
+        .page-header { padding:15px var(--gutter) 18px; }
+        .page-header h1 { font-size:2.2rem; }
+        .page-header p { font-size:.92rem; margin-top:6px; }
+        .category { margin-top:20px; }
+        .tools { margin-top:12px; }
+        .tool { gap:11px; }
+        .tool__preview { max-height:128px; }
+        #digital-twin { margin:18px auto 24px; }
       }
       @media (max-width:1159px) {
+        .category { max-width:820px; }
         .tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-        .tool { padding:18px; }
-        .tool__preview { aspect-ratio:auto; height:clamp(158px,18vw,192px); }
-        .tool__title { font-size:1.4rem; }
-        .tool__copy { font-size:.94rem; }
-        .tool__actions { justify-content:flex-start; gap:8px 18px; }
-        .tool__actions a { font-size:.865rem; }
+        .tool__preview { max-height:166px; }
+        .tool__actions a { min-height:42px; }
+        #lca .tool__actions { justify-content:flex-start; gap:14px; }
       }
       @media (max-width:790px) {
-        :root { --nav-h:70px; --gutter:16px; }
-        main { padding-block:calc(var(--nav-h) + 20px) 24px; }
-        .page-header { margin-bottom:18px; }
-        .filters { flex:1 0 100%; }
-        .filters a { flex:auto; padding:9px 5px; font-size:.84rem; }
-        .tools { gap:14px; }
-        .tool { padding:14px; gap:12px; }
-        .tool__title { font-size:1.3rem; }
-        .tool__copy { font-size:.905rem; }
-        .tool__actions { justify-content:space-between; gap:4px 8px; }
-        .tool__actions a { font-size:.82rem; }
+        :root { --nav-h:70px; }
       }
-      @media (max-width:659px) {
-        main { max-width:500px; }
-        .tools { grid-template-columns:minmax(0,1fr); }
-        .category-heading { gap:8px; flex-wrap:wrap; }
-        .category-heading h2 { font-size:1.1rem; }
-        .status { padding:4px 8px; font-size:.73rem; }
-        .tool__preview { height:auto; aspect-ratio:2; }
+      @media (max-width:680px) {
+        :root { --gutter:16px; }
+        .category { max-width:410px; margin-top:25px; }
+        .tools { grid-template-columns:minmax(0,1fr); gap:16px; }
+        .page-header { padding:22px var(--gutter); }
+        .page-header p { font-size:.9rem; line-height:1.55; max-width:395px; }
         .tool__actions a { min-height:44px; }
-      }
-      @media (max-width:380px) {
-        :root { --gutter:10px; }
-        .filters a { font-size:.77rem; padding-inline:3px; }
-        .tool__actions a { font-size:.79rem; }
-        .tool__launch { padding-inline:9px; }
+        .tool__copy { font-size:.93rem; }
+        #digital-twin { margin-bottom:27px; }
+        #digital-twin .category-heading { gap:8px; flex-wrap:wrap; }
+        #digital-twin .category-heading h2 { font-size:1rem; }
+        .status { font-size:.71rem; padding:5px 8px; }
       }
 
       /* ─── FOOTER ─────────────────────────────────────────────── */
@@ -206,7 +195,7 @@
         padding: 22px var(--gutter);
       }
       .footer__content {
-        max-width: calc(var(--page-width) - 2 * var(--gutter)); margin: 0 auto;
+        max-width:var(--page-width); margin: 0 auto;
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
       }
       .footer__logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; color: var(--color-text); }
@@ -279,27 +268,23 @@
       </div>
     </nav>
 
-    <main>
+    <main id="all">
       <header class="page-header">
         <h1>Research Tools</h1>
-        <nav class="filters" aria-label="Filter tools by category" hidden>
-          <a href="#all" aria-current="true">All Tools</a>
-          <a href="#design-tools">Design Tools</a>
-          <a href="#digital-twin-tools">Digital Twin Tools</a>
-        </nav>
+        <p>Watch a demo of any tool or try Product Lens and AI4LCA in your browser.</p>
       </header>
       <section class="category" id="design" aria-labelledby="design-title">
-        <div class="category-heading"><h2 id="design-title">Design Tools</h2></div>
+        <div class="category-heading" id="design-tools"><h2 id="design-title">Design Tools</h2></div>
         <div class="tools">
           <article class="tool" id="product-lens" aria-labelledby="product-lens-title">
             <h3 id="product-lens-title" class="tool__title"><img src="product-lens.svg" alt="" width="35" height="35">Product Lens</h3>
-            <a class="tool__preview tool__preview--play" href="product-lens-demo/#play" aria-label="Watch Product Lens demo, 52 seconds">
+            <a class="tool__preview" href="product-lens-demo/#play" aria-label="Watch Product Lens demo, 52 seconds">
               <img src="product-lens-demo/preview.png" width="1440" height="900" alt="Sunglasses in Product Lens with predictions for appeal, willingness to pay and willingness to wait.">
               <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:52</span>
             </a>
             <p class="tool__copy">
-              <strong>What would your customers love to customize?</strong>
-              Discover which features customers value most and whether they would pay more or wait longer for customization. Predictions are based on your product’s attributes and real consumer survey data.
+              <strong>What would your customers customize?</strong>
+              Use product attributes and survey data to predict which features customers value and whether they’d pay more or wait longer.
             </p>
             <div class="tool__actions">
               <a class="tool__launch" href="product-lens/" aria-label="Launch Product Lens">Launch Product Lens <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -307,71 +292,57 @@
           </article>
           <article class="tool" id="lca" aria-labelledby="lca-title">
             <h3 id="lca-title" class="tool__title"><img src="lca/favicon.svg" alt="" width="35" height="35">AI4LCA</h3>
-            <a class="tool__preview tool__preview--play" href="lca-demo/#play" aria-label="Watch AI4LCA demo, 56 seconds">
+            <a class="tool__preview" href="lca-demo/#play" aria-label="Watch AI4LCA demo, 56 seconds">
               <img src="lca-demo/preview.png" width="1440" height="900" alt="AI4LCA assessment of an impeller with a breakdown of filament and electricity impacts.">
               <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:56</span>
             </a>
             <p class="tool__copy">
               <strong>How sustainable is your next 3D print?</strong>
-              Discover how material choices and printing settings affect your part’s environmental impact. Use AI-powered predictions to explore more sustainable ways to print before production begins.
+              Estimate your part’s footprint, compare plastics and optimize print settings before you start printing.
             </p>
             <div class="tool__actions">
-              <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA Community Edition">Launch AI4LCA <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              <a class="tool__launch" href="lca/" aria-label="Launch AI4LCA Community Edition">Launch AI4LCA</a>
               <a class="tool__access" href="lca/#professional">Professional access</a>
             </div>
           </article>
           <article class="tool" id="facemotion" aria-labelledby="facemotion-title">
             <h3 id="facemotion-title" class="tool__title"><img src="facemotion/icon.svg" alt="" width="35" height="35">FaceMotion</h3>
-            <a class="tool__preview" href="facemotion/" aria-label="Watch FaceMotion demo" tabindex="-1">
+            <a class="tool__preview" href="facemotion/#play" aria-label="Watch FaceMotion demo, 32 seconds">
               <img src="facemotion/preview.png?v=film2" width="1440" height="900" loading="lazy" alt="FaceMotion’s capture options and five guided views for a 3D face scan.">
-              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:32</span>
+              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:32</span>
             </a>
             <p class="tool__copy">
-              <strong>What if a simple photo could be the starting point for a personalized mask?</strong>
-              Transform a photo, short video or 3D facial scan into a custom mask design. Preview and refine the fit to match your unique facial contours.
+              <strong>How well would a custom mask fit you?</strong>
+              Turn a photo, short video or 3D face scan into a personalized mask. Preview and refine the fit.
             </p>
             <div class="tool__actions">
-              <a class="tool__launch" href="facemotion/#play" aria-label="Watch FaceMotion demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> Watch demo</a>
-              <a class="tool__access" href="facemotion/#request-access" aria-label="Request access to FaceMotion"><svg width="18" height="18" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m10 14 1-4 8-8 3 3-8 8-4 1ZM7 17h9"/></svg> Request access</a>
+              <a class="tool__launch" href="facemotion/#request-access" aria-label="Request access to FaceMotion">Request access <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             </div>
           </article>
           <article class="tool" id="amdesign-studio" aria-labelledby="amdesign-studio-title">
             <h3 id="amdesign-studio-title" class="tool__title"><img src="amdesign-studio/icon.svg" alt="" width="35" height="35">AMDesign Studio</h3>
-            <a class="tool__preview" href="amdesign-studio/" aria-label="Watch AMDesign Studio demo" tabindex="-1">
+            <a class="tool__preview" href="amdesign-studio/#play" aria-label="Watch AMDesign Studio demo, 55 seconds">
               <img src="amdesign-studio/preview.png?v=film2" width="1440" height="900" loading="lazy" alt="The five-part conveyor redesign with a lattice roller and fused frame in AMDesign Studio.">
-              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>Demo</span> 0:55</span>
+              <span class="tool__duration"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z"/></svg><span>Watch demo</span> 0:55</span>
             </a>
             <p class="tool__copy">
-              <strong>Which parts of your product could benefit from additive manufacturing?</strong>
-              Discover promising candidates, explore part consolidation and regenerate design spaces around essential features. Create lighter, more integrated designs through topology optimization and lattice structures.
+              <strong>Which parts are worth 3D printing?</strong>
+              Screen parts, explore consolidation and generate design spaces. Reduce weight with topology optimization and lattices.
             </p>
             <div class="tool__actions">
-              <a class="tool__launch" href="amdesign-studio/#play" aria-label="Watch AMDesign Studio demo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4a1 1 0 0 1 1.5-.9l13 8a1 1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20Z" fill="currentColor" stroke="none"/></svg> Watch demo</a>
-              <a class="tool__access" href="amdesign-studio/#request-access" aria-label="Request access to AMDesign Studio"><svg width="18" height="18" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9"/><path d="m10 14 1-4 8-8 3 3-8 8-4 1ZM7 17h9"/></svg> Request access</a>
+              <a class="tool__launch" href="amdesign-studio/#request-access" aria-label="Request access to AMDesign Studio">Request access <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             </div>
           </article>
         </div>
       </section>
       <section class="category" id="digital-twin" aria-labelledby="digital-twin-title">
-        <svg class="twin-mark" viewBox="0 0 136 72" width="136" height="72" fill="none" stroke="#246589" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 21 29 7l25 14v29L29 65 4 50Z" fill="#e3f2fc"/>
-          <path d="M29 36 4 21 29 7l25 14Z" fill="white"/>
-          <path d="M29 36v29l25-15V21Z" fill="#b5d8ef"/>
-          <g stroke="#087568">
-            <path d="M82 21 107 7l25 14v29l-25 15-25-15Z" fill="#e1f5f0"/>
-            <path d="m82 21 25 15 25-15m-25 15v29"/>
-            <path d="M107 7v29M82 50l25-14 25 14" stroke-dasharray="3 4" opacity=".5"/>
-          </g>
-          <path d="M61 29h14l-4-4m4 18H61l4 4"/>
-        </svg>
-        <div class="category-heading">
+        <div class="category-heading" id="digital-twin-tools">
           <h2 id="digital-twin-title">Digital Twin Tools</h2>
           <span class="status">
             <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             Under development
           </span>
         </div>
-        <a class="twin-return" href="#design-tools">Explore Design Tools <span aria-hidden="true">→</span></a>
       </section>
     </main>
 
@@ -395,24 +366,13 @@
     </footer>
 
     <script>
-      const filters = document.querySelector('.filters');
-      const design = document.getElementById('design');
-      const twin = document.getElementById('digital-twin');
-      function filterTools() {
-        // Older bookmarks and the demos' return links use the original filters.
+      // Keep links from older versions of the directory working.
+      function resolveOldBookmark() {
         if (location.hash === '#consolidesign') location.replace('#amdesign-studio');
-        if (['#browser', '#demos'].includes(location.hash)) history.replaceState(null, '', '#design-tools');
-        const mode = ['#design-tools', '#digital-twin-tools'].includes(location.hash) ? location.hash : '#all';
-        design.hidden = mode === '#digital-twin-tools';
-        twin.hidden = mode === '#design-tools';
-        for (const link of filters.querySelectorAll('a')) {
-          if (link.hash === mode) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        }
+        if (['#browser', '#demos'].includes(location.hash)) location.replace('#design-tools');
       }
-      filterTools();
-      filters.hidden = false;
-      window.addEventListener('hashchange', filterTools);
+      resolveOldBookmark();
+      window.addEventListener('hashchange', resolveOldBookmark);
 
       const toggle = document.querySelector('.nav__toggle');
       const navLinks = document.querySelector('.nav__links');
